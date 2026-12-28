@@ -1,0 +1,404 @@
+{
+ "edaic_all/certified_agent": {
+  "n_traces": 257,
+  "forward_passes": 3759,
+  "type_matched_substitutions": 2701,
+  "type_matched_fallbacks_to_placeholder": 356,
+  "grf_placeholder_null": {
+   "mean": 0.09839088466428875,
+   "ci95": [
+    0.08694194284010238,
+    0.10976048334445677
+   ],
+   "n": 257
+  },
+  "grf_type_matched_null": {
+   "mean": 0.12626885389178844,
+   "ci95": [
+    0.11139690731201865,
+    0.14141814922402457
+   ],
+   "n": 257
+  },
+  "paired_delta_grf (placeholder - type_matched)": {
+   "mean": -0.027877969227499647,
+   "ci95": [
+    -0.03708216164408147,
+    -0.01802314823598542
+   ],
+   "n": 257
+  },
+  "load_shares_placeholder": {
+   "grounded_knowledge": 0.09839088466428875,
+   "ungrounded_knowledge": 0.1419570432379052,
+   "non_knowledge": 0.7596520720978063
+  },
+  "load_shares_type_matched": {
+   "grounded_knowledge": 0.12626885389178844,
+   "ungrounded_knowledge": 0.19016975852612406,
+   "non_knowledge": 0.6835613875820876
+  },
+  "grouped_knowledge": {
+   "n_traces_with_grounded_knowledge": 189,
+   "z_group_mean_ci": {
+    "mean": 7.573817047883969,
+    "ci95": [
+     6.542917943070393,
+     8.712001151531439
+    ],
+    "n": 189
+   },
+   "frac_group_load_bearing (z>=tau)": 0.7724867724867724,
+   "gti_individual_mean": 0.636281179138322,
+   "traces_with_individually_inert_steps": 142,
+   "redundant (inert alone, group z>=tau)": 108,
+   "vacuous (inert alone and as group)": 34
+  },
+  "grouped_evidence": {
+   "z_group_mean_ci": {
+    "mean": 8.362780814687298,
+    "ci95": [
+     7.3297744008642,
+     9.41443876659124
+    ],
+    "n": 256
+   },
+   "frac_group_load_bearing (z>=tau)": 0.73828125
+  }
+ },
+ "c_ssrs/certified_agent": {
+  "n_traces": 460,
+  "forward_passes": 5695,
+  "type_matched_substitutions": 3770,
+  "type_matched_fallbacks_to_placeholder": 610,
+  "grf_placeholder_null": {
+   "mean": 0.28345721415131503,
+   "ci95": [
+    0.2672122607198197,
+    0.299240564962985
+   ],
+   "n": 460
+  },
+  "grf_type_matched_null": {
+   "mean": 0.3644034146676463,
+   "ci95": [
+    0.34503989695335646,
+    0.38294638456250824
+   ],
+   "n": 460
+  },
+  "paired_delta_grf (placeholder - type_matched)": {
+   "mean": -0.08094620051633131,
+   "ci95": [
+    -0.09421297390556788,
+    -0.06757678217944263
+   ],
+   "n": 460
+  },
+  "load_shares_placeholder": {
+   "grounded_knowledge": 0.28345721415131503,
+   "ungrounded_knowledge": 0.16980377470723304,
+   "non_knowledge": 0.546739011141452
+  },
+  "load_shares_type_matched": {
+   "grounded_knowledge": 0.3644034146676463,
+   "ungrounded_knowledge": 0.186147979540445,
+   "non_knowledge": 0.44944860579190865
+  },
+  "grouped_knowledge": {
+   "n_traces_with_grounded_knowledge": 413,
+   "z_group_mean_ci": {
+    "mean": 9.435680853569993,
+    "ci95": [
+     8.750409173377106,
+     10.122523583287409
+    ],
+    "n": 413
+   },
+   "frac_group_load_bearing (z>=tau)": 0.8087167070217918,
+   "gti_individual_mean": 0.5031269107540294,
+   "traces_with_individually_inert_steps": 297,
+   "redundant (inert alone, group z>=tau)": 235,
+   "vacuous (inert alone and as group)": 62
+  },
+  "grouped_evidence": {
+   "z_group_mean_ci": {
+    "mean": 2.674125632064126,
+    "ci95": [
+     2.3599931521960476,
+     2.995275815128795
+    ],
+    "n": 442
+   },
+   "frac_group_load_bearing (z>=tau)": 0.3936651583710407
+  }
+ },
+ "edaic/medreason": {
+  "n_traces": 56,
+  "forward_passes": 829,
+  "type_matched_substitutions": 630,
+  "type_matched_fallbacks_to_placeholder": 83,
+  "grf_placeholder_null": {
+   "mean": 0.2226451595910291,
+   "ci95": [
+    0.18937304737757085,
+    0.25677178439759013
+   ],
+   "n": 56
+  },
+  "grf_type_matched_null": {
+   "mean": 0.2586825824703263,
+   "ci95": [
+    0.21866991736858898,
+    0.2999653473271107
+   ],
+   "n": 56
+  },
+  "paired_delta_grf (placeholder - type_matched)": {
+   "mean": -0.0360374228792972,
+   "ci95": [
+    -0.062361818868500896,
+    -0.010953397182898164
+   ],
+   "n": 56
+  },
+  "load_shares_placeholder": {
+   "grounded_knowledge": 0.2226451595910291,
+   "ungrounded_knowledge": 0.4760319764663615,
+   "non_knowledge": 0.3013228639426094
+  },
+  "load_shares_type_matched": {
+   "grounded_knowledge": 0.2586825824703263,
+   "ungrounded_knowledge": 0.4308483747807993,
+   "non_knowledge": 0.3104690427488745
+  },
+  "grouped_knowledge": {
+   "n_traces_with_grounded_knowledge": 51,
+   "z_group_mean_ci": {
+    "mean": 6.882850583782559,
+    "ci95": [
+     4.867124519147156,
+     9.191470250935689
+    ],
+    "n": 51
+   },
+   "frac_group_load_bearing (z>=tau)": 0.6470588235294118,
+   "gti_individual_mean": 0.5283194474370945,
+   "traces_with_individually_inert_steps": 38,
+   "redundant (inert alone, group z>=tau)": 24,
+   "vacuous (inert alone and as group)": 14
+  },
+  "grouped_evidence": {
+   "z_group_mean_ci": {
+    "mean": 1.6982268976922237,
+    "ci95": [
+     0.03603317865008567,
+     4.188193040828121
+    ],
+    "n": 9
+   },
+   "frac_group_load_bearing (z>=tau)": 0.1111111111111111
+  }
+ },
+ "c_ssrs/medreason": {
+  "n_traces": 98,
+  "forward_passes": 1393,
+  "type_matched_substitutions": 1026,
+  "type_matched_fallbacks_to_placeholder": 159,
+  "grf_placeholder_null": {
+   "mean": 0.38554773432435213,
+   "ci95": [
+    0.35213434325796455,
+    0.4176604934763374
+   ],
+   "n": 98
+  },
+  "grf_type_matched_null": {
+   "mean": 0.4733595396685148,
+   "ci95": [
+    0.4345350022640086,
+    0.5116983661766761
+   ],
+   "n": 98
+  },
+  "paired_delta_grf (placeholder - type_matched)": {
+   "mean": -0.0878118053441627,
+   "ci95": [
+    -0.11328314911197068,
+    -0.06247672709037096
+   ],
+   "n": 98
+  },
+  "load_shares_placeholder": {
+   "grounded_knowledge": 0.38554773432435213,
+   "ungrounded_knowledge": 0.2661804193792638,
+   "non_knowledge": 0.34827184629638414
+  },
+  "load_shares_type_matched": {
+   "grounded_knowledge": 0.4733595396685148,
+   "ungrounded_knowledge": 0.29325333494332667,
+   "non_knowledge": 0.2333871253881586
+  },
+  "grouped_knowledge": {
+   "n_traces_with_grounded_knowledge": 93,
+   "z_group_mean_ci": {
+    "mean": 13.836861645826923,
+    "ci95": [
+     11.810134396063068,
+     15.891642422227548
+    ],
+    "n": 93
+   },
+   "frac_group_load_bearing (z>=tau)": 0.8709677419354839,
+   "gti_individual_mean": 0.48899208556903556,
+   "traces_with_individually_inert_steps": 77,
+   "redundant (inert alone, group z>=tau)": 66,
+   "vacuous (inert alone and as group)": 11
+  },
+  "grouped_evidence": {
+   "z_group_mean_ci": {
+    "mean": 2.0727923250226152,
+    "ci95": [
+     0.6856090455559999,
+     3.6481251261182814
+    ],
+    "n": 17
+   },
+   "frac_group_load_bearing (z>=tau)": 0.35294117647058826
+  }
+ },
+ "edaic/kg_rag": {
+  "n_traces": 56,
+  "forward_passes": 800,
+  "type_matched_substitutions": 274,
+  "type_matched_fallbacks_to_placeholder": 375,
+  "grf_placeholder_null": {
+   "mean": 0.09533660489776048,
+   "ci95": [
+    0.06955541667255082,
+    0.12495334561981249
+   ],
+   "n": 56
+  },
+  "grf_type_matched_null": {
+   "mean": 0.08171129386321893,
+   "ci95": [
+    0.05393504999597069,
+    0.11651955204305686
+   ],
+   "n": 56
+  },
+  "paired_delta_grf (placeholder - type_matched)": {
+   "mean": 0.013625311034541562,
+   "ci95": [
+    -0.0031760273495458,
+    0.03056204353274655
+   ],
+   "n": 56
+  },
+  "load_shares_placeholder": {
+   "grounded_knowledge": 0.09533660489776048,
+   "ungrounded_knowledge": 0.3462053669787428,
+   "non_knowledge": 0.5584580281234967
+  },
+  "load_shares_type_matched": {
+   "grounded_knowledge": 0.08171129386321893,
+   "ungrounded_knowledge": 0.3594300319711502,
+   "non_knowledge": 0.5588586741656308
+  },
+  "grouped_knowledge": {
+   "n_traces_with_grounded_knowledge": 40,
+   "z_group_mean_ci": {
+    "mean": 3.2177194607446955,
+    "ci95": [
+     1.3694527764092037,
+     5.541755691613829
+    ],
+    "n": 40
+   },
+   "frac_group_load_bearing (z>=tau)": 0.325,
+   "gti_individual_mean": 0.6828373015873016,
+   "traces_with_individually_inert_steps": 31,
+   "redundant (inert alone, group z>=tau)": 9,
+   "vacuous (inert alone and as group)": 22
+  },
+  "grouped_evidence": {
+   "z_group_mean_ci": {
+    "mean": 2.079203281741083,
+    "ci95": [
+     1.2514829581756883,
+     3.049130458320948
+    ],
+    "n": 55
+   },
+   "frac_group_load_bearing (z>=tau)": 0.2727272727272727
+  }
+ },
+ "c_ssrs/kg_rag": {
+  "n_traces": 100,
+  "forward_passes": 1247,
+  "type_matched_substitutions": 375,
+  "type_matched_fallbacks_to_placeholder": 598,
+  "grf_placeholder_null": {
+   "mean": 0.14970699848254393,
+   "ci95": [
+    0.12151413434483117,
+    0.1798868461148549
+   ],
+   "n": 100
+  },
+  "grf_type_matched_null": {
+   "mean": 0.17486674305476138,
+   "ci95": [
+    0.1357642204363322,
+    0.21700192324045448
+   ],
+   "n": 100
+  },
+  "paired_delta_grf (placeholder - type_matched)": {
+   "mean": -0.025159744572217417,
+   "ci95": [
+    -0.05217197064880707,
+    0.0003291407542496637
+   ],
+   "n": 100
+  },
+  "load_shares_placeholder": {
+   "grounded_knowledge": 0.14970699848254393,
+   "ungrounded_knowledge": 0.3725518182962243,
+   "non_knowledge": 0.4777411832212317
+  },
+  "load_shares_type_matched": {
+   "grounded_knowledge": 0.17486674305476138,
+   "ungrounded_knowledge": 0.39396514908071767,
+   "non_knowledge": 0.431168107864521
+  },
+  "grouped_knowledge": {
+   "n_traces_with_grounded_knowledge": 80,
+   "z_group_mean_ci": {
+    "mean": 3.7609550513008068,
+    "ci95": [
+     2.4959497516535043,
+     5.1627728921827405
+    ],
+    "n": 80
+   },
+   "frac_group_load_bearing (z>=tau)": 0.3375,
+   "gti_individual_mean": 0.62375,
+   "traces_with_individually_inert_steps": 65,
+   "redundant (inert alone, group z>=tau)": 20,
+   "vacuous (inert alone and as group)": 45
+  },
+  "grouped_evidence": {
+   "z_group_mean_ci": {
+    "mean": 1.6060668850397213,
+    "ci95": [
+     1.0041844523017942,
+     2.308123916419826
+    ],
+    "n": 94
+   },
+   "frac_group_load_bearing (z>=tau)": 0.2127659574468085
+  }
+ }
+}

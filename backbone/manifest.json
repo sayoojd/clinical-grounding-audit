@@ -1,0 +1,38 @@
+{
+ "backbone_version": "v1.0.0",
+ "backbone_hash": "fb6824e5a3ffd37f15e00e0bdde7d3180a826d3e8bf0e64a8d6a012fdbb7174f",
+ "provenance": "canonical",
+ "built_utc": "2026-08-06T08:19:29.342047+00:00",
+ "n_nodes": 60,
+ "n_edges": 86,
+ "n_axioms": 12,
+ "validation": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "unmapped_nodes": [
+   "QUAL_count_ge5",
+   "QUAL_mandatory_met",
+   "SEV_none",
+   "SYM_wish_dead"
+  ],
+  "contested_edges": 3
+ },
+ "snomed": {
+  "endpoint": "https://tx.fhir.org/r4",
+  "release": "http://snomed.info/sct/900000000000207008/version/20250201",
+  "n_codes": 48,
+  "n_verified": 48,
+  "problems": []
+ },
+ "owl_reasoner": {
+  "consistent": true,
+  "message": "consistent (Pellet)"
+ },
+ "artifacts": {
+  "owl": "backbone/owl/cgr_backbone.owl",
+  "jsonld": "backbone/jsonld/cgr_backbone.jsonld",
+  "snomed_map": "backbone/snomed/snomed_map.csv",
+  "asp_rules": "backbone/rules.lp"
+ }
+}

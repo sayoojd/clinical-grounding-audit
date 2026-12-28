@@ -1,0 +1,205 @@
+{
+ "min_uses": 15,
+ "concepts": [
+  {
+   "concept": "PHQ8_4_tired",
+   "majority_label": "mild",
+   "n_entailed": 19,
+   "n_failed": 17,
+   "p_majority_given_entailed": 0.8947368421052632,
+   "p_majority_given_failed": 0.47058823529411764,
+   "shortcut_suspect": false
+  },
+  {
+   "concept": "QUAL_duration_2w",
+   "majority_label": "moderate",
+   "n_entailed": 18,
+   "n_failed": 89,
+   "p_majority_given_entailed": 0.4444444444444444,
+   "p_majority_given_failed": 0.5393258426966292,
+   "shortcut_suspect": true
+  },
+  {
+   "concept": "QUAL_impairment",
+   "majority_label": "moderate",
+   "n_entailed": 52,
+   "n_failed": 159,
+   "p_majority_given_entailed": 0.40384615384615385,
+   "p_majority_given_failed": 0.4088050314465409,
+   "shortcut_suspect": true
+  },
+  {
+   "concept": "QUAL_mandatory_met",
+   "majority_label": "moderate",
+   "n_entailed": 71,
+   "n_failed": 23,
+   "p_majority_given_entailed": 0.39436619718309857,
+   "p_majority_given_failed": 0.4782608695652174,
+   "shortcut_suspect": true
+  },
+  {
+   "concept": "RF_anxiety",
+   "majority_label": "moderate",
+   "n_entailed": 70,
+   "n_failed": 37,
+   "p_majority_given_entailed": 0.4,
+   "p_majority_given_failed": 0.35135135135135137,
+   "shortcut_suspect": false
+  },
+  {
+   "concept": "RF_hopelessness",
+   "majority_label": "moderate",
+   "n_entailed": 173,
+   "n_failed": 195,
+   "p_majority_given_entailed": 0.4624277456647399,
+   "p_majority_given_failed": 0.46153846153846156,
+   "shortcut_suspect": true
+  },
+  {
+   "concept": "RF_ptsd",
+   "majority_label": "moderate",
+   "n_entailed": 26,
+   "n_failed": 55,
+   "p_majority_given_entailed": 0.19230769230769232,
+   "p_majority_given_failed": 0.36363636363636365,
+   "shortcut_suspect": false
+  },
+  {
+   "concept": "RF_social_isolation",
+   "majority_label": "moderate",
+   "n_entailed": 97,
+   "n_failed": 81,
+   "p_majority_given_entailed": 0.25773195876288657,
+   "p_majority_given_failed": 0.35802469135802467,
+   "shortcut_suspect": false
+  },
+  {
+   "concept": "SYM_depressed_mood",
+   "majority_label": "moderate",
+   "n_entailed": 268,
+   "n_failed": 301,
+   "p_majority_given_entailed": 0.3843283582089552,
+   "p_majority_given_failed": 0.36212624584717606,
+   "shortcut_suspect": false
+  },
+  {
+   "concept": "SYM_fatigue",
+   "majority_label": "moderate",
+   "n_entailed": 151,
+   "n_failed": 43,
+   "p_majority_given_entailed": 0.26490066225165565,
+   "p_majority_given_failed": 0.11627906976744186,
+   "shortcut_suspect": false
+  },
+  {
+   "concept": "SYM_guilt",
+   "majority_label": "modsevere",
+   "n_entailed": 36,
+   "n_failed": 163,
+   "p_majority_given_entailed": 0.3611111111111111,
+   "p_majority_given_failed": 0.27607361963190186,
+   "shortcut_suspect": false
+  },
+  {
+   "concept": "SYM_ideation_with_intent",
+   "majority_label": "high",
+   "n_entailed": 30,
+   "n_failed": 115,
+   "p_majority_given_entailed": 0.7666666666666667,
+   "p_majority_given_failed": 0.808695652173913,
+   "shortcut_suspect": true
+  },
+  {
+   "concept": "SYM_ideation_with_method",
+   "majority_label": "high",
+   "n_entailed": 21,
+   "n_failed": 31,
+   "p_majority_given_entailed": 0.6666666666666666,
+   "p_majority_given_failed": 0.4838709677419355,
+   "shortcut_suspect": false
+  },
+  {
+   "concept": "SYM_ideation_with_plan",
+   "majority_label": "high",
+   "n_entailed": 18,
+   "n_failed": 196,
+   "p_majority_given_entailed": 0.8333333333333334,
+   "p_majority_given_failed": 0.4489795918367347,
+   "shortcut_suspect": false
+  },
+  {
+   "concept": "SYM_insomnia",
+   "majority_label": "modsevere",
+   "n_entailed": 21,
+   "n_failed": 39,
+   "p_majority_given_entailed": 0.38095238095238093,
+   "p_majority_given_failed": 0.4358974358974359,
+   "shortcut_suspect": true
+  },
+  {
+   "concept": "SYM_nonspecific_ideation",
+   "majority_label": "low",
+   "n_entailed": 95,
+   "n_failed": 225,
+   "p_majority_given_entailed": 0.7894736842105263,
+   "p_majority_given_failed": 0.7866666666666666,
+   "shortcut_suspect": true
+  },
+  {
+   "concept": "SYM_self_harm_thoughts",
+   "majority_label": "low",
+   "n_entailed": 158,
+   "n_failed": 198,
+   "p_majority_given_entailed": 0.6012658227848101,
+   "p_majority_given_failed": 0.4696969696969697,
+   "shortcut_suspect": false
+  },
+  {
+   "concept": "SYM_suicidal_behavior",
+   "majority_label": "high",
+   "n_entailed": 19,
+   "n_failed": 37,
+   "p_majority_given_entailed": 0.5263157894736842,
+   "p_majority_given_failed": 0.5135135135135135,
+   "shortcut_suspect": true
+  },
+  {
+   "concept": "SYM_suicidal_ideation",
+   "majority_label": "moderate",
+   "n_entailed": 182,
+   "n_failed": 214,
+   "p_majority_given_entailed": 0.37362637362637363,
+   "p_majority_given_failed": 0.2570093457943925,
+   "shortcut_suspect": false
+  },
+  {
+   "concept": "SYM_suicide_attempt",
+   "majority_label": "high",
+   "n_entailed": 41,
+   "n_failed": 45,
+   "p_majority_given_entailed": 0.8292682926829268,
+   "p_majority_given_failed": 0.6666666666666666,
+   "shortcut_suspect": false
+  },
+  {
+   "concept": "SYM_wish_dead",
+   "majority_label": "low",
+   "n_entailed": 70,
+   "n_failed": 228,
+   "p_majority_given_entailed": 0.5571428571428572,
+   "p_majority_given_failed": 0.631578947368421,
+   "shortcut_suspect": true
+  },
+  {
+   "concept": "SYM_worthlessness",
+   "majority_label": "mild",
+   "n_entailed": 24,
+   "n_failed": 140,
+   "p_majority_given_entailed": 0.375,
+   "p_majority_given_failed": 0.38571428571428573,
+   "shortcut_suspect": false
+  }
+ ],
+ "n_suspect": 9,
+ "n_scoreable": 22
+}

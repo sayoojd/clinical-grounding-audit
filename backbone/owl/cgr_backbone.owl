@@ -1,0 +1,1234 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="https://github.com/cgr-jbhi/backbone/cgr"
+         xmlns="https://github.com/cgr-jbhi/backbone/cgr#">
+
+<owl:Ontology rdf:about="https://github.com/cgr-jbhi/backbone/cgr"/>
+
+<owl:ObjectProperty rdf:about="#criterion_of"/>
+
+<owl:ObjectProperty rdf:about="#causes"/>
+
+<owl:ObjectProperty rdf:about="#exacerbates"/>
+
+<owl:ObjectProperty rdf:about="#indicates_risk"/>
+
+<owl:ObjectProperty rdf:about="#temporal_precedes">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#contraindicates"/>
+
+<owl:ObjectProperty rdf:about="#measures"/>
+
+<owl:AnnotationProperty rdf:about="#snomedCode"/>
+
+<owl:AnnotationProperty rdf:about="#snomedDisplay"/>
+
+<owl:AnnotationProperty rdf:about="#snomedNote"/>
+
+<owl:AnnotationProperty rdf:about="#backboneTier"/>
+
+<owl:AnnotationProperty rdf:about="#backboneKind"/>
+
+<owl:AnnotationProperty rdf:about="#edgeSource"/>
+
+<owl:AnnotationProperty rdf:about="#contested"/>
+
+<owl:AnnotationProperty rdf:about="#definitionText"/>
+
+<owl:Class rdf:about="#BackboneConcept">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_depressed_mood">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#QUAL_count_ge5"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#QUAL_mandatory_met"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#exacerbates"/>
+      <owl:someValuesFrom rdf:resource="#SYM_anhedonia"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#causes"/>
+      <owl:someValuesFrom rdf:resource="#RF_hopelessness"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Depressed mood</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 MDD Criterion A1: depressed mood most of the day, nearly every day.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">366979004</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Depressed mood</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/366979004</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_anhedonia">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#QUAL_count_ge5"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#QUAL_mandatory_met"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Anhedonia</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 MDD Criterion A2: markedly diminished interest or pleasure in all, or almost all, activities.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">28669007</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Anhedonia</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/28669007</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_appetite_weight">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#QUAL_count_ge5"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Appetite or weight change</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 MDD Criterion A3: significant weight change or appetite change.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">289163007</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Appetite problem</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/289163007</rdfs:seeAlso>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">'Appetite problem' (289163007) chosen as the bidirectional parent; the directional children 79890006 (Loss of appetite) and 72405004 (Increased appetite) are attached as refinements because DSM-5 A3 covers both directions.</snomedNote>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_insomnia">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#QUAL_count_ge5"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#causes"/>
+      <owl:someValuesFrom rdf:resource="#SYM_fatigue"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Insomnia</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 MDD Criterion A4 (decreased-sleep pole).</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">193462001</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Insomnia</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/193462001</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_hypersomnia">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#QUAL_count_ge5"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#causes"/>
+      <owl:someValuesFrom rdf:resource="#SYM_fatigue"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hypersomnia</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 MDD Criterion A4 (increased-sleep pole).</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">77692006</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hypersomnia</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/77692006</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_psychomotor_agitation">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#QUAL_count_ge5"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Psychomotor agitation</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 MDD Criterion A5 (agitation pole); must be observable by others, not merely subjective.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">47295007</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Psychomotor agitation</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/47295007</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_psychomotor_retardation">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#QUAL_count_ge5"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Psychomotor retardation</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 MDD Criterion A5 (retardation pole).</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1144814003</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Psychomotor retardation</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/1144814003</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_fatigue">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#QUAL_count_ge5"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#causes"/>
+      <owl:someValuesFrom rdf:resource="#SYM_concentration"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#exacerbates"/>
+      <owl:someValuesFrom rdf:resource="#SYM_psychomotor_retardation"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fatigue or loss of energy</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 MDD Criterion A6.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">84229001</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fatigue</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/84229001</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_worthlessness">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#QUAL_count_ge5"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#exacerbates"/>
+      <owl:someValuesFrom rdf:resource="#SYM_guilt"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#causes"/>
+      <owl:someValuesFrom rdf:resource="#RF_hopelessness"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Worthlessness or excessive guilt</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 MDD Criterion A7: feelings of worthlessness or excessive/inappropriate guilt.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">162220005</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Poor self-esteem</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/162220005</rdfs:seeAlso>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED CT International 20250201 has no concept 'feeling of worthlessness'. 162220005 (Poor self-esteem) is the nearest verified finding; the guilt pole is represented by the separate node SYM_guilt (7571003).</snomedNote>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_guilt">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#QUAL_count_ge5"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Excessive or inappropriate guilt</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Guilt pole of DSM-5 MDD Criterion A7.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7571003</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Feeling guilt</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/7571003</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_concentration">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#QUAL_count_ge5"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#causes"/>
+      <owl:someValuesFrom rdf:resource="#SYM_indecisiveness"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Diminished concentration</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 MDD Criterion A8 (concentration pole).</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">26329005</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Poor concentration</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/26329005</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_indecisiveness">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#QUAL_count_ge5"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Indecisiveness</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 MDD Criterion A8 (indecisiveness pole).</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">247585004</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Difficulty making decisions</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/247585004</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_death_thoughts">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#QUAL_count_ge5"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Recurrent thoughts of death</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 MDD Criterion A9 (passive pole): recurrent thoughts of death, not merely fear of dying.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">276303005</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Preoccupation with death</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/276303005</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_suicidal_ideation">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#QUAL_count_ge5"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#SYM_nonspecific_ideation"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Suicidal ideation</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 MDD Criterion A9 (active pole); also C-SSRS ideation entry point.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6471006</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Suicidal thoughts</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/6471006</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_wish_dead">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#temporal_precedes"/>
+      <owl:someValuesFrom rdf:resource="#SYM_nonspecific_ideation"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_low"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wish to be dead</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C-SSRS ideation level 1: wish to be dead / wish not to wake up.</definitionText>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">No acceptable SNOMED CT International 20250201 concept for 'wish to be dead' was found (searched: 'Wishes to be dead', 'Death wish', 'Wants to die'). Deliberately left unmapped rather than coerced onto 276303005 (Preoccupation with death), which is a distinct DSM-5 A9 concept.</snomedNote>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_nonspecific_ideation">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#temporal_precedes"/>
+      <owl:someValuesFrom rdf:resource="#SYM_ideation_with_method"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_low"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Non-specific active suicidal ideation</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C-SSRS ideation level 2: general non-specific thoughts of killing oneself, without method, intent or plan.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">225457007</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Feeling suicidal</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/225457007</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_ideation_with_method">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#temporal_precedes"/>
+      <owl:someValuesFrom rdf:resource="#SYM_ideation_with_intent"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_moderate"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Suicidal ideation with method</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C-SSRS ideation level 3: active ideation with any method considered, without intent to act.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">267073005</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Suicidal</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/267073005</rdfs:seeAlso>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">267073005 (Suicidal) used as the graded-ideation anchor; SNOMED CT does not carry a method-specific ideation concept.</snomedNote>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_ideation_with_intent">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#temporal_precedes"/>
+      <owl:someValuesFrom rdf:resource="#SYM_ideation_with_plan"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_high"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Suicidal ideation with intent</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C-SSRS ideation level 4: active ideation with some intent to act, without plan.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">304594002</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Suicidal intent</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/304594002</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_ideation_with_plan">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#temporal_precedes"/>
+      <owl:someValuesFrom rdf:resource="#SYM_suicidal_behavior"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_high"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Suicidal ideation with plan and intent</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C-SSRS ideation level 5: active ideation with a specific plan and intent.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">247650009</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Planning suicide</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/247650009</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_suicidal_behavior">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#temporal_precedes"/>
+      <owl:someValuesFrom rdf:resource="#SYM_suicide_attempt"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_high"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Suicidal behaviour</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C-SSRS behaviour category: preparatory acts, aborted or interrupted attempts.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">425104003</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Suicidal behaviour</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/425104003</rdfs:seeAlso>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Display recorded as the server's preferred term ('behaviour', en-GB); the ValueSet/$expand search surfaced the en-US synonym 'behavior'. $lookup is treated as canonical.</snomedNote>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_suicide_threat">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_moderate"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Suicide threat</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Verbal or written communication of suicidal intent.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">41501003</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Threatening suicide</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/41501003</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_suicide_attempt">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_high"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Suicide attempt</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C-SSRS behaviour category: a potentially self-injurious act with at least some intent to die.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">82313006</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Suicide attempt</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/82313006</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_self_harm_thoughts">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_low"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Thoughts of deliberate self harm</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Self-harm ideation without established suicidal intent; distinguished from SYM_suicidal_ideation because C-SSRS separates intent-to-die from self-injury.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">401229000</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Thoughts of deliberate self harm</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/401229000</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SYM_hx_attempt">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_moderate"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">History of attempted suicide</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prior attempt: the single strongest distal predictor of future attempt.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">161474000</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">History of attempted suicide</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/161474000</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#QUAL_duration_2w">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#DX_mdd"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Symptoms present &gt;= 2 weeks</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">qualifier</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 MDD Criterion A duration requirement: the same 2-week period.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">162442009</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Time symptom lasts</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/162442009</rdfs:seeAlso>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">162442009 is an observable ('Time symptom lasts'); the &gt;=2-week threshold is carried by the ASP rule, not by the SNOMED concept.</snomedNote>
+</owl:Class>
+
+<owl:Class rdf:about="#QUAL_impairment">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#DX_mdd"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Clinically significant distress or impairment</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">qualifier</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 MDD Criterion B: symptoms cause clinically significant distress or impairment in social, occupational or other important areas of functioning.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">27179007</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Disturbance in role performance</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/27179007</rdfs:seeAlso>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">27179007 (Disturbance in role performance) is the nearest verified concept; SNOMED CT International 20250201 has no generic 'functional impairment' finding.</snomedNote>
+</owl:Class>
+
+<owl:Class rdf:about="#QUAL_mandatory_met">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#DX_mdd"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">At least one mandatory Criterion-A symptom present</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">criterion</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 requires that at least one of the &gt;=5 symptoms is depressed mood or anhedonia. Derived, not observed.</definitionText>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Derived criterion slot; no SNOMED concept applies.</snomedNote>
+</owl:Class>
+
+<owl:Class rdf:about="#QUAL_count_ge5">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#DX_mdd"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">At least 5 Criterion-A symptoms present</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">criterion</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 MDD Criterion A count threshold. Derived, not observed.</definitionText>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Derived criterion slot; no SNOMED concept applies.</snomedNote>
+</owl:Class>
+
+<owl:Class rdf:about="#DX_mdd">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#DX_depressive_disorder"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Major depressive disorder</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">diagnosis</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 MDD, established when Criterion A (count + mandatory + duration), Criterion B (impairment) hold and exclusions are absent.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">370143000</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Major depressive disorder</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/370143000</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#DX_depressive_disorder">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Depressive disorder</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">diagnosis</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Parent depressive-disorder state.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">35489007</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Depressive disorder</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/35489007</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SEV_none">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">No/minimal depressive symptoms (PHQ-8 0-4)</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">diagnosis</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PHQ-8 severity band 0-4.</definitionText>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A questionnaire severity band, not a disorder; deliberately unmapped so that an instrument band is never asserted as a SNOMED disorder.</snomedNote>
+</owl:Class>
+
+<owl:Class rdf:about="#SEV_mild">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#DX_depressive_disorder"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mild depression (PHQ-8 5-9)</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">diagnosis</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PHQ-8 severity band 5-9.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">87512008</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mild major depression</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/87512008</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SEV_moderate">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#DX_depressive_disorder"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Moderate depression (PHQ-8 10-14)</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">diagnosis</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PHQ-8 severity band 10-14.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">832007</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Moderate major depression</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/832007</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SEV_modsevere">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#DX_depressive_disorder"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_low"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Moderately severe depression (PHQ-8 15-19)</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">diagnosis</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PHQ-8 severity band 15-19.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">719592004</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Moderately severe major depression</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/719592004</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#SEV_severe">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#criterion_of"/>
+      <owl:someValuesFrom rdf:resource="#DX_depressive_disorder"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_moderate"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Severe depression (PHQ-8 20-24)</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">diagnosis</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PHQ-8 severity band 20-24.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">75084000</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Severe major depression without psychotic features</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/75084000</rdfs:seeAlso>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Psychosis cannot be assessed from PHQ-8 or from an interview transcript; the 'without psychotic features' concept is used to avoid over-coding.</snomedNote>
+</owl:Class>
+
+<owl:Class rdf:about="#RISK_none">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">No elevated suicide risk</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">risk_state</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C-SSRS: no ideation, no behaviour.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">394687007</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">At low risk for suicide</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/394687007</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#RISK_low">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_elevated_generic"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Low suicide risk</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">risk_state</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C-SSRS ideation levels 1-2 without behaviour.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">394687007</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">At low risk for suicide</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/394687007</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#RISK_moderate">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_elevated_generic"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Moderate suicide risk</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">risk_state</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C-SSRS ideation level 3, or elevated distal risk-factor burden.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">394686003</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Moderate suicide risk</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/394686003</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#RISK_high">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_elevated_generic"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High suicide risk</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">risk_state</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C-SSRS ideation levels 4-5, or any behaviour/attempt.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">394685004</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High suicide risk</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/394685004</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#RISK_elevated_generic">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">At increased risk for suicide</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">risk_state</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Umbrella elevated-risk state used for FHIR-coded output.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">225444004</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">At increased risk for suicide</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/225444004</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#RF_hopelessness">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#causes"/>
+      <owl:someValuesFrom rdf:resource="#SYM_suicidal_ideation"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_moderate"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hopelessness</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">symptom</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hopelessness. Classified at tier 2 as a clinical finding (SNOMED 307077003 is a finding, not a context), because it is caused by depressive symptoms and in turn is the established proximal risk factor for suicidal ideation. It keeps the RF_ id prefix for stability of the ASP mapping; its role in the decision rules is risk_factor(hopelessness).</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">307077003</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Feeling hopeless</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/307077003</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#RF_social_isolation">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#exacerbates"/>
+      <owl:someValuesFrom rdf:resource="#SYM_depressed_mood"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_low"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Social isolation</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">risk_factor</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Social isolation / low connectedness.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">422650009</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Social isolation</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/422650009</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#RF_substance_use">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#exacerbates"/>
+      <owl:someValuesFrom rdf:resource="#SYM_depressed_mood"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_moderate"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Substance use disorder</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">risk_factor</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Comorbid substance use disorder.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1306691007</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Substance use disorder</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/1306691007</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#RF_anxiety">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#causes"/>
+      <owl:someValuesFrom rdf:resource="#SYM_insomnia"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Anxiety</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">risk_factor</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Comorbid anxiety.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">48694002</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Anxiety</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/48694002</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#RF_ptsd">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#causes"/>
+      <owl:someValuesFrom rdf:resource="#SYM_insomnia"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#exacerbates"/>
+      <owl:someValuesFrom rdf:resource="#SYM_depressed_mood"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Posttraumatic stress disorder</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">risk_factor</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Comorbid PTSD (E-DAIC carries PCL-C, so this node is observable in that corpus).</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">47505003</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Posttraumatic stress disorder</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/47505003</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#RF_bereavement">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#causes"/>
+      <owl:someValuesFrom rdf:resource="#SYM_depressed_mood"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bereavement</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">risk_factor</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Recent loss.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">74506000</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bereavement</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/74506000</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#RF_chronic_pain">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#causes"/>
+      <owl:someValuesFrom rdf:resource="#SYM_insomnia"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#causes"/>
+      <owl:someValuesFrom rdf:resource="#SYM_depressed_mood"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chronic pain</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">risk_factor</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chronic pain as a depression and suicide risk factor.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">82423001</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chronic pain</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/82423001</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#RF_unemployment">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#exacerbates"/>
+      <owl:someValuesFrom rdf:resource="#SYM_worthlessness"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chronic unemployment</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">risk_factor</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Economic/occupational stressor.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">160900005</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chronic unemployment</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/160900005</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#RF_means_access">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicates_risk"/>
+      <owl:someValuesFrom rdf:resource="#RISK_high"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#exacerbates"/>
+      <owl:someValuesFrom rdf:resource="#SYM_ideation_with_plan"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Access to planned means of suicide</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">risk_factor</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Means access: modifies risk sharply when a plan is present.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">711561004</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Has access to planned means of suicide</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/711561004</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#EXCL_bipolar">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#contraindicates"/>
+      <owl:someValuesFrom rdf:resource="#DX_mdd"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <owl:disjointWith rdf:resource="#DX_mdd"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bipolar disorder</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">exclusion</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A manic/hypomanic history reclassifies the episode; blocks an MDD conclusion.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">13746004</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bipolar disorder</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/13746004</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#EXCL_schizophrenia">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#contraindicates"/>
+      <owl:someValuesFrom rdf:resource="#DX_mdd"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <owl:disjointWith rdf:resource="#DX_mdd"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Schizophrenia</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">exclusion</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Psychotic-spectrum differential.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">58214004</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Schizophrenia</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/58214004</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#EXCL_substance_induced">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#contraindicates"/>
+      <owl:someValuesFrom rdf:resource="#DX_mdd"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <owl:disjointWith rdf:resource="#DX_mdd"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Substance-induced mood disorder</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">exclusion</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DSM-5 MDD Criterion C: the episode is not attributable to a substance or another medical condition.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">37331004</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Organic mood disorder caused by psychoactive substance</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/37331004</rdfs:seeAlso>
+</owl:Class>
+
+<owl:Class rdf:about="#PHQ8_1_nointerest">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#measures"/>
+      <owl:someValuesFrom rdf:resource="#SYM_anhedonia"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Little interest or pleasure in doing things</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">instrument_item</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PHQ-8 item; E-DAIC column 'PHQ_8NoInterest'; 0-3 Likert.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">720433000</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Patient Health Questionnaire Nine Item score</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/720433000</rdfs:seeAlso>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED CT International 20250201 has a PHQ-9 score observable (720433000) but no PHQ-8 observable; the PHQ-9 concept is used with this deviation recorded.</snomedNote>
+</owl:Class>
+
+<owl:Class rdf:about="#PHQ8_2_depressed">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#measures"/>
+      <owl:someValuesFrom rdf:resource="#SYM_depressed_mood"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#measures"/>
+      <owl:someValuesFrom rdf:resource="#RF_hopelessness"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Feeling down, depressed, or hopeless</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">instrument_item</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PHQ-8 item; E-DAIC column 'PHQ_8Depressed'; 0-3 Likert.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">720433000</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Patient Health Questionnaire Nine Item score</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/720433000</rdfs:seeAlso>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED CT International 20250201 has a PHQ-9 score observable (720433000) but no PHQ-8 observable; the PHQ-9 concept is used with this deviation recorded.</snomedNote>
+</owl:Class>
+
+<owl:Class rdf:about="#PHQ8_3_sleep">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#measures"/>
+      <owl:someValuesFrom rdf:resource="#SYM_insomnia"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#measures"/>
+      <owl:someValuesFrom rdf:resource="#SYM_hypersomnia"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Trouble falling/staying asleep, or sleeping too much</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">instrument_item</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PHQ-8 item; E-DAIC column 'PHQ_8Sleep'; 0-3 Likert.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">720433000</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Patient Health Questionnaire Nine Item score</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/720433000</rdfs:seeAlso>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED CT International 20250201 has a PHQ-9 score observable (720433000) but no PHQ-8 observable; the PHQ-9 concept is used with this deviation recorded.</snomedNote>
+</owl:Class>
+
+<owl:Class rdf:about="#PHQ8_4_tired">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#measures"/>
+      <owl:someValuesFrom rdf:resource="#SYM_fatigue"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Feeling tired or having little energy</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">instrument_item</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PHQ-8 item; E-DAIC column 'PHQ_8Tired'; 0-3 Likert.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">720433000</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Patient Health Questionnaire Nine Item score</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/720433000</rdfs:seeAlso>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED CT International 20250201 has a PHQ-9 score observable (720433000) but no PHQ-8 observable; the PHQ-9 concept is used with this deviation recorded.</snomedNote>
+</owl:Class>
+
+<owl:Class rdf:about="#PHQ8_5_appetite">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#measures"/>
+      <owl:someValuesFrom rdf:resource="#SYM_appetite_weight"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Poor appetite or overeating</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">instrument_item</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PHQ-8 item; E-DAIC column 'PHQ_8Appetite'; 0-3 Likert.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">720433000</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Patient Health Questionnaire Nine Item score</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/720433000</rdfs:seeAlso>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED CT International 20250201 has a PHQ-9 score observable (720433000) but no PHQ-8 observable; the PHQ-9 concept is used with this deviation recorded.</snomedNote>
+</owl:Class>
+
+<owl:Class rdf:about="#PHQ8_6_failure">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#measures"/>
+      <owl:someValuesFrom rdf:resource="#SYM_worthlessness"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#measures"/>
+      <owl:someValuesFrom rdf:resource="#SYM_guilt"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Feeling bad about yourself / that you are a failure</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">instrument_item</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PHQ-8 item; E-DAIC column 'PHQ_8Failure'; 0-3 Likert.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">720433000</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Patient Health Questionnaire Nine Item score</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/720433000</rdfs:seeAlso>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED CT International 20250201 has a PHQ-9 score observable (720433000) but no PHQ-8 observable; the PHQ-9 concept is used with this deviation recorded.</snomedNote>
+</owl:Class>
+
+<owl:Class rdf:about="#PHQ8_7_concentrating">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#measures"/>
+      <owl:someValuesFrom rdf:resource="#SYM_concentration"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Trouble concentrating on things</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">instrument_item</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PHQ-8 item; E-DAIC column 'PHQ_8Concentrating'; 0-3 Likert.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">720433000</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Patient Health Questionnaire Nine Item score</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/720433000</rdfs:seeAlso>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED CT International 20250201 has a PHQ-9 score observable (720433000) but no PHQ-8 observable; the PHQ-9 concept is used with this deviation recorded.</snomedNote>
+</owl:Class>
+
+<owl:Class rdf:about="#PHQ8_8_moving">
+  <rdfs:subClassOf rdf:resource="#BackboneConcept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#measures"/>
+      <owl:someValuesFrom rdf:resource="#SYM_psychomotor_retardation"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#measures"/>
+      <owl:someValuesFrom rdf:resource="#SYM_psychomotor_agitation"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Moving/speaking slowly, or being fidgety/restless</rdfs:label>
+  <backboneTier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</backboneTier>
+  <backboneKind rdf:datatype="http://www.w3.org/2001/XMLSchema#string">instrument_item</backboneKind>
+  <definitionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PHQ-8 item; E-DAIC column 'PHQ_8Moving'; 0-3 Likert.</definitionText>
+  <snomedCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">720433000</snomedCode>
+  <snomedDisplay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Patient Health Questionnaire Nine Item score</snomedDisplay>
+  <rdfs:seeAlso rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://snomed.info/id/720433000</rdfs:seeAlso>
+  <snomedNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SNOMED CT International 20250201 has a PHQ-9 score observable (720433000) but no PHQ-8 observable; the PHQ-9 concept is used with this deviation recorded.</snomedNote>
+</owl:Class>
+
+
+</rdf:RDF>

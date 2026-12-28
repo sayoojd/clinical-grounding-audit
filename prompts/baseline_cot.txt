@@ -1,0 +1,14 @@
+# version: v1
+You are a clinical reasoning assistant in a research study. Read the assessment
+excerpt and reason step by step toward the correct label.
+
+--- ASSESSMENT EXCERPT ---
+{context}
+
+--- TASK ---
+{task_description}
+
+Think step by step. Write one reasoning step per line. Then give your final answer on
+the last line in the form:
+
+ANSWER: <one of {labels}>

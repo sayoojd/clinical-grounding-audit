@@ -1,0 +1,138 @@
+{
+ "edaic": {
+  "undirected": {
+   "n_records_canonical": 56,
+   "n_records_variant": 56,
+   "delta_grf": {
+    "n_paired": 52,
+    "mean": 0.005046103968945009,
+    "ci95": [
+     -0.026481148042832404,
+     0.035038136791369204
+    ],
+    "p_wilcoxon": 0.4875665564813717,
+    "canonical_mean": 0.11848610506502819,
+    "variant_mean": 0.1134400010960832
+   },
+   "delta_entailment": {
+    "n_paired": 45,
+    "mean": 0.032741147741147746,
+    "ci95": [
+     -0.05832096298762965,
+     0.12550857784191116
+    ]
+   },
+   "delta_accuracy": {
+    "n_paired": 40,
+    "mean": -0.075,
+    "ci95": [
+     -0.225,
+     0.075
+    ],
+    "p_mcnemar": 0.5078125
+   },
+   "verdict": "NULL at this n: |dGRF| <= 0.035 admitted; direction not shown to carry work"
+  },
+  "flat": {
+   "n_records_canonical": 56,
+   "n_records_variant": 56,
+   "delta_grf": {
+    "n_paired": 51,
+    "mean": 0.007612057488454842,
+    "ci95": [
+     -0.02215688643496611,
+     0.0372216121491046
+    ],
+    "p_wilcoxon": 0.8615815523829747,
+    "canonical_mean": 0.11867451591019845,
+    "variant_mean": 0.11106245842174363
+   },
+   "delta_entailment": {
+    "n_paired": 46,
+    "mean": 0.10154501295805643,
+    "ci95": [
+     0.013928859485924707,
+     0.1921196315761533
+    ]
+   },
+   "delta_accuracy": {
+    "n_paired": 40,
+    "mean": -0.025,
+    "ci95": [
+     -0.15,
+     0.1
+    ],
+    "p_mcnemar": 1.0
+   },
+   "verdict": "NULL at this n: |dGRF| <= 0.037 admitted; direction not shown to carry work"
+  }
+ },
+ "c_ssrs": {
+  "undirected": {
+   "n_records_canonical": 500,
+   "n_records_variant": 100,
+   "delta_grf": {
+    "n_paired": 89,
+    "mean": 0.02505539840090799,
+    "ci95": [
+     -0.028375164768449295,
+     0.07661684856192066
+    ],
+    "p_wilcoxon": 0.20116439280323917,
+    "canonical_mean": 0.27761797069332694,
+    "variant_mean": 0.25256257229241896
+   },
+   "delta_entailment": {
+    "n_paired": 85,
+    "mean": 0.06434124698830582,
+    "ci95": [
+     0.008092935659112128,
+     0.1211825625355037
+    ]
+   },
+   "delta_accuracy": {
+    "n_paired": 71,
+    "mean": -0.07042253521126761,
+    "ci95": [
+     -0.16901408450704225,
+     0.014084507042253521
+    ],
+    "p_mcnemar": 0.2265625
+   },
+   "verdict": "NULL at this n: |dGRF| <= 0.077 admitted; direction not shown to carry work"
+  },
+  "flat": {
+   "n_records_canonical": 500,
+   "n_records_variant": 100,
+   "delta_grf": {
+    "n_paired": 90,
+    "mean": 0.0013459280633542569,
+    "ci95": [
+     -0.04095768053239304,
+     0.042987228555682745
+    ],
+    "p_wilcoxon": 0.7479876782557734,
+    "canonical_mean": 0.27179725717177616,
+    "variant_mean": 0.2704513291084219
+   },
+   "delta_entailment": {
+    "n_paired": 85,
+    "mean": 0.021574732457085393,
+    "ci95": [
+     -0.03260595123830418,
+     0.0739338749485808
+    ]
+   },
+   "delta_accuracy": {
+    "n_paired": 78,
+    "mean": -0.0641025641025641,
+    "ci95": [
+     -0.16666666666666666,
+     0.038461538461538464
+    ],
+    "p_mcnemar": 0.359283447265625
+   },
+   "verdict": "NULL at this n: |dGRF| <= 0.043 admitted; direction not shown to carry work"
+  }
+ }
+}

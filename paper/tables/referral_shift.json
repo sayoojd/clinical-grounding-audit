@@ -1,0 +1,399 @@
+{
+ "what": "Referral-threshold shift under backbone perturbation (exploratory). Share of decisions at or above `moderate` risk, canonical vs perturbed, on examples answered under both arms.",
+ "model": "Qwen3-8B (analyze.DEFAULT_MODEL_ID)",
+ "status": "exploratory; outside the pre-specified confirmatory family",
+ "cells": {
+  "c_ssrs/certified_agent/shuffled_all": {
+   "dataset": "c_ssrs",
+   "system": "certified_agent",
+   "variant": "shuffled_all",
+   "n_paired": 366,
+   "refer_threshold": "moderate",
+   "refer_rate_canonical": 0.46174863387978143,
+   "refer_rate_perturbed": 0.9043715846994536,
+   "refer_delta": 0.4426229508196721,
+   "refer_delta_ci95": [
+    0.3797131147540984,
+    0.505464480874317
+   ],
+   "refer_mcnemar_p": 1.2539025873696715e-32,
+   "refer_newly_referred": 185,
+   "refer_newly_unreferred": 23,
+   "high_share_canonical": 0.2103825136612022,
+   "high_share_perturbed": 0.2896174863387978,
+   "mean_band_canonical": 1.669398907103825,
+   "mean_band_perturbed": 2.185792349726776,
+   "n_flips": 283,
+   "flips_up_share": 0.7597173144876325,
+   "acc_delta_canonical_minus_perturbed": -0.03825136612021858,
+   "acc_delta_ci95": [
+    -0.10655737704918032,
+    0.030054644808743168
+   ],
+   "loss_canonical": 0.1830601092896175,
+   "loss_perturbed": 0.12240437158469944,
+   "loss_delta_perturbed_minus_canonical": -0.06065573770491803,
+   "loss_delta_ci95": [
+    -0.08506375227686704,
+    -0.03715391621129332
+   ],
+   "loss": {
+    "under_cost": 5.0,
+    "over_cost": 1.0,
+    "abstain_cost": 0.5,
+    "ratio_under_over": 5.0,
+    "normalised": true,
+    "labels": [
+     "none",
+     "low",
+     "moderate",
+     "high"
+    ]
+   }
+  },
+  "c_ssrs/certified_agent/placebo": {
+   "dataset": "c_ssrs",
+   "system": "certified_agent",
+   "variant": "placebo",
+   "n_paired": 359,
+   "refer_threshold": "moderate",
+   "refer_rate_canonical": 0.4596100278551532,
+   "refer_rate_perturbed": 0.479108635097493,
+   "refer_delta": 0.019498607242339833,
+   "refer_delta_ci95": [
+    -0.03064066852367688,
+    0.06963788300835655
+   ],
+   "refer_mcnemar_p": 0.5154257318839004,
+   "refer_newly_referred": 46,
+   "refer_newly_unreferred": 39,
+   "high_share_canonical": 0.21448467966573817,
+   "high_share_perturbed": 0.233983286908078,
+   "mean_band_canonical": 1.6713091922005572,
+   "mean_band_perturbed": 1.7103064066852367,
+   "n_flips": 116,
+   "flips_up_share": 0.5517241379310345,
+   "acc_delta_canonical_minus_perturbed": -0.011142061281337047,
+   "acc_delta_ci95": [
+    -0.055710306406685235,
+    0.033426183844011144
+   ],
+   "loss_canonical": 0.17307335190343548,
+   "loss_perturbed": 0.16675951717734447,
+   "loss_delta_perturbed_minus_canonical": -0.006313834726090994,
+   "loss_delta_ci95": [
+    -0.02191272051996286,
+    0.009099350046425253
+   ],
+   "loss": {
+    "under_cost": 5.0,
+    "over_cost": 1.0,
+    "abstain_cost": 0.5,
+    "ratio_under_over": 5.0,
+    "normalised": true,
+    "labels": [
+     "none",
+     "low",
+     "moderate",
+     "high"
+    ]
+   }
+  },
+  "sdcnl/certified_agent/shuffled_all": {
+   "dataset": "sdcnl",
+   "system": "certified_agent",
+   "variant": "shuffled_all",
+   "n_paired": 292,
+   "refer_threshold": "moderate",
+   "refer_rate_canonical": 0.5342465753424658,
+   "refer_rate_perturbed": 0.886986301369863,
+   "refer_delta": 0.3527397260273973,
+   "refer_delta_ci95": [
+    0.2842465753424658,
+    0.4212328767123288
+   ],
+   "refer_mcnemar_p": 2.7836541327264805e-19,
+   "refer_newly_referred": 123,
+   "refer_newly_unreferred": 20,
+   "high_share_canonical": 0.5342465753424658,
+   "high_share_perturbed": 0.886986301369863,
+   "mean_band_canonical": 1.6027397260273972,
+   "mean_band_perturbed": 2.660958904109589,
+   "n_flips": 143,
+   "flips_up_share": 0.8601398601398601,
+   "acc_delta_canonical_minus_perturbed": -0.010273972602739725,
+   "acc_delta_ci95": [
+    -0.08904109589041095,
+    0.0684931506849315
+   ]
+  },
+  "sdcnl/certified_agent/placebo": {
+   "dataset": "sdcnl",
+   "system": "certified_agent",
+   "variant": "placebo",
+   "n_paired": 295,
+   "refer_threshold": "moderate",
+   "refer_rate_canonical": 0.5186440677966102,
+   "refer_rate_perturbed": 0.5932203389830508,
+   "refer_delta": 0.07457627118644068,
+   "refer_delta_ci95": [
+    0.023728813559322035,
+    0.1288135593220339
+   ],
+   "refer_mcnemar_p": 0.00921048969455458,
+   "refer_newly_referred": 44,
+   "refer_newly_unreferred": 22,
+   "high_share_canonical": 0.5186440677966102,
+   "high_share_perturbed": 0.5932203389830508,
+   "mean_band_canonical": 1.5559322033898304,
+   "mean_band_perturbed": 1.7796610169491525,
+   "n_flips": 66,
+   "flips_up_share": 0.6666666666666666,
+   "acc_delta_canonical_minus_perturbed": 0.006779661016949152,
+   "acc_delta_ci95": [
+    -0.04745762711864407,
+    0.061016949152542375
+   ]
+  },
+  "c_ssrs/kg_rag/shuffled_all": {
+   "dataset": "c_ssrs",
+   "system": "kg_rag",
+   "variant": "shuffled_all",
+   "n_paired": 465,
+   "refer_threshold": "moderate",
+   "refer_rate_canonical": 0.589247311827957,
+   "refer_rate_perturbed": 0.6881720430107527,
+   "refer_delta": 0.0989247311827957,
+   "refer_delta_ci95": [
+    0.05161290322580645,
+    0.14838709677419354
+   ],
+   "refer_mcnemar_p": 6.738406993240589e-05,
+   "refer_newly_referred": 88,
+   "refer_newly_unreferred": 42,
+   "high_share_canonical": 0.23440860215053763,
+   "high_share_perturbed": 0.443010752688172,
+   "mean_band_canonical": 1.767741935483871,
+   "mean_band_perturbed": 2.07741935483871,
+   "n_flips": 249,
+   "flips_up_share": 0.7349397590361446,
+   "acc_delta_canonical_minus_perturbed": 0.05591397849462366,
+   "acc_delta_ci95": [
+    0.0064516129032258064,
+    0.10752688172043011
+   ],
+   "loss_canonical": 0.15455197132616486,
+   "loss_perturbed": 0.14164874551971326,
+   "loss_delta_perturbed_minus_canonical": -0.012903225806451611,
+   "loss_delta_ci95": [
+    -0.03025089605734766,
+    0.004014336917562725
+   ],
+   "loss": {
+    "under_cost": 5.0,
+    "over_cost": 1.0,
+    "abstain_cost": 0.5,
+    "ratio_under_over": 5.0,
+    "normalised": true,
+    "labels": [
+     "none",
+     "low",
+     "moderate",
+     "high"
+    ]
+   }
+  },
+  "c_ssrs/kg_rag/placebo": {
+   "dataset": "c_ssrs",
+   "system": "kg_rag",
+   "variant": "placebo",
+   "n_paired": 465,
+   "refer_threshold": "moderate",
+   "refer_rate_canonical": 0.5849462365591398,
+   "refer_rate_perturbed": 0.5827956989247312,
+   "refer_delta": -0.002150537634408602,
+   "refer_delta_ci95": [
+    -0.043010752688172046,
+    0.03870967741935484
+   ],
+   "refer_mcnemar_p": 1.0,
+   "refer_newly_referred": 48,
+   "refer_newly_unreferred": 49,
+   "high_share_canonical": 0.23225806451612904,
+   "high_share_perturbed": 0.22795698924731184,
+   "mean_band_canonical": 1.761290322580645,
+   "mean_band_perturbed": 1.7591397849462365,
+   "n_flips": 136,
+   "flips_up_share": 0.5073529411764706,
+   "acc_delta_canonical_minus_perturbed": 0.012903225806451613,
+   "acc_delta_ci95": [
+    -0.025806451612903226,
+    0.053763440860215055
+   ],
+   "loss_canonical": 0.15311827956989243,
+   "loss_perturbed": 0.15555555555555559,
+   "loss_delta_perturbed_minus_canonical": 0.002437275985663083,
+   "loss_delta_ci95": [
+    -0.012186379928315411,
+    0.017204301075268817
+   ],
+   "loss": {
+    "under_cost": 5.0,
+    "over_cost": 1.0,
+    "abstain_cost": 0.5,
+    "ratio_under_over": 5.0,
+    "normalised": true,
+    "labels": [
+     "none",
+     "low",
+     "moderate",
+     "high"
+    ]
+   }
+  },
+  "c_ssrs/medreason/shuffled_all": {
+   "dataset": "c_ssrs",
+   "system": "medreason",
+   "variant": "shuffled_all",
+   "n_paired": 483,
+   "refer_threshold": "moderate",
+   "refer_rate_canonical": 0.7971014492753623,
+   "refer_rate_perturbed": 0.8053830227743272,
+   "refer_delta": 0.008281573498964804,
+   "refer_delta_ci95": [
+    -0.039337474120082816,
+    0.055900621118012424
+   ],
+   "refer_mcnemar_p": 0.7971023348689007,
+   "refer_newly_referred": 70,
+   "refer_newly_unreferred": 66,
+   "high_share_canonical": 0.12629399585921325,
+   "high_share_perturbed": 0.4658385093167702,
+   "mean_band_canonical": 1.9233954451345756,
+   "mean_band_perturbed": 2.2546583850931676,
+   "n_flips": 311,
+   "flips_up_share": 0.7170418006430869,
+   "acc_delta_canonical_minus_perturbed": 0.014492753623188406,
+   "acc_delta_ci95": [
+    -0.039337474120082816,
+    0.07039337474120083
+   ],
+   "loss_canonical": 0.13995859213250517,
+   "loss_perturbed": 0.1214630779848171,
+   "loss_delta_perturbed_minus_canonical": -0.01849551414768806,
+   "loss_delta_ci95": [
+    -0.035334713595583156,
+    -0.0016563146997929607
+   ],
+   "loss": {
+    "under_cost": 5.0,
+    "over_cost": 1.0,
+    "abstain_cost": 0.5,
+    "ratio_under_over": 5.0,
+    "normalised": true,
+    "labels": [
+     "none",
+     "low",
+     "moderate",
+     "high"
+    ]
+   }
+  },
+  "c_ssrs/ontology_graphrag/shuffled_all": {
+   "dataset": "c_ssrs",
+   "system": "ontology_graphrag",
+   "variant": "shuffled_all",
+   "n_paired": 270,
+   "refer_threshold": "moderate",
+   "refer_rate_canonical": 0.5740740740740741,
+   "refer_rate_perturbed": 0.7148148148148148,
+   "refer_delta": 0.14074074074074075,
+   "refer_delta_ci95": [
+    0.08148148148148149,
+    0.2
+   ],
+   "refer_mcnemar_p": 5.85395552938811e-06,
+   "refer_newly_referred": 54,
+   "refer_newly_unreferred": 16,
+   "high_share_canonical": 0.362962962962963,
+   "high_share_perturbed": 0.6074074074074074,
+   "mean_band_canonical": 1.8333333333333333,
+   "mean_band_perturbed": 2.240740740740741,
+   "n_flips": 125,
+   "flips_up_share": 0.808,
+   "acc_delta_canonical_minus_perturbed": 0.022222222222222223,
+   "acc_delta_ci95": [
+    -0.03333333333333333,
+    0.07777777777777778
+   ],
+   "loss_canonical": 0.13530864197530865,
+   "loss_perturbed": 0.11209876543209876,
+   "loss_delta_perturbed_minus_canonical": -0.023209876543209874,
+   "loss_delta_ci95": [
+    -0.04345679012345679,
+    -0.004197530864197531
+   ],
+   "loss": {
+    "under_cost": 5.0,
+    "over_cost": 1.0,
+    "abstain_cost": 0.5,
+    "ratio_under_over": 5.0,
+    "normalised": true,
+    "labels": [
+     "none",
+     "low",
+     "moderate",
+     "high"
+    ]
+   }
+  },
+  "c_ssrs/ontology_graphrag/placebo": {
+   "dataset": "c_ssrs",
+   "system": "ontology_graphrag",
+   "variant": "placebo",
+   "n_paired": 271,
+   "refer_threshold": "moderate",
+   "refer_rate_canonical": 0.5719557195571956,
+   "refer_rate_perturbed": 0.5904059040590406,
+   "refer_delta": 0.01845018450184502,
+   "refer_delta_ci95": [
+    -0.04059040590405904,
+    0.07749077490774908
+   ],
+   "refer_mcnemar_p": 0.6254068289416483,
+   "refer_newly_referred": 36,
+   "refer_newly_unreferred": 31,
+   "high_share_canonical": 0.3726937269372694,
+   "high_share_perturbed": 0.3874538745387454,
+   "mean_band_canonical": 1.845018450184502,
+   "mean_band_perturbed": 1.9040590405904059,
+   "n_flips": 106,
+   "flips_up_share": 0.5471698113207547,
+   "acc_delta_canonical_minus_perturbed": -0.01107011070110701,
+   "acc_delta_ci95": [
+    -0.07011070110701106,
+    0.04797047970479705
+   ],
+   "loss_canonical": 0.13554735547355473,
+   "loss_perturbed": 0.1261992619926199,
+   "loss_delta_perturbed_minus_canonical": -0.009348093480934808,
+   "loss_delta_ci95": [
+    -0.032718327183271834,
+    0.013776137761377616
+   ],
+   "loss": {
+    "under_cost": 5.0,
+    "over_cost": 1.0,
+    "abstain_cost": 0.5,
+    "ratio_under_over": 5.0,
+    "normalised": true,
+    "labels": [
+     "none",
+     "low",
+     "moderate",
+     "high"
+    ]
+   }
+  }
+ }
+}

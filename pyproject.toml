@@ -1,0 +1,33 @@
+[project]
+name = "cgr"
+version = "1.0.0"
+description = "From Grounding to Decision: an interventional audit of knowledge-guided mental-health systems"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy==1.26.4",
+    "scipy==1.14.1",
+    "scikit-learn==1.5.2",
+    "statsmodels==0.14.4",
+    "networkx==3.4.2",
+    "owlready2==0.47",
+    "clingo==5.7.1",
+    "rank-bm25==0.2.2",
+    "matplotlib==3.9.3",
+    "fhir.resources==7.1.0",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "torch==2.5.1",
+    "transformers==4.47.1",
+    "accelerate==1.2.1",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

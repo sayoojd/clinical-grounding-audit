@@ -1,0 +1,249 @@
+{
+ "edaic": {
+  "systems": {
+   "cot": {
+    "n": 56,
+    "ent": 0.24285714285714285,
+    "gap": 0.19876643955152903,
+    "gap_k": 0.034384229986241736,
+    "grf_k_ci": [
+     0.15203953575965137,
+     0.26815793225683465
+    ],
+    "load_shares": {
+     "grounded_knowledge": 0.044090703305613786,
+     "ungrounded_knowledge": 0.19185874799766728,
+     "non_knowledge": 0.7640505486967191
+    },
+    "grf": 0.04409070330561382,
+    "grf_k": 0.20847291287090114
+   },
+   "kg_rag": {
+    "n": 56,
+    "ent": 0.22044124030731174,
+    "gap": 0.12510463540955127,
+    "gap_k": 0.0113618567854575,
+    "grf_k_ci": [
+     0.15798752653179077,
+     0.2643293345664738
+    ],
+    "load_shares": {
+     "grounded_knowledge": 0.09533660489776048,
+     "ungrounded_knowledge": 0.3462053669787428,
+     "non_knowledge": 0.5584580281234968
+    },
+    "grf": 0.09533660489776047,
+    "grf_k": 0.20907938352185423
+   },
+   "medreason": {
+    "n": 55,
+    "ent": 0.34212328372756173,
+    "gap": 0.11543003032578672,
+    "gap_k": 0.019512517035781652,
+    "grf_k_ci": [
+     0.27557084541140675,
+     0.36975929864029417
+    ],
+    "load_shares": {
+     "grounded_knowledge": 0.2266932534017751,
+     "ungrounded_knowledge": 0.48468710331120457,
+     "non_knowledge": 0.2886196432870204
+    },
+    "grf": 0.226693253401775,
+    "grf_k": 0.3226107666917802
+   },
+   "ontology_graphrag": {
+    "n": 56,
+    "ent": 0.25613919810348384,
+    "gap": 0.14026140774199297,
+    "gap_k": 0.026373981090209164,
+    "grf_k_ci": [
+     0.17668219377037628,
+     0.2870847664115903
+    ],
+    "load_shares": {
+     "grounded_knowledge": 0.11587779036149083,
+     "ungrounded_knowledge": 0.3100856409548683,
+     "non_knowledge": 0.574036568683641
+    },
+    "grf": 0.11587779036149087,
+    "grf_k": 0.22976521701327465
+   },
+   "mentallama": {
+    "n": 51,
+    "ent": 0.39215686274509803,
+    "gap": 0.19221217552663794,
+    "gap_k": 0.0,
+    "grf_k_ci": [
+     0.2549019607843137,
+     0.5294117647058824
+    ],
+    "load_shares": {
+     "grounded_knowledge": 0.1999446872184601,
+     "ungrounded_knowledge": 0.4585574238038183,
+     "non_knowledge": 0.34149788897772154
+    },
+    "grf": 0.1999446872184601,
+    "grf_k": 0.39215686274509803
+   },
+   "certified_agent": {
+    "n": 50,
+    "ent": 0.5041819846819847,
+    "gap": 0.3797078542565801,
+    "gap_k": -0.005207382383777934,
+    "grf_k_ci": [
+     0.4136449301869543,
+     0.6050780097856074
+    ],
+    "load_shares": {
+     "grounded_knowledge": 0.12447413042540457,
+     "ungrounded_knowledge": 0.17531498750904345,
+     "non_knowledge": 0.700210882065552
+    },
+    "grf": 0.12447413042540462,
+    "grf_k": 0.5093893670657625
+   }
+  },
+  "order_gap": [
+   "certified_agent",
+   "cot",
+   "mentallama",
+   "ontology_graphrag",
+   "kg_rag",
+   "medreason"
+  ],
+  "order_gap_k": [
+   "cot",
+   "ontology_graphrag",
+   "medreason",
+   "kg_rag",
+   "mentallama",
+   "certified_agent"
+  ],
+  "ordering_preserved": false
+ },
+ "c_ssrs": {
+  "systems": {
+   "cot": {
+    "n": 96,
+    "ent": 0.2334325396825397,
+    "gap": 0.16440832494397906,
+    "gap_k": 0.03730596735088069,
+    "grf_k_ci": [
+     0.15604858642088176,
+     0.23860174833465037
+    ],
+    "load_shares": {
+     "grounded_knowledge": 0.06902421473856062,
+     "ungrounded_knowledge": 0.3252984369254548,
+     "non_knowledge": 0.6056773483359846
+    },
+    "grf": 0.06902421473856066,
+    "grf_k": 0.19612657233165898
+   },
+   "kg_rag": {
+    "n": 100,
+    "ent": 0.29444733044733046,
+    "gap": 0.1447403319647865,
+    "gap_k": 0.004328535769177362,
+    "grf_k_ci": [
+     0.24088794426718924,
+     0.34182238571786705
+    ],
+    "load_shares": {
+     "grounded_knowledge": 0.14970699848254393,
+     "ungrounded_knowledge": 0.3725518182962243,
+     "non_knowledge": 0.4777411832212317
+    },
+    "grf": 0.14970699848254396,
+    "grf_k": 0.2901187946781531
+   },
+   "medreason": {
+    "n": 100,
+    "ent": 0.5124301822879862,
+    "gap": 0.1345934026501211,
+    "gap_k": -0.04981267938865882,
+    "grf_k_ci": [
+     0.5141188321532656,
+     0.6078684439247047
+    ],
+    "load_shares": {
+     "grounded_knowledge": 0.3778367796378651,
+     "ungrounded_knowledge": 0.2667680935374837,
+     "non_knowledge": 0.3553951268246513
+    },
+    "grf": 0.3778367796378651,
+    "grf_k": 0.562242861676645
+   },
+   "ontology_graphrag": {
+    "n": 100,
+    "ent": 0.28497979797979794,
+    "gap": 0.14262511225712773,
+    "gap_k": 0.023307869537239533,
+    "grf_k_ci": [
+     0.2203815293146819,
+     0.30353150141365404
+    ],
+    "load_shares": {
+     "grounded_knowledge": 0.14235468572267024,
+     "ungrounded_knowledge": 0.40662472419937645,
+     "non_knowledge": 0.4510205900779534
+    },
+    "grf": 0.1423546857226702,
+    "grf_k": 0.26167192844255843
+   },
+   "mentallama": {
+    "n": 43,
+    "ent": 0.3953488372093023,
+    "gap": 0.2026983225172827,
+    "gap_k": 0.0,
+    "grf_k_ci": [
+     0.2558139534883721,
+     0.5348837209302325
+    ],
+    "load_shares": {
+     "grounded_knowledge": 0.19265051469201963,
+     "ungrounded_knowledge": 0.3844386804873276,
+     "non_knowledge": 0.4229108048206527
+    },
+    "grf": 0.1926505146920196,
+    "grf_k": 0.3953488372093023
+   },
+   "certified_agent": {
+    "n": 87,
+    "ent": 0.5049617687548721,
+    "gap": 0.2209617757467561,
+    "gap_k": -0.0879655029985621,
+    "grf_k_ci": [
+     0.534876668269932,
+     0.6479287917624305
+    ],
+    "load_shares": {
+     "grounded_knowledge": 0.28399999300811607,
+     "ungrounded_knowledge": 0.18805637071183137,
+     "non_knowledge": 0.5279436362800525
+    },
+    "grf": 0.28399999300811596,
+    "grf_k": 0.5929272717534343
+   }
+  },
+  "order_gap": [
+   "certified_agent",
+   "mentallama",
+   "cot",
+   "kg_rag",
+   "ontology_graphrag",
+   "medreason"
+  ],
+  "order_gap_k": [
+   "cot",
+   "ontology_graphrag",
+   "kg_rag",
+   "mentallama",
+   "medreason",
+   "certified_agent"
+  ],
+  "ordering_preserved": false
+ },
+ "all_gap_k_positive": false
+}

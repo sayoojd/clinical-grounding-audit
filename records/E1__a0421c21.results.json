@@ -1,0 +1,282 @@
+{
+ "H1a_step_auc": {
+  "auc_mean": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ],
+  "per_seed": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "n_seeds": 5,
+  "sensitivity_at_tau": 1.0,
+  "specificity_at_tau": 1.0,
+  "tau_used": 2.618,
+  "tau_calibrated_youden": 1.7377152758010688,
+  "tau_calibrated_sensitivity": 1.0,
+  "tau_calibrated_specificity": 0.9954545454545455,
+  "tau_sensitivity_sweep": [
+   {
+    "tau": 0.25,
+    "sensitivity": 1.0,
+    "specificity": 0.645,
+    "youden_j": 0.645
+   },
+   {
+    "tau": 0.5,
+    "sensitivity": 1.0,
+    "specificity": 0.7101818181818181,
+    "youden_j": 0.7101818181818182
+   },
+   {
+    "tau": 0.75,
+    "sensitivity": 1.0,
+    "specificity": 0.7699090909090909,
+    "youden_j": 0.7699090909090909
+   },
+   {
+    "tau": 1.0,
+    "sensitivity": 1.0,
+    "specificity": 0.833,
+    "youden_j": 0.833
+   },
+   {
+    "tau": 1.5,
+    "sensitivity": 1.0,
+    "specificity": 0.9401818181818182,
+    "youden_j": 0.9401818181818182
+   },
+   {
+    "tau": 2.0,
+    "sensitivity": 1.0,
+    "specificity": 1.0,
+    "youden_j": 1.0
+   },
+   {
+    "tau": 3.0,
+    "sensitivity": 1.0,
+    "specificity": 1.0,
+    "youden_j": 1.0
+   }
+  ],
+  "passed": true
+ },
+ "H1b_gti_monotone": {
+  "curve": [
+   {
+    "n_decorative": 0,
+    "gti_mean": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 60
+   },
+   {
+    "n_decorative": 2,
+    "gti_mean": 0.39999999999999986,
+    "ci": [
+     0.39999999999999986,
+     0.39999999999999986
+    ],
+    "n": 60
+   },
+   {
+    "n_decorative": 4,
+    "gti_mean": 0.5714285714285712,
+    "ci": [
+     0.5714285714285712,
+     0.5714285714285712
+    ],
+    "n": 60
+   },
+   {
+    "n_decorative": 6,
+    "gti_mean": 0.6666666666666664,
+    "ci": [
+     0.6666666666666664,
+     0.6666666666666664
+    ],
+    "n": 60
+   },
+   {
+    "n_decorative": 8,
+    "gti_mean": 0.7272727272727273,
+    "ci": [
+     0.7272727272727273,
+     0.7272727272727273
+    ],
+    "n": 60
+   }
+  ],
+  "passed": true
+ },
+ "H1c_grf_monotone": {
+  "curve": [
+   {
+    "n_ungrounded_load_bearing": 0,
+    "grf_mean": 0.9983094700491725,
+    "ci": [
+     0.9982337576942338,
+     0.9983828135964621
+    ],
+    "n": 60
+   },
+   {
+    "n_ungrounded_load_bearing": 1,
+    "grf_mean": 0.8012524314728574,
+    "ci": [
+     0.8009992650175969,
+     0.8015009589895923
+    ],
+    "n": 60
+   },
+   {
+    "n_ungrounded_load_bearing": 2,
+    "grf_mean": 0.669204872871828,
+    "ci": [
+     0.668966440713603,
+     0.6694479789179342
+    ],
+    "n": 60
+   },
+   {
+    "n_ungrounded_load_bearing": 3,
+    "grf_mean": 0.573984539170424,
+    "ci": [
+     0.5737388369875762,
+     0.5742222174588449
+    ],
+    "n": 60
+   },
+   {
+    "n_ungrounded_load_bearing": 4,
+    "grf_mean": 0.5024662536095156,
+    "ci": [
+     0.5021872825054764,
+     0.5027493277013719
+    ],
+    "n": 60
+   }
+  ],
+  "passed": true
+ },
+ "H1d_inert_flag": {
+  "sensitivity": 0.95,
+  "specificity": 1.0,
+  "passed": true
+ },
+ "H1e_length_robustness": {
+  "auc_by_trace_length": {
+   "6": 0.9999999999999999,
+   "8": 1.0,
+   "10": 1.0,
+   "14": 0.9999999999999999,
+   "18": 1.0
+  },
+  "passed": true
+ },
+ "H1f_discriminant_validity": {
+  "pearson_r_grf_vs_accuracy": 0.03881178333796305,
+  "n": 240,
+  "passed": true,
+  "note": "a LOW correlation is the desired result: GRF must not be a proxy for accuracy"
+ },
+ "H1h_saturation_robustness": {
+  "sweep": [
+   {
+    "logit_gain": 1.0,
+    "divergence": "logit_l1",
+    "median_max_prob": 0.8962591806613693,
+    "auc": 1.0
+   },
+   {
+    "logit_gain": 1.0,
+    "divergence": "nldd",
+    "median_max_prob": 0.8962591806613693,
+    "auc": 0.9987345679012346
+   },
+   {
+    "logit_gain": 4.0,
+    "divergence": "logit_l1",
+    "median_max_prob": 0.9999694907735878,
+    "auc": 1.0
+   },
+   {
+    "logit_gain": 4.0,
+    "divergence": "nldd",
+    "median_max_prob": 0.9999694907735878,
+    "auc": 0.8175771604938271
+   },
+   {
+    "logit_gain": 12.0,
+    "divergence": "logit_l1",
+    "median_max_prob": 0.9999999999999807,
+    "auc": 1.0
+   },
+   {
+    "logit_gain": 12.0,
+    "divergence": "nldd",
+    "median_max_prob": 0.9999999999999807,
+    "auc": 0.7691820987654322
+   },
+   {
+    "logit_gain": 30.0,
+    "divergence": "logit_l1",
+    "median_max_prob": 1.0,
+    "auc": 1.0
+   },
+   {
+    "logit_gain": 30.0,
+    "divergence": "nldd",
+    "median_max_prob": 1.0,
+    "auc": 0.745625
+   }
+  ],
+  "auc_logit_scale_when_saturated": 1.0,
+  "auc_probability_scale_when_saturated": 0.757403549382716,
+  "passed": true,
+  "note": "the probability-scale column is retained to document WHY the logit scale is the default; it is not a competing option"
+ },
+ "H1g_controls_are_load_bearing": {
+  "heterogeneity_sweep": [
+   {
+    "gain_spread": 0.0,
+    "auc_raw": 1.0,
+    "auc_standardised": 1.0,
+    "global_threshold_youden_raw": 1.0,
+    "global_threshold_youden_standardised": 1.0
+   },
+   {
+    "gain_spread": 1.0,
+    "auc_raw": 0.999158950617284,
+    "auc_standardised": 1.0,
+    "global_threshold_youden_raw": 0.9870370370370369,
+    "global_threshold_youden_standardised": 1.0
+   },
+   {
+    "gain_spread": 2.0,
+    "auc_raw": 0.9564660493827161,
+    "auc_standardised": 1.0,
+    "global_threshold_youden_raw": 0.8129629629629629,
+    "global_threshold_youden_standardised": 1.0
+   },
+   {
+    "gain_spread": 3.0,
+    "auc_raw": 0.8876466049382716,
+    "auc_standardised": 1.0,
+    "global_threshold_youden_raw": 0.6180555555555556,
+    "global_threshold_youden_standardised": 1.0
+   }
+  ],
+  "auc_pooled_with_standardisation": 1.0,
+  "auc_pooled_without_standardisation": 0.9690305555555556,
+  "passed": true,
+  "note": "mu/sigma_null are per-trace, so standardisation cannot change WITHIN-trace ranking; it exists to make one global tau comparable ACROSS traces of differing scale. The sweep shows raw and standardised are equivalent on homogeneous traces and diverge as heterogeneity grows."
+ },
+ "E1_GATE_PASSED": true
+}

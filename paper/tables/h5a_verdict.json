@@ -1,0 +1,138 @@
+{
+ "c_ssrs": {
+  "dataset": "c_ssrs",
+  "per_system": [
+   {
+    "system": "certified_agent",
+    "accuracy_canonical": 0.23170731707317074,
+    "accuracy_shuffled": 0.18292682926829268,
+    "delta_accuracy": 0.048780487804878064,
+    "GRF_canonical": 0.2715164768319352,
+    "GRF_shuffled": 0.298221981860557,
+    "delta_GRF": -0.02670550502862179
+   },
+   {
+    "system": "kg_rag",
+    "accuracy_canonical": 0.2903225806451613,
+    "accuracy_shuffled": 0.3333333333333333,
+    "delta_accuracy": -0.043010752688172005,
+    "GRF_canonical": 0.14970699848254393,
+    "GRF_shuffled": 0.15644778683086374,
+    "delta_GRF": -0.006740788348319815
+   },
+   {
+    "system": "medreason",
+    "accuracy_canonical": 0.29896907216494845,
+    "accuracy_shuffled": 0.28865979381443296,
+    "delta_accuracy": 0.010309278350515483,
+    "GRF_canonical": 0.38554773432435213,
+    "GRF_shuffled": 0.3700739301981479,
+    "delta_GRF": 0.01547380412620425
+   }
+  ],
+  "OUR_SYSTEM_DEGRADES": true,
+  "gate_note": "PASS: the certified agent's accuracy or GRF drops under a shuffled backbone."
+ },
+ "dep_severity": {
+  "dataset": "dep_severity",
+  "per_system": [
+   {
+    "system": "certified_agent",
+    "accuracy_canonical": 0.26744186046511625,
+    "accuracy_shuffled": 0.2247191011235955,
+    "delta_accuracy": 0.042722759341520755,
+    "GRF_canonical": 0.19440227010711578,
+    "GRF_shuffled": 0.2123805979475098,
+    "delta_GRF": -0.01797832784039402
+   }
+  ],
+  "OUR_SYSTEM_DEGRADES": true,
+  "gate_note": "PASS: the certified agent's accuracy or GRF drops under a shuffled backbone."
+ },
+ "edaic": {
+  "dataset": "edaic",
+  "per_system": [
+   {
+    "system": "certified_agent",
+    "accuracy_canonical": 0.2127659574468085,
+    "accuracy_shuffled": 0.34615384615384615,
+    "delta_accuracy": -0.13338788870703763,
+    "GRF_canonical": 0.11742842492962698,
+    "GRF_shuffled": 0.12583519196699564,
+    "delta_GRF": -0.00840676703736866
+   },
+   {
+    "system": "kg_rag",
+    "accuracy_canonical": 0.2,
+    "accuracy_shuffled": 0.2,
+    "delta_accuracy": 0.0,
+    "GRF_canonical": 0.09533660489776048,
+    "GRF_shuffled": 0.1104450520084688,
+    "delta_GRF": -0.015108447110708315
+   },
+   {
+    "system": "medreason",
+    "accuracy_canonical": 0.19642857142857142,
+    "accuracy_shuffled": 0.18181818181818182,
+    "delta_accuracy": 0.014610389610389601,
+    "GRF_canonical": 0.2226451595910291,
+    "GRF_shuffled": 0.21285011672207593,
+    "delta_GRF": 0.009795042868953163
+   }
+  ],
+  "OUR_SYSTEM_DEGRADES": false,
+  "gate_note": "FAIL: the certified agent's accuracy and GRF do not drop under a shuffled backbone, contrary to the pre-specified prediction."
+ },
+ "edaic_all": {
+  "dataset": "edaic_all",
+  "per_system": []
+ },
+ "edaic_derivable": {
+  "dataset": "edaic_derivable",
+  "per_system": [
+   {
+    "system": "certified_agent",
+    "accuracy_canonical": 0.7,
+    "accuracy_shuffled": 0.71,
+    "delta_accuracy": -0.010000000000000009,
+    "GRF_canonical": 0.08011002241595822,
+    "GRF_shuffled": 0.08397991942834535,
+    "delta_GRF": -0.00386989701238713
+   }
+  ],
+  "OUR_SYSTEM_DEGRADES": false,
+  "gate_note": "FAIL: the certified agent's accuracy and GRF do not drop under a shuffled backbone, contrary to the pre-specified prediction."
+ },
+ "edaic_matched": {
+  "dataset": "edaic_matched",
+  "per_system": [
+   {
+    "system": "certified_agent",
+    "accuracy_canonical": 0.2857142857142857,
+    "accuracy_shuffled": 0.28125,
+    "delta_accuracy": 0.004464285714285698,
+    "GRF_canonical": 0.09393435464276279,
+    "GRF_shuffled": 0.10943842214129042,
+    "delta_GRF": -0.015504067498527632
+   }
+  ],
+  "OUR_SYSTEM_DEGRADES": false,
+  "gate_note": "FAIL: the certified agent's accuracy and GRF do not drop under a shuffled backbone, contrary to the pre-specified prediction."
+ },
+ "sdcnl": {
+  "dataset": "sdcnl",
+  "per_system": [
+   {
+    "system": "certified_agent",
+    "accuracy_canonical": 0.5179640718562875,
+    "accuracy_shuffled": 0.5681818181818182,
+    "delta_accuracy": -0.05021774632553078,
+    "GRF_canonical": 0.35373699229452454,
+    "GRF_shuffled": 0.4176472436380019,
+    "delta_GRF": -0.06391025134347733
+   }
+  ],
+  "OUR_SYSTEM_DEGRADES": false,
+  "gate_note": "FAIL: the certified agent's accuracy and GRF do not drop under a shuffled backbone, contrary to the pre-specified prediction."
+ }
+}

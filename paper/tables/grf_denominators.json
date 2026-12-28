@@ -1,0 +1,76 @@
+{
+ "what": "GRF under alternative denominators (exploratory robustness check).",
+ "status": "exploratory; outside the pre-specified confirmatory family",
+ "cells": {
+  "edaic/cot": {
+   "n": 56,
+   "grf": 0.044090703305613786,
+   "grf_no_evidence": 0.053091497270174245,
+   "grf_no_evidence_no_conclude": 0.10983196652776299,
+   "conclude_share": 0.4183070298485817
+  },
+  "edaic/kg_rag": {
+   "n": 56,
+   "grf": 0.09533660489776048,
+   "grf_no_evidence": 0.11873411165776517,
+   "grf_no_evidence_no_conclude": 0.18919568504415188,
+   "conclude_share": 0.31859491813763174
+  },
+  "edaic/medreason": {
+   "n": 55,
+   "grf": 0.2266932534017751,
+   "grf_no_evidence": 0.22915243941603933,
+   "grf_no_evidence_no_conclude": 0.3226107666917801,
+   "conclude_share": 0.2780439534181547
+  },
+  "edaic/ontology_graphrag": {
+   "n": 56,
+   "grf": 0.11587779036149083,
+   "grf_no_evidence": 0.13929437988013488,
+   "grf_no_evidence_no_conclude": 0.1742553050951948,
+   "conclude_share": 0.24447071516833185
+  },
+  "edaic/certified_agent": {
+   "n": 50,
+   "grf": 0.12447413042540457,
+   "grf_no_evidence": 0.151945599725725,
+   "grf_no_evidence_no_conclude": 0.3564141348297516,
+   "conclude_share": 0.4543569724091765
+  },
+  "c_ssrs/cot": {
+   "n": 96,
+   "grf": 0.06902421473856062,
+   "grf_no_evidence": 0.08873477423104782,
+   "grf_no_evidence_no_conclude": 0.15236304648627927,
+   "conclude_share": 0.35925488282666224
+  },
+  "c_ssrs/kg_rag": {
+   "n": 100,
+   "grf": 0.14970699848254393,
+   "grf_no_evidence": 0.17842522550655304,
+   "grf_no_evidence_no_conclude": 0.26939532080255946,
+   "conclude_share": 0.2790102761969759
+  },
+  "c_ssrs/medreason": {
+   "n": 98,
+   "grf": 0.38554773432435213,
+   "grf_no_evidence": 0.3895883071767111,
+   "grf_no_evidence_no_conclude": 0.569816465128156,
+   "conclude_share": 0.3152975406434317
+  },
+  "c_ssrs/ontology_graphrag": {
+   "n": 100,
+   "grf": 0.14235468572267024,
+   "grf_no_evidence": 0.16527479475294377,
+   "grf_no_evidence_no_conclude": 0.2433525540560822,
+   "conclude_share": 0.24996648052565695
+  },
+  "c_ssrs/certified_agent": {
+   "n": 87,
+   "grf": 0.28399999300811607,
+   "grf_no_evidence": 0.35182669720583665,
+   "grf_no_evidence_no_conclude": 0.5813271677538695,
+   "conclude_share": 0.32101412381300704
+  }
+ }
+}

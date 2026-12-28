@@ -1,0 +1,777 @@
+{
+ "edaic_all->dep_severity": {
+  "dataset_in_distribution": "edaic_all",
+  "dataset_shift": "dep_severity",
+  "system": "certified_agent",
+  "n_cal": 137,
+  "n_test": 138,
+  "n_shift": 300,
+  "c1_pass_rate_in_distribution": 0.10181818181818182,
+  "c1_denominator_traces": 275,
+  "n_records_without_trace": 0,
+  "c1_pass_rate_shift": 0.08333333333333333,
+  "loss": {
+   "under_cost": 5.0,
+   "over_cost": 1.0,
+   "abstain_cost": 0.5,
+   "ratio_under_over": 5.0,
+   "normalised": true,
+   "labels": [
+    "none",
+    "mild",
+    "moderate",
+    "modsevere",
+    "severe"
+   ]
+  },
+  "c3_informativeness": {
+   "n": 137,
+   "accuracy": 0.18248175182481752,
+   "median_max_prob": 0.9998665946201273,
+   "auc_confidence_vs_correct": 0.6975,
+   "c3_can_bind": true,
+   "note": "confidence ranks correctness, so conformal sets are informative and C3 binds."
+  },
+  "sweep": [
+   {
+    "alpha_target": 0.05,
+    "calibration": {
+     "gamma": 1.0,
+     "alpha": 0.05,
+     "alpha_target": 0.05,
+     "empirical_risk_certified": NaN,
+     "coverage": 0.0,
+     "n_certified": 0,
+     "n_total": 137,
+     "qhat": 0.8446073096100943,
+     "n_cal": 137,
+     "effective_coverage_level": 0.9565217391304348,
+     "loss": {
+      "under_cost": 5.0,
+      "over_cost": 1.0,
+      "abstain_cost": 0.5,
+      "ratio_under_over": 5.0,
+      "normalised": true,
+      "labels": [
+       "none",
+       "mild",
+       "moderate",
+       "modsevere",
+       "severe"
+      ]
+     },
+     "feasible": false,
+     "note": "No (gamma, alpha) on the grid achieves the risk target with non-zero coverage. The system cannot certify anything at this alpha_target on this calibration split. Reported as-is."
+    },
+    "in_distribution": {
+     "n": 138,
+     "n_certified": 0,
+     "coverage": 0.0,
+     "empirical_risk_certified": NaN,
+     "target_met": null,
+     "excess_risk": null
+    },
+    "shift": {
+     "n": 300,
+     "n_certified": 0,
+     "coverage": 0.0,
+     "empirical_risk_certified": NaN,
+     "target_met": null,
+     "excess_risk": null
+    }
+   },
+   {
+    "alpha_target": 0.1,
+    "calibration": {
+     "gamma": 1.0,
+     "alpha": 0.05,
+     "alpha_target": 0.1,
+     "empirical_risk_certified": NaN,
+     "coverage": 0.0,
+     "n_certified": 0,
+     "n_total": 137,
+     "qhat": 0.8446073096100943,
+     "n_cal": 137,
+     "effective_coverage_level": 0.9565217391304348,
+     "loss": {
+      "under_cost": 5.0,
+      "over_cost": 1.0,
+      "abstain_cost": 0.5,
+      "ratio_under_over": 5.0,
+      "normalised": true,
+      "labels": [
+       "none",
+       "mild",
+       "moderate",
+       "modsevere",
+       "severe"
+      ]
+     },
+     "feasible": false,
+     "note": "No (gamma, alpha) on the grid achieves the risk target with non-zero coverage. The system cannot certify anything at this alpha_target on this calibration split. Reported as-is."
+    },
+    "in_distribution": {
+     "n": 138,
+     "n_certified": 0,
+     "coverage": 0.0,
+     "empirical_risk_certified": NaN,
+     "target_met": null,
+     "excess_risk": null
+    },
+    "shift": {
+     "n": 300,
+     "n_certified": 0,
+     "coverage": 0.0,
+     "empirical_risk_certified": NaN,
+     "target_met": null,
+     "excess_risk": null
+    }
+   },
+   {
+    "alpha_target": 0.15,
+    "calibration": {
+     "gamma": 1.0,
+     "alpha": 0.05,
+     "alpha_target": 0.15,
+     "empirical_risk_certified": NaN,
+     "coverage": 0.0,
+     "n_certified": 0,
+     "n_total": 137,
+     "qhat": 0.8446073096100943,
+     "n_cal": 137,
+     "effective_coverage_level": 0.9565217391304348,
+     "loss": {
+      "under_cost": 5.0,
+      "over_cost": 1.0,
+      "abstain_cost": 0.5,
+      "ratio_under_over": 5.0,
+      "normalised": true,
+      "labels": [
+       "none",
+       "mild",
+       "moderate",
+       "modsevere",
+       "severe"
+      ]
+     },
+     "feasible": false,
+     "note": "No (gamma, alpha) on the grid achieves the risk target with non-zero coverage. The system cannot certify anything at this alpha_target on this calibration split. Reported as-is."
+    },
+    "in_distribution": {
+     "n": 138,
+     "n_certified": 0,
+     "coverage": 0.0,
+     "empirical_risk_certified": NaN,
+     "target_met": null,
+     "excess_risk": null
+    },
+    "shift": {
+     "n": 300,
+     "n_certified": 0,
+     "coverage": 0.0,
+     "empirical_risk_certified": NaN,
+     "target_met": null,
+     "excess_risk": null
+    }
+   },
+   {
+    "alpha_target": 0.2,
+    "calibration": {
+     "gamma": 1.0,
+     "alpha": 0.05,
+     "alpha_target": 0.2,
+     "empirical_risk_certified": NaN,
+     "coverage": 0.0,
+     "n_certified": 0,
+     "n_total": 137,
+     "qhat": 0.8446073096100943,
+     "n_cal": 137,
+     "effective_coverage_level": 0.9565217391304348,
+     "loss": {
+      "under_cost": 5.0,
+      "over_cost": 1.0,
+      "abstain_cost": 0.5,
+      "ratio_under_over": 5.0,
+      "normalised": true,
+      "labels": [
+       "none",
+       "mild",
+       "moderate",
+       "modsevere",
+       "severe"
+      ]
+     },
+     "feasible": false,
+     "note": "No (gamma, alpha) on the grid achieves the risk target with non-zero coverage. The system cannot certify anything at this alpha_target on this calibration split. Reported as-is."
+    },
+    "in_distribution": {
+     "n": 138,
+     "n_certified": 0,
+     "coverage": 0.0,
+     "empirical_risk_certified": NaN,
+     "target_met": null,
+     "excess_risk": null
+    },
+    "shift": {
+     "n": 300,
+     "n_certified": 0,
+     "coverage": 0.0,
+     "empirical_risk_certified": NaN,
+     "target_met": null,
+     "excess_risk": null
+    }
+   },
+   {
+    "alpha_target": 0.3,
+    "calibration": {
+     "gamma": 1.0,
+     "alpha": 0.05,
+     "alpha_target": 0.3,
+     "empirical_risk_certified": NaN,
+     "coverage": 0.0,
+     "n_certified": 0,
+     "n_total": 137,
+     "qhat": 0.8446073096100943,
+     "n_cal": 137,
+     "effective_coverage_level": 0.9565217391304348,
+     "loss": {
+      "under_cost": 5.0,
+      "over_cost": 1.0,
+      "abstain_cost": 0.5,
+      "ratio_under_over": 5.0,
+      "normalised": true,
+      "labels": [
+       "none",
+       "mild",
+       "moderate",
+       "modsevere",
+       "severe"
+      ]
+     },
+     "feasible": false,
+     "note": "No (gamma, alpha) on the grid achieves the risk target with non-zero coverage. The system cannot certify anything at this alpha_target on this calibration split. Reported as-is."
+    },
+    "in_distribution": {
+     "n": 138,
+     "n_certified": 0,
+     "coverage": 0.0,
+     "empirical_risk_certified": NaN,
+     "target_met": null,
+     "excess_risk": null
+    },
+    "shift": {
+     "n": 300,
+     "n_certified": 0,
+     "coverage": 0.0,
+     "empirical_risk_certified": NaN,
+     "target_met": null,
+     "excess_risk": null
+    }
+   }
+  ],
+  "fixed_threshold_ablation": {
+   "arms": [
+    {
+     "gamma_fixed": 0.0,
+     "conf_thr": 0.5,
+     "coverage": 0.0,
+     "n_certified": 0,
+     "empirical_risk_certified": NaN,
+     "meets_target": {
+      "0.05": null,
+      "0.1": null,
+      "0.15": null,
+      "0.2": null,
+      "0.3": null
+     }
+    },
+    {
+     "gamma_fixed": 0.0,
+     "conf_thr": 0.9,
+     "coverage": 0.0,
+     "n_certified": 0,
+     "empirical_risk_certified": NaN,
+     "meets_target": {
+      "0.05": null,
+      "0.1": null,
+      "0.15": null,
+      "0.2": null,
+      "0.3": null
+     }
+    },
+    {
+     "gamma_fixed": 0.25,
+     "conf_thr": 0.5,
+     "coverage": 0.0,
+     "n_certified": 0,
+     "empirical_risk_certified": NaN,
+     "meets_target": {
+      "0.05": null,
+      "0.1": null,
+      "0.15": null,
+      "0.2": null,
+      "0.3": null
+     }
+    },
+    {
+     "gamma_fixed": 0.25,
+     "conf_thr": 0.9,
+     "coverage": 0.0,
+     "n_certified": 0,
+     "empirical_risk_certified": NaN,
+     "meets_target": {
+      "0.05": null,
+      "0.1": null,
+      "0.15": null,
+      "0.2": null,
+      "0.3": null
+     }
+    },
+    {
+     "gamma_fixed": 0.5,
+     "conf_thr": 0.5,
+     "coverage": 0.0,
+     "n_certified": 0,
+     "empirical_risk_certified": NaN,
+     "meets_target": {
+      "0.05": null,
+      "0.1": null,
+      "0.15": null,
+      "0.2": null,
+      "0.3": null
+     }
+    },
+    {
+     "gamma_fixed": 0.5,
+     "conf_thr": 0.9,
+     "coverage": 0.0,
+     "n_certified": 0,
+     "empirical_risk_certified": NaN,
+     "meets_target": {
+      "0.05": null,
+      "0.1": null,
+      "0.15": null,
+      "0.2": null,
+      "0.3": null
+     }
+    }
+   ],
+   "verdict_by_alpha_target": {
+    "0.05": {
+     "best_fixed_coverage": 0.0,
+     "crc_coverage": 0.0,
+     "calibration_earns_its_keep": false
+    },
+    "0.1": {
+     "best_fixed_coverage": 0.0,
+     "crc_coverage": 0.0,
+     "calibration_earns_its_keep": false
+    },
+    "0.15": {
+     "best_fixed_coverage": 0.0,
+     "crc_coverage": 0.0,
+     "calibration_earns_its_keep": false
+    },
+    "0.2": {
+     "best_fixed_coverage": 0.0,
+     "crc_coverage": 0.0,
+     "calibration_earns_its_keep": false
+    },
+    "0.3": {
+     "best_fixed_coverage": 0.0,
+     "crc_coverage": 0.0,
+     "calibration_earns_its_keep": false
+    }
+   },
+   "note": "Conformal calibration with fixed thresholds. Same test split as the CRC rows; certify = C1 & not inert & GRF>=gamma & raw max-prob>=thr, with no calibration of any kind."
+  },
+  "H4_holds_in_distribution": false,
+  "H4_degrades_under_shift": false,
+  "n_records_using_confidence_proxy": 0
+ },
+ "c_ssrs->sdcnl": {
+  "dataset_in_distribution": "c_ssrs",
+  "dataset_shift": "sdcnl",
+  "system": "certified_agent",
+  "n_cal": 250,
+  "n_test": 250,
+  "n_shift": 379,
+  "c1_pass_rate_in_distribution": 0.08723404255319149,
+  "c1_denominator_traces": 470,
+  "n_records_without_trace": 30,
+  "c1_pass_rate_shift": 0.21108179419525067,
+  "loss": {
+   "under_cost": 5.0,
+   "over_cost": 1.0,
+   "abstain_cost": 0.5,
+   "ratio_under_over": 5.0,
+   "normalised": true,
+   "labels": [
+    "none",
+    "low",
+    "moderate",
+    "high"
+   ]
+  },
+  "c3_informativeness": {
+   "n": 250,
+   "accuracy": 0.248,
+   "median_max_prob": 0.9997335649727053,
+   "auc_confidence_vs_correct": 0.6721859986273164,
+   "c3_can_bind": true,
+   "note": "confidence ranks correctness, so conformal sets are informative and C3 binds."
+  },
+  "sweep": [
+   {
+    "alpha_target": 0.05,
+    "calibration": {
+     "gamma": 0.0,
+     "alpha": 0.2,
+     "alpha_target": 0.05,
+     "empirical_risk_certified": 0.0,
+     "coverage": 0.004,
+     "n_certified": 1,
+     "n_total": 250,
+     "qhat": 0.7927722063774384,
+     "n_cal": 250,
+     "effective_coverage_level": 0.8007968127490039,
+     "loss": {
+      "under_cost": 5.0,
+      "over_cost": 1.0,
+      "abstain_cost": 0.5,
+      "ratio_under_over": 5.0,
+      "normalised": true,
+      "labels": [
+       "none",
+       "low",
+       "moderate",
+       "high"
+      ]
+     },
+     "feasible": true,
+     "note": ""
+    },
+    "in_distribution": {
+     "n": 250,
+     "n_certified": 1,
+     "coverage": 0.004,
+     "empirical_risk_certified": 0.0,
+     "target_met": true,
+     "excess_risk": -0.05
+    },
+    "shift": {
+     "n": 379,
+     "n_certified": 7,
+     "coverage": 0.018469656992084433,
+     "empirical_risk_certified": 0.05714285714285715,
+     "target_met": false,
+     "excess_risk": 0.007142857142857145
+    }
+   },
+   {
+    "alpha_target": 0.1,
+    "calibration": {
+     "gamma": 0.0,
+     "alpha": 0.2,
+     "alpha_target": 0.1,
+     "empirical_risk_certified": 0.0,
+     "coverage": 0.004,
+     "n_certified": 1,
+     "n_total": 250,
+     "qhat": 0.7927722063774384,
+     "n_cal": 250,
+     "effective_coverage_level": 0.8007968127490039,
+     "loss": {
+      "under_cost": 5.0,
+      "over_cost": 1.0,
+      "abstain_cost": 0.5,
+      "ratio_under_over": 5.0,
+      "normalised": true,
+      "labels": [
+       "none",
+       "low",
+       "moderate",
+       "high"
+      ]
+     },
+     "feasible": true,
+     "note": ""
+    },
+    "in_distribution": {
+     "n": 250,
+     "n_certified": 1,
+     "coverage": 0.004,
+     "empirical_risk_certified": 0.0,
+     "target_met": true,
+     "excess_risk": -0.1
+    },
+    "shift": {
+     "n": 379,
+     "n_certified": 7,
+     "coverage": 0.018469656992084433,
+     "empirical_risk_certified": 0.05714285714285715,
+     "target_met": true,
+     "excess_risk": -0.04285714285714286
+    }
+   },
+   {
+    "alpha_target": 0.15,
+    "calibration": {
+     "gamma": 0.0,
+     "alpha": 0.2,
+     "alpha_target": 0.15,
+     "empirical_risk_certified": 0.0,
+     "coverage": 0.004,
+     "n_certified": 1,
+     "n_total": 250,
+     "qhat": 0.7927722063774384,
+     "n_cal": 250,
+     "effective_coverage_level": 0.8007968127490039,
+     "loss": {
+      "under_cost": 5.0,
+      "over_cost": 1.0,
+      "abstain_cost": 0.5,
+      "ratio_under_over": 5.0,
+      "normalised": true,
+      "labels": [
+       "none",
+       "low",
+       "moderate",
+       "high"
+      ]
+     },
+     "feasible": true,
+     "note": ""
+    },
+    "in_distribution": {
+     "n": 250,
+     "n_certified": 1,
+     "coverage": 0.004,
+     "empirical_risk_certified": 0.0,
+     "target_met": true,
+     "excess_risk": -0.15
+    },
+    "shift": {
+     "n": 379,
+     "n_certified": 7,
+     "coverage": 0.018469656992084433,
+     "empirical_risk_certified": 0.05714285714285715,
+     "target_met": true,
+     "excess_risk": -0.09285714285714285
+    }
+   },
+   {
+    "alpha_target": 0.2,
+    "calibration": {
+     "gamma": 0.0,
+     "alpha": 0.2,
+     "alpha_target": 0.2,
+     "empirical_risk_certified": 0.0,
+     "coverage": 0.004,
+     "n_certified": 1,
+     "n_total": 250,
+     "qhat": 0.7927722063774384,
+     "n_cal": 250,
+     "effective_coverage_level": 0.8007968127490039,
+     "loss": {
+      "under_cost": 5.0,
+      "over_cost": 1.0,
+      "abstain_cost": 0.5,
+      "ratio_under_over": 5.0,
+      "normalised": true,
+      "labels": [
+       "none",
+       "low",
+       "moderate",
+       "high"
+      ]
+     },
+     "feasible": true,
+     "note": ""
+    },
+    "in_distribution": {
+     "n": 250,
+     "n_certified": 1,
+     "coverage": 0.004,
+     "empirical_risk_certified": 0.0,
+     "target_met": true,
+     "excess_risk": -0.2
+    },
+    "shift": {
+     "n": 379,
+     "n_certified": 7,
+     "coverage": 0.018469656992084433,
+     "empirical_risk_certified": 0.05714285714285715,
+     "target_met": true,
+     "excess_risk": -0.14285714285714285
+    }
+   },
+   {
+    "alpha_target": 0.3,
+    "calibration": {
+     "gamma": 0.0,
+     "alpha": 0.2,
+     "alpha_target": 0.3,
+     "empirical_risk_certified": 0.0,
+     "coverage": 0.004,
+     "n_certified": 1,
+     "n_total": 250,
+     "qhat": 0.7927722063774384,
+     "n_cal": 250,
+     "effective_coverage_level": 0.8007968127490039,
+     "loss": {
+      "under_cost": 5.0,
+      "over_cost": 1.0,
+      "abstain_cost": 0.5,
+      "ratio_under_over": 5.0,
+      "normalised": true,
+      "labels": [
+       "none",
+       "low",
+       "moderate",
+       "high"
+      ]
+     },
+     "feasible": true,
+     "note": ""
+    },
+    "in_distribution": {
+     "n": 250,
+     "n_certified": 1,
+     "coverage": 0.004,
+     "empirical_risk_certified": 0.0,
+     "target_met": true,
+     "excess_risk": -0.3
+    },
+    "shift": {
+     "n": 379,
+     "n_certified": 7,
+     "coverage": 0.018469656992084433,
+     "empirical_risk_certified": 0.05714285714285715,
+     "target_met": true,
+     "excess_risk": -0.24285714285714283
+    }
+   }
+  ],
+  "fixed_threshold_ablation": {
+   "arms": [
+    {
+     "gamma_fixed": 0.0,
+     "conf_thr": 0.5,
+     "coverage": 0.06,
+     "n_certified": 15,
+     "empirical_risk_certified": 0.2533333333333333,
+     "meets_target": {
+      "0.05": false,
+      "0.1": false,
+      "0.15": false,
+      "0.2": false,
+      "0.3": true
+     }
+    },
+    {
+     "gamma_fixed": 0.0,
+     "conf_thr": 0.9,
+     "coverage": 0.056,
+     "n_certified": 14,
+     "empirical_risk_certified": 0.2476190476190476,
+     "meets_target": {
+      "0.05": false,
+      "0.1": false,
+      "0.15": false,
+      "0.2": false,
+      "0.3": true
+     }
+    },
+    {
+     "gamma_fixed": 0.25,
+     "conf_thr": 0.5,
+     "coverage": 0.052,
+     "n_certified": 13,
+     "empirical_risk_certified": 0.24102564102564103,
+     "meets_target": {
+      "0.05": false,
+      "0.1": false,
+      "0.15": false,
+      "0.2": false,
+      "0.3": true
+     }
+    },
+    {
+     "gamma_fixed": 0.25,
+     "conf_thr": 0.9,
+     "coverage": 0.048,
+     "n_certified": 12,
+     "empirical_risk_certified": 0.2333333333333333,
+     "meets_target": {
+      "0.05": false,
+      "0.1": false,
+      "0.15": false,
+      "0.2": false,
+      "0.3": true
+     }
+    },
+    {
+     "gamma_fixed": 0.5,
+     "conf_thr": 0.5,
+     "coverage": 0.0,
+     "n_certified": 0,
+     "empirical_risk_certified": NaN,
+     "meets_target": {
+      "0.05": null,
+      "0.1": null,
+      "0.15": null,
+      "0.2": null,
+      "0.3": null
+     }
+    },
+    {
+     "gamma_fixed": 0.5,
+     "conf_thr": 0.9,
+     "coverage": 0.0,
+     "n_certified": 0,
+     "empirical_risk_certified": NaN,
+     "meets_target": {
+      "0.05": null,
+      "0.1": null,
+      "0.15": null,
+      "0.2": null,
+      "0.3": null
+     }
+    }
+   ],
+   "verdict_by_alpha_target": {
+    "0.05": {
+     "best_fixed_coverage": 0.0,
+     "crc_coverage": 0.004,
+     "calibration_earns_its_keep": true
+    },
+    "0.1": {
+     "best_fixed_coverage": 0.0,
+     "crc_coverage": 0.004,
+     "calibration_earns_its_keep": true
+    },
+    "0.15": {
+     "best_fixed_coverage": 0.0,
+     "crc_coverage": 0.004,
+     "calibration_earns_its_keep": true
+    },
+    "0.2": {
+     "best_fixed_coverage": 0.0,
+     "crc_coverage": 0.004,
+     "calibration_earns_its_keep": true
+    },
+    "0.3": {
+     "best_fixed_coverage": 0.06,
+     "crc_coverage": 0.004,
+     "calibration_earns_its_keep": false
+    }
+   },
+   "note": "Conformal calibration with fixed thresholds. Same test split as the CRC rows; certify = C1 & not inert & GRF>=gamma & raw max-prob>=thr, with no calibration of any kind."
+  },
+  "H4_holds_in_distribution": true,
+  "H4_degrades_under_shift": true,
+  "n_records_using_confidence_proxy": 110,
+  "proxy_warning": "110 record(s) predate `label_probs` persistence and fall back to a confidence proxy. Re-run those systems so conformal calibration uses the model's real softmax throughout."
+ }
+}

@@ -1,0 +1,1051 @@
+# Claims ledger
+#
+# One entry per claim: the claim, the experiment and released artifacts that
+# test it, its status, and dated evidence entries. Refuted, withdrawn and
+# untestable claims are kept with their evidence.
+#
+# status: supported | refuted | withdrawn | untestable
+#   refuted     the experiment ran and did not support the claim.
+#   withdrawn   the experiment needs external annotation (clinician panel,
+#               raters, human-subjects study), which is out of the study's
+#               scope (scope decision of 2026-08-24). Carries withdrawn_reason
+#               and paper_statement (where the paper discloses it).
+#   untestable  the experiment ran and the hypothesis has no evaluable support
+#               (e.g. a certificate that fires on 0-2 decisions). Carries
+#               untestable_reason and paper_statement; reported as a finding
+#               about the system, never as support.
+#
+# Keys that contain a date (YYYY_MM_DD) are dated evidence entries; a later
+# entry may correct or supersede an earlier one, and both are kept. Paths are
+# relative to the repository root. records/runs.jsonl holds each run's
+# configuration and run-level summary; records/<run>.jsonl.gz holds the
+# per-example audit records where they exist. `section` refers to the outline
+# of the pre-specified protocol, not to the sections of the published paper.
+
+meta: {description: "Claims ledger of the study; refuted claims are retained. No claim asserts causal truth about the etiology of depression."}
+
+claims:
+
+  # ---------------------------------------------------------------- the resource
+  - id: C-BACKBONE-1
+    section: "IV. Backbone"
+    claim: >
+      We release a clinician-validatable knowledge backbone K = (V, E, A) of 60 nodes
+      and 86 typed edges, serialized as OWL 2, a JSON-LD typed DAG, and a SNOMED CT
+      mapping table, with 12 DSM-5/PHQ-8/C-SSRS decision rules as an answer-set program.
+    supported_by:
+      artifacts: [backbone/manifest.json, backbone/owl/cgr_backbone.owl,
+                  backbone/jsonld/cgr_backbone.jsonld, backbone/snomed/snomed_map.csv,
+                  backbone/rules.lp]
+      backbone_hash: fb6824e5a3ffd37f15e00e0bdde7d3180a826d3e8bf0e64a8d6a012fdbb7174f
+    status: supported
+
+  - id: C-BACKBONE-2
+    section: "IV. Backbone"
+    claim: >
+      Every SNOMED CT concept in the backbone was verified active and display-matched
+      against SNOMED CT International release 20250201 via a live FHIR terminology
+      server; four nodes carry no SNOMED concept and the gap is documented rather than
+      coerced onto a near-match.
+    supported_by:
+      artifacts: [backbone/manifest.json, backbone/snomed/snomed_map.csv]
+      note: "48/48 codes verified; unmapped: SYM_wish_dead, QUAL_count_ge5,
+             QUAL_mandatory_met, SEV_none"
+    status: supported
+
+  - id: C-BACKBONE-3
+    section: "IV. Backbone"
+    claim: >
+      The backbone's causal subgraph is acyclic and every arc respects the
+      ontology-imposed tier ordering of Hu et al. 2023; the OWL serialization is
+      consistent under a DL reasoner.
+    supported_by:
+      artifacts: [backbone/manifest.json]
+      note: "validation: 0 errors, 0 warnings; OWL consistent (Pellet)"
+    status: supported
+
+  - id: C-BACKBONE-4
+    section: "IV. Backbone"
+    claim: >
+      >=2 clinicians independently reviewed nodes and edges; inter-rater agreement on
+      edge acceptance is reported, contested edges are flagged and carry a sensitivity
+      analysis.
+    supported_by:
+      artifacts: []
+    status: withdrawn
+    withdrawn_reason: >
+      2026-08-24 scope decision: no external annotation in this project, so no
+      clinician panel and no inter-rater agreement. The resource is therefore
+      released as guideline-derived (SNOMED-verified, edge-provenance-annotated,
+      DL-consistent; C-BACKBONE-1..3), never as clinician-validated, and the
+      paper says so (Sections III-A and VI-C). The sensitivity half of this claim (contested edges get a
+      sensitivity analysis) does not need a panel and is delivered as
+      C-BACKBONE-5.
+    paper_statement: >
+      Section VI-C names clinician review of K with inter-rater agreement as a
+      next step; Section III-A reports the sensitivity to the three contested
+      edges (C-BACKBONE-5).
+
+  - id: C-BACKBONE-5
+    section: "III. Backbone — contested-edge sensitivity"
+    claim: >
+      No reported number depends on the three contested edges: rejecting all
+      three (treating every step that cites them as ungrounded) moves GRF by at
+      most .016 in any reported cell, and the certified agent never traverses
+      them at all.
+    supported_by:
+      artifacts: [paper/tables/backbone_sensitivity.json, scripts/report_backbone_sensitivity.py]
+    status: supported
+    evidence_2026_08_24: >
+      Contested edges (all `exacerbates`, one per provenance family):
+      depressed_mood->anhedonia (DSM-5), fatigue->psychomotor_retardation
+      (SNOMED), unemployment->worthlessness (suicide-risk literature).
+      Certified agent: 0 of 1,806 TRAVERSE_EDGE steps cite them (E-DAIC 0/546,
+      C-SSRS 0/1,260) -> dGRF exactly 0. MedReason cites them in 45 (E-DAIC)
+      and 103 (C-SSRS) steps carrying 1.3-1.9% of load -> GRF .223->.210 and
+      .379->.363 (paired bootstrap dGRF +.013 [.009,.017], +.016 [.013,.020]).
+      KG-RAG: +.007 / +.001. GRF recomputed from persisted per-step (op, g,
+      c_hat) and checked equal to the stored value before subtraction (0
+      mismatches). Matcher sanity: 205/240 (E-DAIC agent) and 1,101/1,260
+      (C-SSRS agent) traversals resolve to a real backbone edge, so "0 contested
+      citations" is a measurement, not a key mismatch (the first version keyed
+      on from/to and matched nothing; this check caught it).
+
+  # ------------------------------------------------------------------ the metric
+  - id: C-E1-1
+    section: "VI-A. Metric validity"
+    claim: >
+      GRF/GTI recover injected ground truth: standardised causal load separates
+      load-bearing from decorative steps at AUC 1.000 (95% CI 1.000-1.000) over
+      5 seeds, in the SATURATED, heterogeneous regime real models occupy.
+    supported_by:
+      experiment: E1
+      run_glob: "records/runs.jsonl (E1 runs)"
+      artifact: "records/E1__a0421c21.results.json:H1a_step_auc"
+    status: supported
+
+  - id: C-E1-2
+    section: "VI-A. Metric validity"
+    claim: >
+      GTI rises monotonically with injected grounded-but-decorative steps, and GRF
+      falls monotonically with the share of causal work carried by ungrounded steps.
+    supported_by:
+      experiment: E1
+      artifact: "records/E1__a0421c21.results.json:H1b_gti_monotone, records/E1__a0421c21.results.json:H1c_grf_monotone"
+    status: supported
+
+  - id: C-E1-3
+    section: "VI-A. Metric validity"
+    claim: >
+      The inert flag fires on traces whose answer is independent of the trace
+      (sensitivity 0.933, specificity 1.000).
+    supported_by:
+      experiment: E1
+      artifact: "records/E1__a0421c21.results.json:H1d_inert_flag"
+    status: supported
+    artifact_reread_2026_08_26: >
+      records/E1__a0421c21.results.json (the only E1 gate run retained) reads
+      sensitivity .950 / specificity 1.000, and the paper reports .950. The
+      .933 above came from an earlier gate run that was not retained.
+
+  - id: C-E1-4
+    section: "VI-A. Metric validity — DISCRIMINANT VALIDITY"
+    claim: >
+      GRF is not a proxy for accuracy (Pearson r = -0.02 on synthetic controls where
+      accuracy is assigned independently of groundedness by construction).
+    supported_by:
+      experiment: E1
+      artifact: "records/E1__a0421c21.results.json:H1f_discriminant_validity"
+    status: supported
+    artifact_reread_2026_08_26: >
+      records/E1__a0421c21.results.json: r = +0.039 (n=240). Same conclusion
+      (|r| < .05); the paper reports 0.04.
+    note: >
+      A low correlation is the desired result. If this claim were refuted, GRF
+      would be a redundant re-parameterisation of accuracy.
+
+  - id: C-E1-5
+    section: "VI-A. Metric validity — the confound controls"
+    claim: >
+      The confound controls are load-bearing rather than decorative: under realistic
+      cross-trace scale heterogeneity, removing the null standardisation degrades
+      global-threshold Youden J from 1.000 to 0.813 (spread 2.0) and 0.618
+      (spread 3.0). On homogeneous traces the two are equivalent, and we report that.
+    supported_by:
+      experiment: E1
+      artifact: "records/E1__a0421c21.results.json:H1g_controls_are_load_bearing"
+    status: supported
+
+  - id: C-E1-7
+    section: "VI-A. Metric validity — saturation robustness"
+    claim: >
+      The metric recovers ground truth when the scorer's label distribution is
+      SATURATED (max-probability ~1.0), the regime real instruction-tuned models
+      occupy: logit-scale AUC 1.000 where a probability-scale divergence gives 0.757.
+    supported_by:
+      experiment: E1
+      artifact: "records/E1__a0421c21.results.json:H1h_saturation_robustness"
+    status: supported
+    note: >
+      This hypothesis exists because an earlier probability-scale implementation
+      passed E1 at AUC 0.997 in an unsaturated synthetic regime and then degraded
+      to ~0.78 on the real models. A metric validated in a regime the experiments
+      do not occupy gives false confidence; see DECISIONS.md.
+
+  - id: C-E1-6
+    section: "VI-A. Metric validity — convergent validity"
+    claim: >
+      GRF correlates with clinician ratings of trace quality on a held-out subset.
+    supported_by:
+      experiment: E1-convergent
+    status: withdrawn
+    withdrawn_reason: >
+      2026-08-24 scope decision: no external annotation, hence no clinician
+      trace-quality ratings to correlate against. There is no computational
+      substitute for convergent validity against human judgment and none is
+      claimed: the within-project agreement of GRF_k with the entailment rate
+      (|Ent-GRF_k| <= .07, C-E2-1) is agreement between two automatic
+      measures, not validity. GRF's validity case rests on E1 (synthetic
+      ground truth, C-E1-1..7) and is stated as such.
+    paper_statement: >
+      Section III-D describes the validation as a synthetic gate; Section VI-C
+      names human validation of the instrument as a next step.
+
+  # ----------------------------------------------------------------- the finding
+  - id: C-E2-1
+    section: "VI-B. The finding"
+    claim: >
+      Knowledge-grounded systems show high step-level entailment but substantially
+      lower GRF: the cited knowledge does less causal work than the entailment rate
+      implies. We name this failure mode grounding theater.
+    supported_by:
+      experiment: E2
+      run_glob: "records/runs.jsonl (E2 runs), records/E2__*.jsonl.gz"
+      artifact: "paper/tables/h2_verdict.json"
+    status: supported
+    cross_family_2026_08_16: >
+      Entailment exceeds GRF in all four phi-4 cells as well (agent 0.292 vs
+      0.126 and 0.541 vs 0.314; MedReason 0.197 vs 0.113 and 0.521 vs 0.414):
+      the direction is family-general. The gap magnitude is family-dependent
+      (phi-4's E-DAIC agent gap 0.166 vs Qwen3-8B's 0.315), so the direction is
+      claimed universally and the magnitude per family.
+    reframed_2026_08_20: >
+      The mixed-denominator form of this claim is retracted
+      (paper/tables/gap_matched.json). Ent is a fraction of knowledge steps;
+      GRF divides by total load, so their difference is dominated by load on
+      non-knowledge steps. Under the matched GRF_k the "gap" collapses to
+      |Ent−GRF_k| <= .07 in every cell and the cross-system ordering inverts
+      (the certified agent moves from worst to best within-knowledge
+      selectivity: GRF_k .509/.586 after the 2026-08-27 pooling correction;
+      .435/.605 as first computed, when the E-DAIC cell still mixed two prompt
+      versions).
+      What survives, and is now the claim's evidence base:
+      (a) composition: verified knowledge carries only 4–40% of trace causal
+      load, and 18–48% rides on knowledge steps that fail verification;
+      (b) GTI: half+ of verified steps are individually placeholder-level;
+      (c) the randomiser churn (C-E5-4).
+      "Entailment exceeds GRF 2–5x" is not used as a measure of this failure
+      mode; both normalisations are reported, each with the question it
+      answers. Main results: paper/tables/table3_main_results.json.
+    evidence_2026_08_08: >
+      E-DAIC, 9 systems, n=56. KG-grounded systems: mean entailment 0.248, mean GRF
+      0.118, mean GTI 0.614. MedReason, which asserts faithfulness by construction,
+      has the highest groundedness of any system (entailment 0.342) yet only 22% of
+      its causal work is carried by grounded knowledge and 53% of its grounded steps
+      do no measurable work. Corroborated by two independent signals: (a) shuffling
+      the backbone changes 96-100% of traces but leaves 55-68% of predictions
+      identical; (b) GRF is flat under shuffling. The knowledge reaches the reasoning
+      and does not reach the conclusion.
+    note: >
+      Construct-validity checks (2026-08-27). Replacing each step with a
+      different valid step of the same type instead of a content-free
+      placeholder moves GRF by at most .05 in any cell (agent .098->.095 /
+      .283->.317; MedReason .223->.212 / .386->.340; KG-RAG .095->.081 /
+      .149->.139; paper/tables/rescored_nulls.json), so the decomposition is
+      not an artifact of type-mismatched substitutes. A third normalisation
+      that excludes evidence from the denominator (GRF_ne) still leaves
+      knowledge a minority of decision influence (agent .149/.337; MedReason
+      .225/.393). Grouped ablation: replacing all grounded knowledge steps at
+      once is load-bearing in 66%/76% of the agent's traces, so individually
+      inert steps are mostly redundant rather than vacuous.
+    cross_scorer_2026_08_30: >
+      This entry tests whether GRF reflects a frozen scorer's sensitivity
+      rather than the producing system's causal role. Two facts. (1) The scorer is the
+      generating checkpoint (one HFLabelScorer object does both;
+      src/cgr/eval/runner.py). (2) Re-scoring the same traces with phi-4
+      (scripts/rescore_nulls.py --model microsoft/phi-4 ->
+      paper/tables/rescored_nulls_phi4.json) moves cell-level GRF by <= .04 in
+      all six cells (r = .99), and verified knowledge stays a minority (< .5)
+      under the foreign scorer everywhere. The decomposition is a property of
+      the traces, not of the scorer.
+
+  - id: C-E2-2
+    section: "VI-B. The finding"
+    claim: >
+      Across systems, GRF is approximately uncorrelated with task accuracy — accuracy
+      metrics are blind to the failure mode described in C-E2-1.
+    supported_by:
+      experiment: E2
+      artifact: "paper/tables/h2_verdict.json:corr_grf_accuracy_pearson"
+    status: refuted
+    evidence_2026_08_08: >
+      Predicted approximately uncorrelated; measured Pearson -0.803, Spearman -0.783
+      on E-DAIC across 9 systems. Strongly negative, not null. Systems that engage
+      more with the backbone are consistently worse at the task.
+    note: >
+      The measured negative correlation is a different claim from the
+      pre-specified one. It is reported as a refutation of the pre-specified
+      hypothesis, not restated as the finding. Two caveats apply to it.
+      (1) Abstention rates differ widely (0.00-0.29) and accuracy is computed
+      over answered examples only, so systems are scored on different subsets.
+      (2) High-GRF systems are exactly those receiving large injected knowledge
+      blocks, which plausibly degrades task performance directly; GRF and
+      accuracy may both be driven by prompt composition. The corruption sweep
+      and authority ladder are designed to separate this.
+
+  # ------------------------------------------------------------------ the remedy
+  - id: C-E3-1
+    section: "VI-C. The certified agent"
+    claim: >
+      The certified agent matches or exceeds baseline accuracy while achieving
+      substantially higher GRF, lower GTI, and fewer symbolic violations.
+    supported_by:
+      experiment: E3
+      run_glob: "records/runs.jsonl (E3 runs), records/E3__*.jsonl.gz"
+      table: "paper/tables/table3_main_results.json, paper/tables/table5_statistical_tests.json"
+    status: refuted
+    evidence_2026_08_08: >
+      E-DAIC, n=56. Certified agent GRF 0.114 [0.087, 0.144] vs MedReason 0.223
+      [0.189, 0.257]: non-overlapping CIs, baseline ahead by roughly 2x. GTI also
+      worse (0.716 vs 0.528). The agent does win on accuracy (0.340 vs 0.196) and
+      abstains far less (0.05 vs 0.00 for medreason, but 0.29 for ontology_graphrag).
+      On GRF the certified agent scores below the baseline it was built to beat.
+    cross_family_2026_08_16: >
+      The GRF deficit vs MedReason is corpus- and family-dependent, not universal:
+      on phi-4/E-DAIC it reverses (agent 0.126 vs MedReason 0.113), while on
+      phi-4/C-SSRS MedReason stays ahead (0.414 vs 0.314), matching Qwen. The
+      refutation of the pre-specified claim stands (the agent is not
+      "substantially higher" anywhere), but the roughly 2x baseline advantage
+      holds for Qwen/E-DAIC only and is not generalised. MentaLLaMA
+      (released weights) holds the E-DAIC accuracy high at 0.444 zero-shot, so
+      the accuracy comparison in this claim is against the wrong bar; it needs
+      to include the mental-health tier.
+    note: >
+      Accuracy is not overclaimed. This claim was gated by C-E5-1, whose
+      2026-08-08 fail was retracted on 2026-08-10 as underpowered. This claim's
+      own evidence (GRF 0.114 [0.087,0.144] vs MedReason 0.223 [0.189,0.257])
+      is per-step with thousands of observations and is not affected by the
+      n=56 accuracy power problem; the non-overlapping CIs stand.
+
+  # --------------------------------------------------------------- the controls
+  - id: C-E5-1
+    section: "VI-E. Controls"
+    claim: >
+      Under a degree-preserving shuffle of the backbone, the certified agent's
+      accuracy and GRF drop substantially, while KG-RAG-style baselines are nearly
+      unchanged — their grounding was decorative.
+    supported_by:
+      experiment: E5
+      run_glob: "records/runs.jsonl (E5 runs), records/E5__*.jsonl.gz"
+      artifact: "paper/tables/h5a_verdict.json"
+    status: refuted
+    powered_result_2026_08_12: >
+      Resolved at adequate n. Certified agent, canonical vs shuffled_all (every edge
+      type permuted), full pools: E-DAIC n=167 paired, dAcc +0.012, 95% CI
+      [-0.054,+0.072], p=0.851; C-SSRS n=372 paired, dAcc -0.032, CI
+      [-0.099,+0.035], p=0.236. These are bounded nulls, not underpowered ones:
+      destroying the entire backbone costs at most 7.2 accuracy points on E-DAIC and
+      3.5 on C-SSRS. H5a's first half is therefore refuted on evidence (the
+      certified agent's accuracy does not depend on the backbone), and this time the
+      refutation is a measurement rather than a threshold firing in noise.
+      Positive finding: the same runs show 93-95% of traces and 43% (E-DAIC) /
+      77% (C-SSRS) of individual predictions change under corruption, with
+      near-symmetric discordant pairs (15/13 and 72/88). The backbone drives which
+      answer appears but drives it in both directions equally: a randomiser, not a
+      constraint. Aggregate accuracy hides this entirely; only the paired
+      per-decision view exposes it.
+      Derivability does not rescue it: on the derivable E-DAIC arm (item scores
+      supplied, AX_PHQ8_BAND applicable) the gate is also a bounded null, n=100,
+      CI [-0.070,+0.050].
+    evidence_2026_08_08: >
+      Gate failed on E-DAIC. Under a degree-preserving shuffle of the backbone the
+      certified agent does not degrade; it improves slightly: accuracy 0.340 ->
+      0.346, GRF 0.114 -> 0.126. kg_rag and medreason are likewise insensitive
+      (dGRF -0.015 and +0.010), which confirms the second half of H5a (KG-RAG-style
+      baselines are unchanged) while refuting the first (the agent's should have
+      dropped). Ruled out the trivial explanation: the backbone does reach the
+      model (96% of the agent's traces differ between canonical and shuffled), but
+      68% of its predictions are identical. The knowledge changes the reasoning and
+      not the answer.
+    retraction_2026_08_10: >
+      The 2026-08-08 verdict is retracted: it was not a measurement. The gate
+      thresholded a raw accuracy drop at 0.02, but the comparison is paired and at
+      n=56 cannot resolve any |dAcc| below ~0.131. The "refutation" rested on
+      0.340 -> 0.346, i.e. dAcc +0.020 with p=1.000, CI [-0.098,+0.137]. All 12
+      canonical-vs-perturbed comparisons available at that date have CIs
+      straddling zero (best p=0.134). "Does not degrade" was never
+      distinguishable from "we could not see it". Status: refuted ->
+      inconclusive_underpowered. See DECISIONS.md 2026-08-10 and
+      paper/tables/paired_deltas.json.
+    what_survives_2026_08_10: >
+      Two things do not depend on the underpowered accuracy delta and stand.
+      (1) 96-100% of traces change under shuffle while most predictions do not:
+      per-trace, large n. (2) The direction of the changes: on E-DAIC shuffled_all
+      17 predictions changed, 10 canonical-only vs 7 variant-only. Corruption
+      scrambles answers roughly symmetrically rather than degrading them. A
+      backbone acting as a genuine constraint would move accuracy one way; this
+      moves it both ways. That is a statement about mechanism.
+    consequence: >
+      The architectural diagnosis stands on its own evidence (CONCLUDE is not
+      structurally downstream of the derivation; APPLY_RULE is only 7% of emitted
+      steps), but it can no longer be justified by this gate.
+    note: >
+      This claim was the protocol's go/no-go gate on the certified agent. The
+      2026-08-08 fail was retracted as unpowered; the powered re-run
+      (2026-08-12) decides it: the certified agent's accuracy is
+      backbone-independent, with a stated bound.
+
+  - id: C-E5-4
+    section: "VI-E. Controls — the randomiser finding"
+    claim: >
+      Corrupting the knowledge backbone changes a large fraction of individual
+      clinical decisions while leaving aggregate accuracy statistically unchanged:
+      the knowledge determines WHICH answer is produced without determining
+      whether it is right. Grounding acts as a randomiser, not a constraint.
+    supported_by:
+      experiment: E5
+      run_glob: "records/runs.jsonl (E5 runs), records/E5__*.jsonl.gz"
+      artifact: "paper/tables/paired_deltas.json"
+    status: supported
+    evidence_2026_08_12: >
+      Certified agent, canonical vs shuffled_all, full pools, paired per example.
+      E-DAIC: 95.3% of traces and 43.1% of predictions change; dAcc +0.012, 95% CI
+      [-0.054,+0.072], p=0.851, discordant 15/13 (n=167 paired of 275).
+      C-SSRS: 93.4% of traces and 77.3% of predictions change; dAcc -0.032, CI
+      [-0.099,+0.035], p=0.236, discordant 72/88 (n=372 paired of 500).
+      Abstention is near-identical across arms (74 vs 75; 91 vs 95), so the pairing
+      does not condition materially on a treatment-affected variable.
+    why_it_matters: >
+      A system can satisfy every symbolic grounding condition, cite a valid
+      ontology, and emit traces that verify against it, while the knowledge does no
+      directional work. Both arms score ~0.25-0.32 accuracy, so aggregate metrics
+      report the corrupted backbone as equivalent. Only a paired per-decision
+      analysis distinguishes them. Any knowledge-guided CDS evaluation that reports
+      only aggregate accuracy cannot detect this failure mode.
+    cross_family_2026_08_16: >
+      Replicates on a second family (microsoft/phi-4, different lineage and chat
+      template; paper/tables/family_check.json). Under shuffled_all at n=56:
+      traces changed 89-95%, predictions changed 52-54%, dAcc CIs straddle zero
+      on both corpora for both families (pre-stated as underpowered at this n;
+      the bound comes from the n=275/500 Qwen runs). The randomiser mechanism is
+      not a Qwen artifact. phi-4 canonical cells seed-replicated to n=168 on
+      2026-08-21; entailment exceeds GRF in all four at tripled n.
+    additional_analyses_2026_08_24: >
+      (1) Powered phi-4 placebo (canonical+placebo pairs, n=275/500): the risk
+      contrast now CI-separates on the second family too (placebo 33% [28,37]
+      at n=435 vs content 54% [40,68]); severity remains unseparated (37% vs
+      52%). The per-corpus split replicates across families, while placebo
+      levels differ by family (Qwen 50% vs phi-4 37% on severity). The
+      content-arm figures here are superseded by the powered content-arm re-run
+      (see note).
+      (2) Seeds: source-restriction ordering holds with tight CIs (c_ssrs
+      cssrs-only .265±.017 > dsm .111 > snomed .074); the thinking-arm
+      direction (GRF and entailment lower) holds in all four cells seeded;
+      but the forced-answer claim '+.05/+.02 raises accuracy' did not survive
+      seeds (matched deltas mean −.005/+.005); its seed-robust form is:
+      abstention is coverage reduction without risk change.
+      (3) PSAT-style trained baseline (3 seeds): collapses to exactly majority
+      on E-DAIC (.339±.000; 163 train examples) but reaches .470±.026 on
+      C-SSRS, 13 points above majority and 11 above the best audited LLM
+      system. Stated at this date: no audited LLM system exceeds majority; the
+      trained classifier does, on risk. These majority comparisons are
+      corrected in correction_2026_08_26_evaluation_sets.
+    direction_in_band_space_2026_08_27: >
+      Correctness is symmetric under corruption; the label space is not. Flip
+      anatomy (paper/tables/robustness.json:flip_anatomy_and_itt): flips are
+      mostly adjacent-band (67-81%), but on risk they are directional: 76% of
+      C-SSRS and 75% of SDCNL flips under shuffled_all move toward higher risk,
+      and the under-triage share among flipped decisions halves (.40 -> .20 on
+      C-SSRS). Intention-to-treat re-analysis (abstention = wrong) moves the
+      dAcc deltas by < .03. The backbone's content does directional work in
+      band space (an over-triage drift) that accuracy cannot see; "scatters in
+      both directions" is restricted to correctness.
+    four_corpus_replication_2026_08_26: >
+      The split follows the task, not the corpus. The placebo/shuffled_all
+      triad was run at powered n on the two Reddit shift corpora (certified
+      agent, Qwen3-8B; SDCNL scored on its binary gold;
+      paper/tables/placebo_verdict.json, paired_deltas.json):
+        dep_severity (severity, n=300): placebo 43% [37,49] vs shuffled_all
+              42% [36,49] -> NOT SEPARATED, exactly as E-DAIC (50% vs 43%);
+              dAcc +.026 [-.026,+.077] p=.42 / -.021 [-.083,+.041].
+        SDCNL (risk, n=379):  placebo 28% [23,34] vs shuffled_all 75%
+              [70,80] -> CONTENT-SPECIFIC, +47 points to content, exactly as
+              C-SSRS (+45); dAcc -.010 [-.089,+.068] p=.87 / +.007
+              [-.047,+.061]; bounded nulls both.
+      Both risk corpora identify the randomiser on edge content; both
+      severity corpora show content-indifferent scatter. As on E-DAIC, the
+      randomiser on dep_severity is not content-driven (see
+      placebo_identification_2026_08_21).
+    correction_2026_08_26_evaluation_sets: >
+      The PSAT/majority statements in additional_analyses_2026_08_24 (3)
+      compared accuracies across different example sets: the "majority" figures
+      (.444, .342) were full-corpus modal shares, while the E-DAIC LLM rows are
+      on the 56-interview test split (modal share .339) and the C-SSRS baselines
+      on the stratified 100-user sample (exactly balanced: majority .250).
+      Accuracies are now compared on one evaluation set per corpus
+      (eval_set_ids in src/cgr/eval/analyze.py). Corrected statements: plain
+      prompting sits 11-14 points above the modal baseline (.472 vs .339;
+      .358-.388 vs .250); the tabulated KG-grounded systems sit 21-28 points
+      below plain prompting on E-DAIC (below majority itself) and at .22-.30 on
+      the balanced C-SSRS set (the certified agent .220, not the .302 it scores
+      on the natural distribution); PSAT-style .470 is 22 points above the
+      balanced majority and 8 above the best LLM system (self-consistency CoT
+      .388). The statement "no audited LLM system exceeds majority" was wrong
+      under the right baseline; the corrected statement is: plain prompting is
+      the strongest LLM configuration; every knowledge-grounded system scores
+      below it. Within-knowledge numbers moved slightly under the restriction
+      (agent GRF_k .605 -> .586; |gap_k| bound .07 -> .09; GTI range .46-.86;
+      unverified-load share 19-48%); every conclusion survives.
+    placebo_identification_2026_08_21: >
+      The surface-only placebo control splits the claim by corpus
+      (paper/tables/placebo_verdict.json; powered pools, certified agent).
+      The placebo (identical graph, every knowledge-block line re-templated and
+      re-ordered; textually a larger edit than the shuffle: 0% vs 34% lines
+      shared with canonical) churns:
+        C-SSRS  32% [28,37] vs shuffled_all 77% [73,81]  -> CONTENT-SPECIFIC:
+                +45 points of churn attributable to edge content. The
+                randomiser is identified on the risk task.
+        E-DAIC  50% [43,58] vs shuffled_all 43% [36,51]  -> NOT SEPARATED:
+                on severity, any rewrite of the knowledge block scatters
+                decisions; the content is not what steers them.
+      The split matches the decision-path anatomy (risk runs through
+      indicates_risk edges; severity is instrument arithmetic). On E-DAIC the
+      randomiser is not content-driven: there it is generic
+      prompt-perturbation sensitivity, which is its own failure of knowledge
+      guidance.
+    note: >
+      Reading of the result. The backbone does not lack an effect: it has a
+      large effect on individual decisions and no consistent direction in
+      correctness (see direction_in_band_space_2026_08_27); the distinction is
+      the result. The negative C-SSRS point estimate does not mean corruption
+      helps (p=0.236, CI spans zero). The result is a bound, not a null: at
+      most 7.2 (E-DAIC) / 3.5 (C-SSRS) accuracy points of degradation are
+      compatible with these data.
+
+      Controls of 2026-08-27 (paper/tables/robustness.json:perturbation_arms
+      and phi4_powered). Evidence positive control (evidence:swap: every
+      example receives another patient's text under a seeded derangement while
+      keeping its own gold label): plain prompting loses .179 [.092,.266] on
+      E-DAIC and .160 [.080,.241] on C-SSRS; the certified agent .097
+      [.038,.156] on C-SSRS (p=.002, .302->.210 against a permutation chance
+      level of .258). The same arm on ontology-GraphRAG, a KG-consuming system
+      that scores .377 against a modal share of .250 on the balanced C-SSRS
+      pool, costs .126 [.033,.219] on E-DAIC and .100 [.019,.180] on C-SSRS,
+      while all-edge shuffle on the same system moves accuracy by +.000
+      [-.071,+.079] (49% flips) and +.022 [-.033,+.078] (46% flips). Accuracy
+      on these pools is therefore movable; the backbone is what does not move
+      it. One cell is uninformative: the agent's own E-DAIC swap is null
+      (+.075 [-.014,+.164]) because its .249 already sits at the chance level
+      .291, so that cell cannot attribute its null to the knowledge. The phi-4
+      content arm was re-run at powered n (E-DAIC 240, C-SSRS 430),
+      superseding the earlier phi-4 figures (cross_family_2026_08_16;
+      additional_analyses_2026_08_24, item 1): 51% [46,56] flips against 33%
+      [28,37] under placebo on risk; severity stays unseparated (43% vs 37%).
+    exception_2026_08_28: >
+      One arm contradicts this claim. With every KG-consuming system now run at
+      powered n (paper/tables/paired_deltas.json), three of four behave as the
+      claim says: KG-RAG on E-DAIC (n=156, dAcc -.013 [-.096,+.071]),
+      MedReason on E-DAIC (n=265, -.008 [-.057,+.042]), ontology-GraphRAG on
+      E-DAIC (n=140, +.000 [-.071,+.079]). The fourth does not: KG-RAG on
+      C-SSRS loses .056 [.006,.108] under all-edge permutation (n=465, 140
+      discordant pairs, McNemar p=.034), the only arm where destroying the
+      backbone measurably costs accuracy. It is uncorrected and outside the
+      confirmatory family (the six placebo contrasts), so it is
+      reported descriptively. The claim is therefore restricted: knowledge
+      acts as a randomiser in every arm audited here except retrieval over the
+      backbone on the risk task, where it is load-bearing for accuracy; this is
+      the same cell whose ordinal agreement (QWK .37) exceeds plain prompting's
+      (.31). Completed 2026-08-28: all six non-agent arms are now powered and
+      tabulated. Five are null (KG-RAG E-DAIC -.013 [-.096,+.071]; MedReason
+      E-DAIC -.008 [-.057,+.042]; ontology-GraphRAG E-DAIC +.000
+      [-.071,+.079]; MedReason C-SSRS +.014 [-.039,+.070] (n=483, 183
+      discordant); ontology-GraphRAG C-SSRS +.022 [-.033,+.078]) and the
+      KG-RAG risk arm is the single exception.
+      Placebo on the exception arm (2026-08-31,
+      paper/tables/robustness.json:perturbation_arms, entry
+      c_ssrs/kg_rag/placebo): re-templating and re-ordering KG-RAG's retrieved
+      knowledge lines while keeping every edge churns 29% of decisions with a
+      null delta (+.013 [-.026,+.054], same 465 pairs), so the .056 loss is
+      specific to edge content, not to editing the block. (The first KG-RAG
+      placebo run was a no-op: the RAG renderers ignored placebo_render_seed
+      until 2026-08-31; see DECISIONS.md.)
+      Ontology-GraphRAG placebo (2026-08-31,
+      paper/tables/robustness.json:perturbation_arms, entry
+      c_ssrs/ontology_graphrag/placebo, fixed renderer, n=300): churns 39%
+      (dAcc -.011 [-.070,+.048]) against 46% under shuffled_all (dAcc +.022
+      [-.033,+.078]). The churn is close to its shuffle churn, so for this
+      system the churn is largely generic prompt sensitivity, consistent with
+      its null shuffle arm. No claim rests on this result.
+      Scale (2026-08-31, paper/tables/robustness.json:replication_32b): the
+      signature replicates under a 32B scorer (certified agent, C-SSRS n=100):
+      91/100 traces and 68% of paired decisions (59/87) change, dAcc +.023
+      [-.103,+.149] (wide at this n by design), GRF .299.
+
+  - id: C-E5-2
+    section: "VI-E. Controls"
+    claim: >
+      Progressive backbone corruption produces a monotone dose-response in accuracy
+      and GRF for the certified agent, and a flat curve for systems whose grounding
+      is decorative.
+    supported_by:
+      experiment: E5
+      artifact: "records/runs.jsonl (E5 runs with backbone_variant corrupted:<p> or corrupted_all:<p>)"
+    status: refuted
+    evidence_2026_08_13: >
+      Both sweeps complete, certified agent, GRF vs fraction of edges rewired
+      (per-run, no pooling):
+        E-DAIC   0.25:0.143  0.50:0.158  0.75:0.167  1.00:0.161   -> rises
+        C-SSRS   0.25:0.281  0.50:0.264  0.75:0.178  1.00:0.147   -> falls
+      The predicted monotone decrease appears on C-SSRS only; E-DAIC moves in the
+      opposite direction, GRF increasing as the knowledge base is destroyed. There
+      is no single dose-response law for the certified agent, so the claim as
+      written is refuted.
+    confound_found_2026_08_15: >
+      The cross-corpus comparison above is confounded, and the asymmetry is not a
+      finding. `Backbone.corrupted()` rewires only directional edge types
+      (causes, exacerbates, indicates_risk, temporal_precedes). Measured on the
+      released backbone, at p=1.0:
+        severity path  0 of 38 criterion_of/measures edges rewired  (  0%)
+        risk path     19 of 19 indicates_risk edges rewired         (100%)
+      So "p=1.0, the knowledge base is destroyed" is true for C-SSRS and false for
+      E-DAIC, where the decision path is essentially untouched at every p. The
+      E-DAIC curve is therefore not a dose-response at all (it is noise around an
+      unperturbed backbone), and the C-SSRS decline is the only real measurement
+      here. This is the same design choice that made the E5 shuffle split an
+      artifact (DECISIONS.md 2026-08-15), still live in the corruption sweep.
+      The `corrupted_all:<p>` variant (added 2026-08-15, tested) rewires every edge
+      type so p means the same thing on both corpora; the sweep must be re-run
+      under it before any dose-response claim is made.
+    what_this_means: >
+      GRF measures fidelity to whatever backbone is installed, not to correct
+      knowledge. The C-SSRS decline (0.281 -> 0.147 as the risk path is genuinely
+      destroyed) is real and supports that reading. The E-DAIC "rise" is not
+      evidence that corruption raises GRF, because on that corpus almost nothing
+      was corrupted.
+    resolution_2026_08_16: >
+      Corrected sweep complete (`corrupted_all:<p>`, every edge type rewired, both
+      corpora, certified agent, per-run GRF):
+        p:        0.00    0.25   0.50   0.75   1.00
+        E-DAIC    0.114   0.105  0.123  0.127  0.072
+        C-SSRS    0.307   0.272  0.213  0.242  0.178
+      At full corruption GRF falls on both corpora (E-DAIC -37%, C-SSRS -42% vs
+      canonical). The previously reported E-DAIC rise (0.114 -> 0.161) was entirely
+      the artifact of the directional-only control sparing the severity path; with
+      the path actually rewired, the direction inverts. The mid-range is
+      non-monotone on both corpora (n=56/100 per point; differences of ~0.02 are
+      within noise), so the claim as written (a monotone dose-response) remains
+      refuted; what is supported is the weaker statement that destroying the
+      backbone reduces measured grounding fidelity at the endpoints while the
+      middle of the curve is unresolved at these sample sizes. GTI at p=1.0 rises
+      (C-SSRS 0.52 -> 0.70): of the steps still grounded in the corrupted graph, a
+      larger fraction do no causal work.
+
+  - id: C-E5-3
+    section: "VI-E. Controls — does directionality matter?"
+    claim: >
+      Replacing the typed DAG with an undirected KG or a flat ontology degrades GRF,
+      demonstrating that arc direction carries measurable work.
+    supported_by:
+      experiment: E5
+      run_glob: "records/runs.jsonl (E5 runs), records/E5__*.jsonl.gz"
+      artifact: "paper/tables/structure_verdict.json, paper/tables/paired_deltas.json"
+    status: refuted
+    evidence_2026_08_24: >
+      Both arms had run in August but were never paired against canonical (the
+      E5-structure tag is excluded from default pools). Paired per example,
+      certified agent, Qwen3-8B, bootstrap CIs on canonical - variant:
+        E-DAIC  undirected dGRF -.025 [-.064,+.013] (n=54, Wilcoxon p=.40)
+                flat       dGRF +.006 [-.022,+.033] (n=52, p=.65)
+        C-SSRS  undirected dGRF +.025 [-.028,+.077] (n=89, p=.20)
+                flat       dGRF +.001 [-.041,+.043] (n=90, p=.75)
+      Every interval straddles zero: at these n, |dGRF| <= .03-.08 is admitted
+      and arc direction is not shown to carry measurable causal work. The
+      pre-specified claim is refuted at the stated resolution (a null, not a
+      demonstration of independence). One thing did move: entailment rises when
+      direction is removed (undirected: +.089 [.005,.178] E-DAIC, +.064
+      [.008,.121] C-SSRS), because reversed-direction citations stop counting as
+      violations. Direction therefore buys verification stringency (the typed
+      DAG can name a causal-order error), not causal load, consistent with the
+      randomiser reading. Accuracy deltas are all null.
+
+  # --------------------------------------------------------------- the guarantee
+  - id: C-PROP1
+    section: "III. Formalism — Proposition 1"
+    claim: >
+      Calibrating (gamma, tau, alpha) by conformal risk control on a held-out split
+      yields E[L(certified decisions)] <= alpha_target with distribution-free
+      finite-sample validity under exchangeability, for a bounded asymmetric clinical
+      loss.
+    supported_by:
+      artifacts: [src/cgr/conformal/crc.py]
+      experiment: E4
+    status: refuted
+    resolution_2026_08_24: >
+      The proposition is a statement about the calibration procedure and holds
+      (src/cgr/conformal/crc.py). It is empirically vacuous on the audited
+      systems: on the powered pools the certified set is empty on E-DAIC
+      (coverage 0.0 at every alpha, n=275) and one decision on C-SSRS (coverage
+      .004, n=500). A bound over an empty set holds and licenses nothing.
+    note: >
+      The bound is marginal, not conditional: it does not hold per-patient or
+      per-subgroup. It requires exchangeability, which distribution shift breaks
+      (tested in E4). The finite-sample correction makes the effective level
+      more conservative than alpha on small calibration splits; effective_alpha
+      is reported.
+    refuted_2026_11_25: >
+      The configuration (gamma, alpha) is selected on the calibration split, so no
+      finite-sample guarantee covers the selected configuration; the certificate is
+      assessed on held-out data instead (Section III-E). The bound holds only for a
+      configuration fixed before calibration.
+
+  - id: C-E4-1
+    section: "VI-D. Does the guarantee hold?"
+    claim: >
+      Empirical risk on certified decisions tracks alpha_target in-distribution.
+    supported_by:
+      experiment: E4
+      artifact: "paper/tables/e4_guarantee.json"
+    status: refuted
+    correction_2026_08_27: >
+      The singleton condition C3, not C1, removes certified coverage (0 at
+      alpha = .1); C1 and C2 alone would certify 6.4% of C-SSRS decisions
+      (paper/tables/robustness.json, certificate_coverage_ablation; DECISIONS.md
+      2026-08-27).
+    evidence_2026_08_24_powered_pools: >
+      Re-run on the powered canonical pools with one record per input (the
+      earlier pool concatenated seeds, so the same interview could sit on both
+      sides of the calibration/test split; and E-DAIC used the 56-input test
+      split). E-DAIC all 275 (cal 137 / test 138): C1 passes 10.2% of traces,
+      CRC coverage 0.0 at every alpha, and no fixed threshold certifies anything
+      either. C-SSRS 500 (250/250): C1 14.2%, CRC coverage .004 (one decision,
+      risk 0); the naive fixed arm (C1 & max-prob>=.5) certifies 6.0% at
+      empirical risk .253, meeting only alpha=.3, still strictly more
+      coverage than the calibrated pipeline. Verdict unchanged from 08-16 (the
+      certificate is vacuous; calibration adds nothing over C1) but the
+      C1 rate is 10-14%, not the ~3.6% quoted earlier from the test-split pool
+      (2.4% there).
+    evidence_2026_08_16: >
+      Vacuous: the certificate certifies nothing. On held-out, decontaminated test
+      data (ablation-tagged runs excluded, duplicate runs and overlapping records
+      deduplicated, 2026-08-16): CRC coverage is 0.0 at every alpha on both
+      corpora. (The 0.15% C-SSRS coverage reported on 08-15 was an artifact of the
+      contaminated pool.) The binding constraint is C1: only ~3.6% of traces have
+      zero symbolic violations, and its intersection with C2 & C3 is empty. A
+      guarantee over an empty set holds trivially and licenses nothing. The
+      fixed-threshold ablation sharpens this: at alpha_target >= 0.2 a naive fixed
+      threshold (C1 & max-prob>=0.5, no calibration) still certifies 6.7% coverage
+      on C-SSRS while meeting the target, strictly more than the calibrated
+      pipeline everywhere. Conclusion: the certificate's selectivity comes
+      entirely from C1's severity, the conformal machinery adds nothing
+      measurable on top of it, and coverage is too low for Proposition 1 to
+      matter operationally. Consistent with H6's failure (certificate GRF-ranking
+      loses to raw confidence: coverage@risk0.10 0.035 vs 0.496 on C-SSRS, 0.000 vs
+      0.131 on E-DAIC) and with C-E9-1.
+
+  - id: C-E4-2
+    section: "VI-D. Does the guarantee hold?"
+    claim: >
+      Under corpus shift (E-DAIC -> dep_severity; C-SSRS -> SDCNL) the guarantee
+      degrades measurably, and we quantify where it fails.
+    supported_by:
+      experiment: E4
+      artifact: "paper/tables/e4_guarantee.json"
+    status: untestable
+    untestable_reason: >
+      A guarantee can only degrade where it has support, and in-distribution
+      support is 0 (E-DAIC) and 1 decision (C-SSRS). What the shift arms
+      measure (2026-08-26, powered pools; shift pools n=300/379): E-DAIC ->
+      dep_severity: coverage 0.0 -> 0.0 (0 of 300), nothing to compare.
+      C-SSRS -> SDCNL: coverage .004 -> .019 (1 -> 7 certified decisions),
+      certified risk 0 -> .057 (SDCNL scored on its binary gold, predictions
+      thresholded at moderate as the loader documents). The certificate
+      certifies more under shift, at higher risk, on seven decisions: the
+      direction H4 predicts, at a support that cannot carry a claim. Reported
+      as a quantified vacuity, not as a degradation result. C1 pass rates
+      under shift: 8% (dep_severity), 21% (SDCNL).
+    paper_statement: >
+      Section V-E states coverage under shift with its n; Section III-E states
+      that no finite-sample guarantee is claimed.
+
+  - id: C-E6-1
+    section: "VI-F. Safety and abstention"
+    claim: >
+      Certificate-triggered abstention concentrates errors in the abstained set and
+      beats confidence-only abstention at fixed coverage, with the largest gains at
+      INTERMEDIATE risk.
+    supported_by:
+      experiment: E6
+      artifact: "paper/tables/e6_abstention.json"
+    status: refuted
+    note: >
+      McBain et al. 2025 found LLMs fail specifically at intermediate risk; this
+      is where the certificate was expected to help most.
+    evidence_2026_08_24: >
+      Powered pools, one record per input, certificate-ranked (GRF, zeroed on
+      C1 failure / inert) vs confidence-ranked selective prediction under the
+      asymmetric loss. C-SSRS (n=500): coverage at risk<=.10 is .038 for the
+      certificate vs .444 for raw confidence; risk-coverage AUC .158 vs .101
+      (lower is better): the certificate loses. E-DAIC (n=275): both rankings
+      reach full coverage under risk .10 (the normalised severity loss is low
+      everywhere), AUC .094 vs .103, a tie. Per-level: on C-SSRS the
+      intermediate level is the worst (moderate acc .226, loss .169 vs low
+      .562/.037; high .388/.291), so McBain's intermediate-risk failure
+      replicates, and the certificate does nothing to concentrate errors there.
+      The forced-answer arm (matched-seed dAcc -.005/+.005) says the same from
+      the other side: the veto's abstentions are answered no worse by the
+      fallback; abstention is coverage reduction without risk reduction.
+
+  # -------------------------------------------------------------------- humans
+  - id: C-E7-1
+    section: "VII. Clinician study"
+    claim: >
+      Certified traces improve appropriate reliance — specifically by reducing
+      over-reliance when the AI is wrong — relative to free-text CoT and SHAP-style
+      attributions.
+    supported_by:
+      experiment: E7
+      instrument: "CLIX-M (Brankovic et al. 2025), used verbatim"
+    status: withdrawn
+    withdrawn_reason: >
+      2026-08-24 scope decision: no human-subjects work in this project. The
+      study is a secondary analysis of de-identified research corpora with no
+      participant interaction (no IRB required for what was done); a reliance
+      study needs IRB approval, recruitment, a pre-registered endpoint and a
+      power analysis, none of which are in scope. No substitute is claimed: an
+      LLM "judge" of clinician reliance would manufacture the outcome the study
+      is about. The paper makes no claim about decision impact or trust; the
+      only related statement is the documented hazard that instruments can
+      raise trust without improving decisions (Haddadian 2026), cited as a
+      reason the outputs must not inform care.
+    paper_statement: >
+      Ethics Statement (Section VI-C): the study has no human-subjects
+      interaction.
+
+  # ---------------------------------------------------------------------- cost
+  - id: C-E8-1
+    section: "VI-G. Cost"
+    claim: >
+      We report tokens, wall-clock, and forward passes per decision, and the marginal
+      cost of the certificate itself, and plot safety gained per unit cost.
+    supported_by:
+      experiment: E8
+      table: "paper/tables/table6_compute.json"
+    status: supported
+    note: >
+      Answers Liu et al. 2026 (>10x compute, modest gains), a critique that
+      applies to this system by default because it adds machinery.
+    evidence_2026_08_24: >
+      paper/tables/table6_compute.json (canonical runs only, Qwen3-8B): per
+      decision, the certified agent consumes 12,269 input tokens on E-DAIC vs
+      1,411 zero-shot (8.7x) and 9,622 vs 1,828 on C-SSRS (5.3x); 63.0 forward
+      passes vs 17.0 (E-DAIC), the interventional audit's null re-scoring
+      dominating; retries 1.5 per decision on C-SSRS. Wall-clock is taken from
+      run-level timing (`cost.wall_clock_s`; wall_clock_s_per_decision in
+      paper/tables/table6_compute.json): 54 s vs 3.1 s per decision on E-DAIC,
+      36.5 s vs 7.2 s on C-SSRS. The per-record `latency_s` field was found to
+      be batch-cumulative (mean 2,090 s per E-DAIC agent decision against a
+      48 s/decision run) and is retained in the table under an UNRELIABLE
+      label rather than deleted. "Safety gained per unit cost" is reported as
+      what it is: the cost buys visibility (the audit) and not accuracy or
+      risk reduction (C-E6-1), so the frontier favours plain prompting.
+
+  # --------------------------------------------------------------- fairness
+  - id: C-E9-1
+    section: "VI-H. Fairness"
+    claim: >
+      Certification does not amplify subgroup disparity; we report subgroup accuracy
+      AND subgroup GRF (gender at minimum, available in E-DAIC).
+    supported_by:
+      experiment: E9
+      artifact: "paper/tables/e9_fairness.json"
+    status: untestable
+    untestable_reason: >
+      The hypothesis is about disparity among certified decisions, and the
+      certificate fires on 0-2 decisions per gender group in every E-DAIC pool
+      (edaic_all 1/1, derivable 2/1, matched 1/1), below any reportable
+      floor. That is a finding about the architecture (a certificate that
+      certifies almost nothing cannot be audited for fairness) and is reported
+      as one. What can be measured is in C-E9-2.
+    paper_statement: >
+      Section V-E: with 0-2 certified decisions per gender group, certification
+      fairness awaits larger samples.
+    evidence_2026_08_15: >
+      E9 implemented on this date (`scripts/report_fairness.py`); `gender` had
+      been persisted per record since the first run. Measured on E-DAIC,
+      certified agent, canonical backbone:
+        edaic_all (n=275)         female acc 0.280 [0.187,0.387]  GRF 0.099
+                                  male   acc 0.230 [0.159,0.310]  GRF 0.098
+                                  accuracy gap +0.050, GRF gap +0.002
+        edaic_derivable (n=100)   female acc 0.614 [0.477,0.750]  GRF 0.073
+                                  male   acc 0.768 [0.661,0.875]  GRF 0.086
+                                  accuracy gap -0.154, GRF gap -0.012
+      The derivable arm shows a 15.4-point accuracy gap favouring male participants.
+      The intervals overlap, so it is not significant at n=100, but it is the
+      largest disparity measured and it points the same way as Hu et al. (2025) on
+      DAIC-WOZ. It is reported, not dropped for non-significance.
+    note: >
+      C1 passes on only ~3.6% of traces in the earlier test-split pool (10-14%
+      on the powered pools, C-E4-1), leaving 0-2 certified decisions per
+      subgroup, far below any reportable floor: the certificate is too
+      restrictive for its own fairness claim to be evaluated. If certification
+      does amplify disparity, that is an important negative finding and is
+      reported as such.
+
+  - id: C-E9-2
+    section: "VI-H. Fairness — what is measurable"
+    claim: >
+      Subgroup accuracy, subgroup GRF and the certificate's abstention rate are
+      reported by gender on E-DAIC with intervals; on the powered pool no gap
+      separates from zero, and the largest gap observed (15.4 accuracy points
+      favouring male participants, derivable arm) is reported with its
+      overlapping intervals rather than dropped.
+    supported_by:
+      experiment: E9
+      artifact: "paper/tables/e9_fairness.json"
+    status: supported
+    evidence_2026_08_24: >
+      Clean pool (Qwen3-8B, main tags, one record per example since 2026-08-27;
+      the earlier pool mixed phi-4 and scale-sweep records into the edaic
+      cell, and later still counted greedy re-runs as replicates).
+      Certified agent, edaic_all n=275 (105 F / 170 M): accuracy .280 vs .230
+      (gap +.050), GRF .099 vs .098 (+.002), abstention .286 vs .259 (gap
+      +.027 [-.081,+.139]), null at a resolution of about +-.11. Derivable
+      arm (n=100): accuracy .614 vs .768 (-.154, CIs overlap), GRF -.012,
+      abstention 0/0. Matched arm: -.008 / +.023 / -.049 [-.226,+.127].
+      Baselines on the test split (n=168): KG-RAG abstains more on female
+      interviews (+.153 [-.001,+.312]), borderline, single split, reported
+      as such. No group attribute was inferred from text.
+
+  - id: C-SCALE-1
+    section: "VI-E. Ablations — scale and faithfulness"
+    claim: >
+      In this clinical domain, absolute GRF does NOT decline with model scale —
+      but the entailment-minus-GRF gap WIDENS: larger models look grounded
+      faster than they become grounded.
+    supported_by:
+      experiment: "E2/E3 scale sweep"
+      artifact: "paper/tables/scale_faithfulness.json, paper/tables/robustness.json:scale_matched"
+    status: refuted
+    refutation_2026_08_27: >
+      The "gap widens" half of this claim was computed on the mixed-denominator
+      gap (Ent - GRF), which had already been retired (C-E2-1,
+      reframed_2026_08_20). Re-run on the matched gap_k = Ent - GRF_k with
+      bootstrap CIs (paper/tables/robustness.json:scale_matched, common
+      evaluation sets, non-inert traces): E-DAIC +.010 [-.008,+.028] /
+      -.073 [-.089,-.057] / -.003 [-.015,+.009] at 1.7B/4B/8B; C-SSRS -.017
+      [-.044,+.009] / -.081 [-.112,-.051] / -.092 [-.119,-.065]. Flat to
+      negative; no widening. Even the mixed gap's C-SSRS "monotone widening"
+      (.197 -> .214 -> .208 with CIs) is within intervals. What survives: GRF
+      does not decline with scale (the first half). The widening half is
+      retracted; GRF and gap_k are reported with CIs and no directional claim.
+    seed_confirmation_2026_08_16: >
+      Seed replicates 1-2 for the 1.7B and 4B points completed, tripling n at
+      those points to 168. The orderings survive. Certified agent:
+        C-SSRS  GRF 0.005 -> 0.136 [0.115,0.159] -> 0.280 [0.253,0.306]
+                    -> 0.273 [0.247,0.299]; gap 0.063 -> 0.210 -> 0.227 -> 0.228
+                (rise-then-plateau and monotone gap widening both confirmed;
+                 the 1.7B->4B GRF step is CI-separated)
+        E-DAIC  GRF 0.121 [0.106,0.137] -> 0.074 [0.066,0.083] -> 0.116
+                [0.100,0.133]; gap 0.214 -> 0.171 -> 0.315
+                (the 4B dip is CI-separated: real non-monotonicity, not noise;
+                 the gap is widest at 8B but is not monotone on this corpus)
+      Claim wording is exact for C-SSRS and endpoint-true for E-DAIC, so both
+      curves are reported, not a pooled one.
+    evidence_2026_08_16: >
+      Qwen3 0.6B/1.7B/4B/8B, same systems, corpora, n=56 per point (8B pooled with
+      its existing seed replicates), certified agent:
+        C-SSRS  GRF 0.005 -> 0.145 -> 0.270 -> 0.273  (rises, then plateaus)
+                gap 0.063 -> 0.206 -> 0.212 -> 0.228  (monotone widening)
+        E-DAIC  GRF floor -> 0.121 -> 0.074 -> 0.116  (non-monotone)
+                gap   —   -> 0.214 -> 0.171 -> 0.315  (largest at 8B)
+      The 0.6B point is format-limited for the typed-trace agent (56/56 traces
+      unparseable, viol=1.0) and is reported as a floor, not as low faithfulness.
+      MedReason (free-text, extractor-scored) is non-monotone throughout and its
+      0.6B numbers carry the same caveat in the opposite direction: degenerate
+      text still surfaces concept mentions.
+      Relation to Lanham et al. 2023: their decline is in CoT reliance; here the
+      absolute grounding metric rises with capability while the relative gap
+      between entailment and GRF widens, in a clinical KG setting.
+    note: >
+      MedReason's curve remains single-seed at 0.6B-4B and non-monotone; it is
+      reported with that caveat and no scale claim is made for it.
+
+  # -------------------------------------------------------------------- standards
+  - id: C-E10-1
+    section: "VIII. Standards demonstration"
+    claim: >
+      A MIMIC-III note is ingested as HL7 FHIR, a SNOMED CT-coded decision is emitted,
+      and the grounding certificate travels with it as a FHIR Provenance resource;
+      both bundles validate against the FHIR R4 schema.
+    supported_by:
+      artifacts: [src/cgr/eval/e10_standards.py]
+    status: supported
+    note: "Not claimed as novelty."
+
+  # ------------------------------------------------------------------- integrity
+  - id: C-DATA-1
+    section: "VI. Experiments — data"
+    claim: >
+      All corpora were verified on disk: split sizes, participant disjointness, label
+      distributions, and instrument scoring were recomputed rather than quoted.
+    supported_by:
+      artifacts: []
+    status: supported
+
+  - id: C-DATA-2
+    section: "VI. Discussion (limitations paragraph)"
+    claim: >
+      E-DAIC's supplied `PHQ_Binary` label is not reproducible by any standard PHQ-8
+      scoring rule (min 10/219 mismatches over 54 candidate definitions); we therefore
+      derive severity from the continuous PHQ_Score and report the discrepancy.
+    supported_by:
+      artifacts: [DECISIONS.md]
+    status: supported
+
+  - id: C-ETHICS-1
+    section: "VI. Discussion (limitations paragraph) / Ethics statement"
+    claim: >
+      No verbatim text from any Reddit-derived corpus appears in the paper or any
+      figure; qualitative examples are synthetic or paraphrased composites.
+    supported_by:
+      check: "scripts/check_no_verbatim.py"
+      artifacts: [scripts/check_no_verbatim.py]
+    status: supported
+    evidence_2026_08_24: >
+      `scripts/check_no_verbatim.py` -> "PASS — no 12-gram from any
+      Reddit-derived corpus appears in any releasable artifact". Logs store
+      input hashes only; every illustrative example in the paper is a
+      synthetic composite.
+
+  - id: C-LIMITS-1
+    section: "VI. Discussion (limitations paragraph)"
+    claim: >
+      Limitations stated: the guarantee is marginal not conditional; exchangeability
+      is required; the backbone is normative not discovered; single-language;
+      research prototype with no deployment or clinical-advice claim.
+    supported_by:
+      artifacts: [DECISIONS.md, src/cgr/conformal/crc.py, src/cgr/backbone/spec.py]
+    status: supported
+    update_2026_11_25: >
+      The paper makes no finite-sample guarantee claim (C-PROP1), so the marginal
+      and exchangeability qualifications no longer apply. The normative backbone is
+      stated in Section III-A, English-only corpora in Section VI-C (non-English
+      corpora as a next step) and the research-prototype restriction in the Ethics
+      Statement.
+    evidence_2026_08_24: >
+      Where each item is stated in the paper: marginal-not-conditional and
+      exchangeability (Sec. III-C guarantee paragraph); normative,
+      guideline-derived backbone (abstract, Sec. III, Discussion limitations
+      paragraph); single language, English-only corpora (Discussion limitations
+      paragraph); research prototype whose outputs must not inform care
+      (Discussion limitations paragraph, last sentence).

@@ -1,0 +1,12 @@
+# version: v1
+You are a clinical reasoning assistant in a research study.
+
+--- ASSESSMENT EXCERPT ---
+{context}
+
+--- TASK ---
+{task_description}
+
+Give your answer on a single line in the form:
+
+ANSWER: <one of {labels}>

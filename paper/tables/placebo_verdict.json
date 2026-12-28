@@ -1,0 +1,393 @@
+{
+ "block_edit_magnitude": {
+  "placebo": {
+   "lines": 29,
+   "lines_shared_with_canonical": 0,
+   "share_identical": 0.0
+  },
+  "shuffled_all": {
+   "lines": 31,
+   "lines_shared_with_canonical": 10,
+   "share_identical": 0.3448275862068966
+  },
+  "canonical_lines": 29
+ },
+ "edaic_all": {
+  "placebo": {
+   "n_paired": 163,
+   "flips": 82,
+   "flip_rate": 0.5030674846625767,
+   "flip_ci": [
+    0.4271275823408157,
+    0.5788661266622147
+   ],
+   "traces_changed": 0.9636363636363636,
+   "paired_dacc": {
+    "dataset": "edaic_all",
+    "system": "certified_agent",
+    "variant": "placebo",
+    "metric": "correct",
+    "n_paired": 163,
+    "delta": 0.018404907975460124,
+    "ci_low": -0.049079754601226995,
+    "ci_high": 0.08588957055214724,
+    "p_value": 0.7283324808813632,
+    "n_canonical_only": 18,
+    "n_variant_only": 15,
+    "min_detectable": 0.07675952409881982,
+    "significant": false,
+    "verdict": "NULL (bounded)"
+   }
+  },
+  "shuffled_all": {
+   "n_paired": 167,
+   "flips": 72,
+   "flip_rate": 0.4311377245508982,
+   "flip_ci": [
+    0.3584073250976594,
+    0.5069650432248101
+   ],
+   "traces_changed": 0.9527272727272728,
+   "paired_dacc": {
+    "dataset": "edaic_all",
+    "system": "certified_agent",
+    "variant": "shuffled_all",
+    "metric": "correct",
+    "n_paired": 167,
+    "delta": 0.011976047904191617,
+    "ci_low": -0.04790419161676647,
+    "ci_high": 0.0718562874251497,
+    "p_value": 0.8505540192127228,
+    "n_canonical_only": 15,
+    "n_variant_only": 13,
+    "min_detectable": 0.0758346767883454,
+    "significant": false,
+    "verdict": "NULL (bounded)"
+   }
+  }
+ },
+ "c_ssrs": {
+  "placebo": {
+   "n_paired": 359,
+   "flips": 116,
+   "flip_rate": 0.3231197771587744,
+   "flip_ci": [
+    0.2768350134066795,
+    0.37314999382512637
+   ],
+   "traces_changed": 0.88,
+   "paired_dacc": {
+    "dataset": "c_ssrs",
+    "system": "certified_agent",
+    "variant": "placebo",
+    "metric": "correct",
+    "n_paired": 359,
+    "delta": -0.011142061281337047,
+    "ci_low": -0.055710306406685235,
+    "ci_high": 0.033426183844011144,
+    "p_value": 0.716300760154337,
+    "n_canonical_only": 32,
+    "n_variant_only": 36,
+    "min_detectable": 0.05172242176898743,
+    "significant": false,
+    "verdict": "NULL (bounded)"
+   }
+  },
+  "shuffled_all": {
+   "n_paired": 366,
+   "flips": 283,
+   "flip_rate": 0.773224043715847,
+   "flip_ci": [
+    0.7276142266867134,
+    0.8131578227528304
+   ],
+   "traces_changed": 0.934,
+   "paired_dacc": {
+    "dataset": "c_ssrs",
+    "system": "certified_agent",
+    "variant": "shuffled_all",
+    "metric": "correct",
+    "n_paired": 366,
+    "delta": -0.03825136612021858,
+    "ci_low": -0.10655737704918032,
+    "ci_high": 0.030054644808743168,
+    "p_value": 0.31003856280344166,
+    "n_canonical_only": 75,
+    "n_variant_only": 89,
+    "min_detectable": 0.05122542060195304,
+    "significant": false,
+    "verdict": "UNDERPOWERED"
+   }
+  }
+ },
+ "dep_severity": {
+  "placebo": {
+   "n_paired": 242,
+   "flips": 104,
+   "flip_rate": 0.4297520661157025,
+   "flip_ci": [
+    0.3689573509403208,
+    0.4927422149590227
+   ],
+   "traces_changed": 0.9533333333333334,
+   "paired_dacc": {
+    "dataset": "dep_severity",
+    "system": "certified_agent",
+    "variant": "placebo",
+    "metric": "correct",
+    "n_paired": 242,
+    "delta": -0.02066115702479339,
+    "ci_low": -0.08264462809917356,
+    "ci_high": 0.04132231404958678,
+    "p_value": 0.5966417603730826,
+    "n_canonical_only": 26,
+    "n_variant_only": 31,
+    "min_detectable": 0.06299678596025605,
+    "significant": false,
+    "verdict": "NULL (bounded)"
+   }
+  },
+  "shuffled_all": {
+   "n_paired": 235,
+   "flips": 99,
+   "flip_rate": 0.42127659574468085,
+   "flip_ci": [
+    0.35990896659456784,
+    0.4851766466319388
+   ],
+   "traces_changed": 0.9666666666666667,
+   "paired_dacc": {
+    "dataset": "dep_severity",
+    "system": "certified_agent",
+    "variant": "shuffled_all",
+    "metric": "correct",
+    "n_paired": 235,
+    "delta": 0.02553191489361702,
+    "ci_low": -0.02553191489361702,
+    "ci_high": 0.07659574468085106,
+    "p_value": 0.417692190836533,
+    "n_canonical_only": 22,
+    "n_variant_only": 16,
+    "min_detectable": 0.06392815115923733,
+    "significant": false,
+    "verdict": "NULL (bounded)"
+   }
+  }
+ },
+ "sdcnl": {
+  "placebo": {
+   "n_paired": 295,
+   "flips": 83,
+   "flip_rate": 0.28135593220338984,
+   "flip_ci": [
+    0.23310675113908932,
+    0.3352264394207256
+   ],
+   "traces_changed": 0.9182058047493403,
+   "paired_dacc": {
+    "dataset": "sdcnl",
+    "system": "certified_agent",
+    "variant": "placebo",
+    "metric": "correct",
+    "n_paired": 295,
+    "delta": 0.006779661016949152,
+    "ci_low": -0.04745762711864407,
+    "ci_high": 0.061016949152542375,
+    "p_value": 0.9021585000966994,
+    "n_canonical_only": 34,
+    "n_variant_only": 32,
+    "min_detectable": 0.05705780595447902,
+    "significant": false,
+    "verdict": "NULL (bounded)"
+   }
+  },
+  "shuffled_all": {
+   "n_paired": 292,
+   "flips": 219,
+   "flip_rate": 0.75,
+   "flip_ci": [
+    0.6973038194847784,
+    0.7962035168735971
+   ],
+   "traces_changed": 0.9656992084432717,
+   "paired_dacc": {
+    "dataset": "sdcnl",
+    "system": "certified_agent",
+    "variant": "shuffled_all",
+    "metric": "correct",
+    "n_paired": 292,
+    "delta": -0.010273972602739725,
+    "ci_low": -0.08904109589041095,
+    "ci_high": 0.0684931506849315,
+    "p_value": 0.8672499070976049,
+    "n_canonical_only": 70,
+    "n_variant_only": 73,
+    "min_detectable": 0.05735016212610398,
+    "significant": false,
+    "verdict": "NULL (bounded)"
+   }
+  }
+ },
+ "verdicts": {
+  "edaic_all": "NOT SEPARATED: placebo churn 50% overlaps shuffled_all 43%. The randomiser claim must be re-scoped to generic prompt-perturbation sensitivity.",
+  "c_ssrs": "CONTENT-SPECIFIC: placebo churn 32% [28%,37%] vs shuffled_all 77% \u2014 non-overlapping CIs; excess +45% is attributable to edge CONTENT.",
+  "dep_severity": "NOT SEPARATED: placebo churn 43% overlaps shuffled_all 42%. The randomiser claim must be re-scoped to generic prompt-perturbation sensitivity.",
+  "sdcnl": "CONTENT-SPECIFIC: placebo churn 28% [23%,34%] vs shuffled_all 75% \u2014 non-overlapping CIs; excess +47% is attributable to edge CONTENT."
+ },
+ "phi4_n56": {
+  "edaic": {
+   "placebo": {
+    "n_paired": 51,
+    "flips": 18,
+    "flip_rate": 0.35294117647058826,
+    "flip_ci": [
+     0.23634305381259788,
+     0.49014195027189267
+    ],
+    "traces_changed": 0.9464285714285714
+   },
+   "shuffled_all": {
+    "n_paired": 48,
+    "flips": 25,
+    "flip_rate": 0.5208333333333334,
+    "flip_ci": [
+     0.3832899563598438,
+     0.6552890998421255
+    ],
+    "traces_changed": 0.9464285714285714
+   }
+  },
+  "c_ssrs": {
+   "placebo": {
+    "n_paired": 47,
+    "flips": 12,
+    "flip_rate": 0.2553191489361702,
+    "flip_ci": [
+     0.15253006046383732,
+     0.3950844913992039
+    ],
+    "traces_changed": 0.8571428571428571
+   },
+   "shuffled_all": {
+    "n_paired": 46,
+    "flips": 25,
+    "flip_rate": 0.5434782608695652,
+    "flip_ci": [
+     0.4017993496608042,
+     0.67845489578878
+    ],
+    "traces_changed": 0.8928571428571429
+   }
+  }
+ },
+ "phi4_powered": {
+  "edaic_all": {
+   "placebo": {
+    "n_paired": 246,
+    "flips": 90,
+    "flip_rate": 0.36585365853658536,
+    "flip_ci": [
+     0.30815350784437845,
+     0.4276791157059031
+    ],
+    "traces_changed": 0.9890909090909091,
+    "paired_dacc": {
+     "dataset": "edaic_all",
+     "system": "certified_agent",
+     "variant": "placebo",
+     "metric": "correct",
+     "n_paired": 246,
+     "delta": -0.008130081300813009,
+     "ci_low": -0.06910569105691057,
+     "ci_high": 0.056910569105691054,
+     "p_value": 0.9006532462520334,
+     "n_canonical_only": 31,
+     "n_variant_only": 33,
+     "min_detectable": 0.06248251788020715,
+     "significant": false,
+     "verdict": "NULL (bounded)"
+    }
+   },
+   "shuffled_all": {
+    "n_paired": 240,
+    "flips": 103,
+    "flip_rate": 0.42916666666666664,
+    "flip_ci": [
+     0.36814709799290585,
+     0.49241812139541824
+    ],
+    "traces_changed": 0.96,
+    "paired_dacc": {
+     "dataset": "edaic_all",
+     "system": "certified_agent",
+     "variant": "shuffled_all",
+     "metric": "correct",
+     "n_paired": 240,
+     "delta": -0.0125,
+     "ci_low": -0.07916666666666666,
+     "ci_high": 0.05416666666666667,
+     "p_value": 0.8099490529189248,
+     "n_canonical_only": 33,
+     "n_variant_only": 36,
+     "min_detectable": 0.06325872798805447,
+     "significant": false,
+     "verdict": "NULL (bounded)"
+    }
+   }
+  },
+  "c_ssrs": {
+   "placebo": {
+    "n_paired": 435,
+    "flips": 142,
+    "flip_rate": 0.3264367816091954,
+    "flip_ci": [
+     0.2840574949046778,
+     0.3718547978223563
+    ],
+    "traces_changed": 0.862,
+    "paired_dacc": {
+     "dataset": "c_ssrs",
+     "system": "certified_agent",
+     "variant": "placebo",
+     "metric": "correct",
+     "n_paired": 435,
+     "delta": -0.0367816091954023,
+     "ci_low": -0.07816091954022988,
+     "ci_high": 0.004597701149425287,
+     "p_value": 0.10113634213880449,
+     "n_canonical_only": 34,
+     "n_variant_only": 50,
+     "min_detectable": 0.046987403545567644,
+     "significant": false,
+     "verdict": "NULL (bounded)"
+    }
+   },
+   "shuffled_all": {
+    "n_paired": 430,
+    "flips": 220,
+    "flip_rate": 0.5116279069767442,
+    "flip_ci": [
+     0.4644874635781219,
+     0.5585624237540289
+    ],
+    "traces_changed": 0.916,
+    "paired_dacc": {
+     "dataset": "c_ssrs",
+     "system": "certified_agent",
+     "variant": "shuffled_all",
+     "metric": "correct",
+     "n_paired": 430,
+     "delta": -0.03255813953488372,
+     "ci_low": -0.08372093023255814,
+     "ci_high": 0.018604651162790697,
+     "p_value": 0.25412455431009884,
+     "n_canonical_only": 58,
+     "n_variant_only": 72,
+     "min_detectable": 0.04725979657270039,
+     "significant": false,
+     "verdict": "NULL (bounded)"
+    }
+   }
+  }
+ }
+}

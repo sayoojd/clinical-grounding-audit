@@ -1,0 +1,224 @@
+{
+ "contested_edges": [
+  {
+   "src": "SYM_depressed_mood",
+   "dst": "SYM_anhedonia",
+   "type": "exacerbates",
+   "source": "DSM-5 MDD Criterion A (APA 2013)"
+  },
+  {
+   "src": "SYM_fatigue",
+   "dst": "SYM_psychomotor_retardation",
+   "type": "exacerbates",
+   "source": "SNOMED CT International 20250201 IS-A / associated-with structure"
+  },
+  {
+   "src": "RF_unemployment",
+   "dst": "SYM_worthlessness",
+   "type": "exacerbates",
+   "source": "Suicide-risk literature (see backbone/validation/edge_provenance.md)"
+  }
+ ],
+ "model": "Qwen/Qwen3-8B",
+ "cells": {
+  "edaic/certified_agent": {
+   "n_traces": 56,
+   "n_knowledge_steps": 348,
+   "n_traverse_edge_steps": 70,
+   "n_traverse_edge_matching_a_backbone_edge": 62,
+   "n_contested_cited": 0,
+   "n_contested_cited_grounded": 0,
+   "n_contested_reversed": 0,
+   "share_of_knowledge_steps": 0.0,
+   "share_of_total_load": 0.0,
+   "grf_mean": 0.11742842492962696,
+   "grf_mean_contested_rejected": 0.11742842492962696,
+   "delta_grf": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 53
+   },
+   "n_recomputation_mismatch": 0
+  },
+  "edaic/medreason": {
+   "n_traces": 56,
+   "n_knowledge_steps": 639,
+   "n_traverse_edge_steps": 610,
+   "n_traverse_edge_matching_a_backbone_edge": 499,
+   "n_contested_cited": 15,
+   "n_contested_cited_grounded": 14,
+   "n_contested_reversed": 5,
+   "share_of_knowledge_steps": 0.023474178403755867,
+   "share_of_total_load": 0.01342902545132466,
+   "grf_mean": 0.22264515959102907,
+   "grf_mean_contested_rejected": 0.20959538844450232,
+   "delta_grf": {
+    "mean": 0.013049771146526784,
+    "ci95": [
+     0.006445755156720541,
+     0.020716855018274728
+    ],
+    "n": 56
+   },
+   "n_recomputation_mismatch": 0
+  },
+  "edaic/kg_rag": {
+   "n_traces": 56,
+   "n_knowledge_steps": 376,
+   "n_traverse_edge_steps": 154,
+   "n_traverse_edge_matching_a_backbone_edge": 94,
+   "n_contested_cited": 9,
+   "n_contested_cited_grounded": 6,
+   "n_contested_reversed": 2,
+   "share_of_knowledge_steps": 0.023936170212765957,
+   "share_of_total_load": 0.00484325935387727,
+   "grf_mean": 0.09533660489776048,
+   "grf_mean_contested_rejected": 0.08807501818729715,
+   "delta_grf": {
+    "mean": 0.007261586710463315,
+    "ci95": [
+     0.001949195171026156,
+     0.013927627356598547
+    ],
+    "n": 56
+   },
+   "n_recomputation_mismatch": 0
+  },
+  "edaic_all/certified_agent": {
+   "n_traces": 275,
+   "n_knowledge_steps": 1495,
+   "n_traverse_edge_steps": 306,
+   "n_traverse_edge_matching_a_backbone_edge": 286,
+   "n_contested_cited": 0,
+   "n_contested_cited_grounded": 0,
+   "n_contested_reversed": 0,
+   "share_of_knowledge_steps": 0.0,
+   "share_of_total_load": 0.0,
+   "grf_mean": 0.09839088466428875,
+   "grf_mean_contested_rejected": 0.09839088466428875,
+   "delta_grf": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 257
+   },
+   "n_recomputation_mismatch": 0
+  },
+  "edaic_all/medreason": {
+   "n_traces": 275,
+   "n_knowledge_steps": 2945,
+   "n_traverse_edge_steps": 2759,
+   "n_traverse_edge_matching_a_backbone_edge": 2357,
+   "n_contested_cited": 88,
+   "n_contested_cited_grounded": 87,
+   "n_contested_reversed": 15,
+   "share_of_knowledge_steps": 0.029881154499151102,
+   "share_of_total_load": 0.016762875473972975,
+   "grf_mean": 0.22779892772160384,
+   "grf_mean_contested_rejected": 0.21221285655012945,
+   "delta_grf": {
+    "mean": 0.015586071171474413,
+    "ci95": [
+     0.012206684178433708,
+     0.019136703088476186
+    ],
+    "n": 275
+   },
+   "n_recomputation_mismatch": 0
+  },
+  "edaic_all/kg_rag": {
+   "n_traces": 275,
+   "n_knowledge_steps": 1638,
+   "n_traverse_edge_steps": 640,
+   "n_traverse_edge_matching_a_backbone_edge": 388,
+   "n_contested_cited": 33,
+   "n_contested_cited_grounded": 21,
+   "n_contested_reversed": 9,
+   "share_of_knowledge_steps": 0.020146520146520148,
+   "share_of_total_load": 0.004232467387011398,
+   "grf_mean": 0.10645828632580454,
+   "grf_mean_contested_rejected": 0.1003808389489544,
+   "delta_grf": {
+    "mean": 0.006077447376850135,
+    "ci95": [
+     0.003229482845234318,
+     0.009436325171143557
+    ],
+    "n": 270
+   },
+   "n_recomputation_mismatch": 0
+  },
+  "c_ssrs/certified_agent": {
+   "n_traces": 500,
+   "n_knowledge_steps": 2524,
+   "n_traverse_edge_steps": 1002,
+   "n_traverse_edge_matching_a_backbone_edge": 880,
+   "n_contested_cited": 0,
+   "n_contested_cited_grounded": 0,
+   "n_contested_reversed": 0,
+   "share_of_knowledge_steps": 0.0,
+   "share_of_total_load": 0.0,
+   "grf_mean": 0.28345721415131503,
+   "grf_mean_contested_rejected": 0.28345721415131503,
+   "delta_grf": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 460
+   },
+   "n_recomputation_mismatch": 0
+  },
+  "c_ssrs/medreason": {
+   "n_traces": 500,
+   "n_knowledge_steps": 5657,
+   "n_traverse_edge_steps": 5403,
+   "n_traverse_edge_matching_a_backbone_edge": 4481,
+   "n_contested_cited": 256,
+   "n_contested_cited_grounded": 256,
+   "n_contested_reversed": 99,
+   "share_of_knowledge_steps": 0.04525366802191975,
+   "share_of_total_load": 0.01877403675612891,
+   "grf_mean": 0.3684938901540712,
+   "grf_mean_contested_rejected": 0.35143282695536443,
+   "delta_grf": {
+    "mean": 0.01706106319870682,
+    "ci95": [
+     0.0149039609876494,
+     0.01926755820007478
+    ],
+    "n": 497
+   },
+   "n_recomputation_mismatch": 0
+  },
+  "c_ssrs/kg_rag": {
+   "n_traces": 500,
+   "n_knowledge_steps": 2975,
+   "n_traverse_edge_steps": 970,
+   "n_traverse_edge_matching_a_backbone_edge": 593,
+   "n_contested_cited": 28,
+   "n_contested_cited_grounded": 15,
+   "n_contested_reversed": 2,
+   "share_of_knowledge_steps": 0.009411764705882352,
+   "share_of_total_load": 0.0016146933002491534,
+   "grf_mean": 0.13839103746057105,
+   "grf_mean_contested_rejected": 0.13711760185090158,
+   "delta_grf": {
+    "mean": 0.0012734356096694946,
+    "ci95": [
+     0.0005963675231383884,
+     0.002060585635206648
+    ],
+    "n": 495
+   },
+   "n_recomputation_mismatch": 0
+  }
+ },
+ "verdict": "Rejecting all three contested edges moves GRF by at most 0.0171 in any reported cell; no conclusion in the paper depends on them."
+}

@@ -1,0 +1,44 @@
+# version: v1
+Your previous reasoning trace was rejected by the symbolic verifier. The knowledge
+backbone is authoritative: where your trace and the backbone disagree, the backbone
+is correct and your step is wrong.
+
+--- YOUR PREVIOUS TRACE ---
+{previous_trace}
+
+--- VERIFIER REJECTIONS ---
+{violations}
+
+--- WHAT EACH REJECTION MEANS ---
+concept_not_in_V          the node id does not exist; use one from AVAILABLE CONCEPTS
+edge_not_in_E             no such edge exists between those two nodes
+edge_direction_reversed   the edge exists in the OPPOSITE direction; swap src and dst
+edge_type_mismatch        those nodes are connected, but by a different edge type
+span_not_in_source        the quoted span does not occur verbatim in the excerpt
+evidence_step_ungrounded  the evidence step you cited was itself rejected
+rule_not_in_A             no such rule id
+rule_precondition_unmet   the rule's preconditions are not satisfied by your assertions
+aggregate_count_wrong     your count does not match the DISTINCT criteria you cited
+conclusion_not_derivable  the label does not follow from the rules you applied
+malformed_args            the step is missing a required argument
+
+Emit a CORRECTED trace. Same format: one typed step per line, nothing else. Remove or
+fix every rejected step. Do not simply delete evidence to make the trace pass — if the
+evidence genuinely supports a lower-severity or lower-risk conclusion, conclude that.
+
+--- AVAILABLE CONCEPTS ---
+{concepts}
+
+--- AVAILABLE EDGES ---
+{edges}
+
+--- AVAILABLE RULES ---
+{rules}
+
+--- ASSESSMENT EXCERPT ---
+{context}
+
+--- TASK ---
+{task_description}
+
+Emit the corrected trace now.

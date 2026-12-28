@@ -1,0 +1,404 @@
+{
+ "edaic_all/certified_agent": {
+  "n_traces": 257,
+  "forward_passes": 3759,
+  "type_matched_substitutions": 2701,
+  "type_matched_fallbacks_to_placeholder": 356,
+  "grf_placeholder_null": {
+   "mean": 0.09839088466428875,
+   "ci95": [
+    0.08694194284010238,
+    0.10976048334445677
+   ],
+   "n": 257
+  },
+  "grf_type_matched_null": {
+   "mean": 0.09525931394521436,
+   "ci95": [
+    0.08265521955443501,
+    0.10806335131151781
+   ],
+   "n": 257
+  },
+  "paired_delta_grf (placeholder - type_matched)": {
+   "mean": 0.0031315707190744104,
+   "ci95": [
+    -0.00418771523219783,
+    0.00995208121334469
+   ],
+   "n": 257
+  },
+  "load_shares_placeholder": {
+   "grounded_knowledge": 0.09839088466428875,
+   "ungrounded_knowledge": 0.1419570432379052,
+   "non_knowledge": 0.7596520720978063
+  },
+  "load_shares_type_matched": {
+   "grounded_knowledge": 0.09525931394521436,
+   "ungrounded_knowledge": 0.15455476025135242,
+   "non_knowledge": 0.7501859258034332
+  },
+  "grouped_knowledge": {
+   "n_traces_with_grounded_knowledge": 189,
+   "z_group_mean_ci": {
+    "mean": 4.498866940572879,
+    "ci95": [
+     4.013208477186277,
+     5.019149122171613
+    ],
+    "n": 189
+   },
+   "frac_group_load_bearing (z>=tau)": 0.6613756613756614,
+   "gti_individual_mean": 0.636281179138322,
+   "traces_with_individually_inert_steps": 142,
+   "redundant (inert alone, group z>=tau)": 89,
+   "vacuous (inert alone and as group)": 53
+  },
+  "grouped_evidence": {
+   "z_group_mean_ci": {
+    "mean": 6.030670254962238,
+    "ci95": [
+     5.557066761000739,
+     6.528206767404566
+    ],
+    "n": 256
+   },
+   "frac_group_load_bearing (z>=tau)": 0.81640625
+  }
+ },
+ "c_ssrs/certified_agent": {
+  "n_traces": 460,
+  "forward_passes": 5695,
+  "type_matched_substitutions": 3770,
+  "type_matched_fallbacks_to_placeholder": 610,
+  "grf_placeholder_null": {
+   "mean": 0.28345721415131503,
+   "ci95": [
+    0.2672122607198197,
+    0.299240564962985
+   ],
+   "n": 460
+  },
+  "grf_type_matched_null": {
+   "mean": 0.3174206078273652,
+   "ci95": [
+    0.299096029860479,
+    0.3351265261315123
+   ],
+   "n": 460
+  },
+  "paired_delta_grf (placeholder - type_matched)": {
+   "mean": -0.033963393676050245,
+   "ci95": [
+    -0.04428889101529531,
+    -0.023182535761393848
+   ],
+   "n": 460
+  },
+  "load_shares_placeholder": {
+   "grounded_knowledge": 0.28345721415131503,
+   "ungrounded_knowledge": 0.16980377470723304,
+   "non_knowledge": 0.546739011141452
+  },
+  "load_shares_type_matched": {
+   "grounded_knowledge": 0.3174206078273652,
+   "ungrounded_knowledge": 0.1714072144193149,
+   "non_knowledge": 0.5111721777533198
+  },
+  "grouped_knowledge": {
+   "n_traces_with_grounded_knowledge": 413,
+   "z_group_mean_ci": {
+    "mean": 7.298323184376864,
+    "ci95": [
+     6.674542100165251,
+     7.95665327098669
+    ],
+    "n": 413
+   },
+   "frac_group_load_bearing (z>=tau)": 0.7602905569007264,
+   "gti_individual_mean": 0.5031269107540294,
+   "traces_with_individually_inert_steps": 297,
+   "redundant (inert alone, group z>=tau)": 206,
+   "vacuous (inert alone and as group)": 91
+  },
+  "grouped_evidence": {
+   "z_group_mean_ci": {
+    "mean": 4.282112399550232,
+    "ci95": [
+     3.948211429590144,
+     4.65046415545066
+    ],
+    "n": 442
+   },
+   "frac_group_load_bearing (z>=tau)": 0.5950226244343891
+  }
+ },
+ "edaic/medreason": {
+  "n_traces": 56,
+  "forward_passes": 829,
+  "type_matched_substitutions": 630,
+  "type_matched_fallbacks_to_placeholder": 83,
+  "grf_placeholder_null": {
+   "mean": 0.2226451595910291,
+   "ci95": [
+    0.18937304737757085,
+    0.25677178439759013
+   ],
+   "n": 56
+  },
+  "grf_type_matched_null": {
+   "mean": 0.21178090863375568,
+   "ci95": [
+    0.17935999383253304,
+    0.24346617225783296
+   ],
+   "n": 56
+  },
+  "paired_delta_grf (placeholder - type_matched)": {
+   "mean": 0.01086425095727343,
+   "ci95": [
+    -0.003883308916194534,
+    0.025317363018485986
+   ],
+   "n": 56
+  },
+  "load_shares_placeholder": {
+   "grounded_knowledge": 0.2226451595910291,
+   "ungrounded_knowledge": 0.4760319764663615,
+   "non_knowledge": 0.3013228639426094
+  },
+  "load_shares_type_matched": {
+   "grounded_knowledge": 0.21178090863375568,
+   "ungrounded_knowledge": 0.38977432792435124,
+   "non_knowledge": 0.3984447634418931
+  },
+  "grouped_knowledge": {
+   "n_traces_with_grounded_knowledge": 51,
+   "z_group_mean_ci": {
+    "mean": 7.700179626283918,
+    "ci95": [
+     6.274288328128496,
+     9.226537512851571
+    ],
+    "n": 51
+   },
+   "frac_group_load_bearing (z>=tau)": 0.7843137254901961,
+   "gti_individual_mean": 0.5283194474370945,
+   "traces_with_individually_inert_steps": 38,
+   "redundant (inert alone, group z>=tau)": 29,
+   "vacuous (inert alone and as group)": 9
+  },
+  "grouped_evidence": {
+   "z_group_mean_ci": {
+    "mean": 2.011918415619646,
+    "ci95": [
+     0.3368552840275115,
+     4.0773487225060245
+    ],
+    "n": 9
+   },
+   "frac_group_load_bearing (z>=tau)": 0.4444444444444444
+  }
+ },
+ "c_ssrs/medreason": {
+  "n_traces": 64,
+  "forward_passes": 926,
+  "type_matched_substitutions": 684,
+  "type_matched_fallbacks_to_placeholder": 106,
+  "grf_placeholder_null": {
+   "mean": 0.3911365414623859,
+   "ci95": [
+    0.34748191715221505,
+    0.4321872560522191
+   ],
+   "n": 64
+  },
+  "grf_type_matched_null": {
+   "mean": 0.3346702194617097,
+   "ci95": [
+    0.2970516519603535,
+    0.3698539939614595
+   ],
+   "n": 64
+  },
+  "paired_delta_grf (placeholder - type_matched)": {
+   "mean": 0.05646632200067622,
+   "ci95": [
+    0.032700679410294343,
+    0.08098109821211315
+   ],
+   "n": 64
+  },
+  "load_shares_placeholder": {
+   "grounded_knowledge": 0.3911365414623859,
+   "ungrounded_knowledge": 0.2604533956786921,
+   "non_knowledge": 0.34841006285892206
+  },
+  "load_shares_type_matched": {
+   "grounded_knowledge": 0.3346702194617097,
+   "ungrounded_knowledge": 0.2431767438308045,
+   "non_knowledge": 0.42215303670748583
+  },
+  "grouped_knowledge": {
+   "n_traces_with_grounded_knowledge": 59,
+   "z_group_mean_ci": {
+    "mean": 12.049243948126916,
+    "ci95": [
+     9.984200281586094,
+     14.235700991337502
+    ],
+    "n": 59
+   },
+   "frac_group_load_bearing (z>=tau)": 0.9152542372881356,
+   "gti_individual_mean": 0.5061226908684535,
+   "traces_with_individually_inert_steps": 51,
+   "redundant (inert alone, group z>=tau)": 46,
+   "vacuous (inert alone and as group)": 5
+  },
+  "grouped_evidence": {
+   "z_group_mean_ci": {
+    "mean": 2.088996757856351,
+    "ci95": [
+     0.8124245062063195,
+     3.5496863810486334
+    ],
+    "n": 13
+   },
+   "frac_group_load_bearing (z>=tau)": 0.46153846153846156
+  }
+ },
+ "edaic/kg_rag": {
+  "n_traces": 56,
+  "forward_passes": 800,
+  "type_matched_substitutions": 274,
+  "type_matched_fallbacks_to_placeholder": 375,
+  "grf_placeholder_null": {
+   "mean": 0.09533660489776048,
+   "ci95": [
+    0.06955541667255082,
+    0.12495334561981249
+   ],
+   "n": 56
+  },
+  "grf_type_matched_null": {
+   "mean": 0.08247326904732319,
+   "ci95": [
+    0.05859525435406459,
+    0.11194459068108797
+   ],
+   "n": 56
+  },
+  "paired_delta_grf (placeholder - type_matched)": {
+   "mean": 0.012863335850437295,
+   "ci95": [
+    0.0017070300834411789,
+    0.024226693171433777
+   ],
+   "n": 56
+  },
+  "load_shares_placeholder": {
+   "grounded_knowledge": 0.09533660489776048,
+   "ungrounded_knowledge": 0.3462053669787428,
+   "non_knowledge": 0.5584580281234967
+  },
+  "load_shares_type_matched": {
+   "grounded_knowledge": 0.08247326904732319,
+   "ungrounded_knowledge": 0.31382614488888144,
+   "non_knowledge": 0.6037005860637954
+  },
+  "grouped_knowledge": {
+   "n_traces_with_grounded_knowledge": 40,
+   "z_group_mean_ci": {
+    "mean": 4.143899025968082,
+    "ci95": [
+     2.820854709288611,
+     5.6640211426427465
+    ],
+    "n": 40
+   },
+   "frac_group_load_bearing (z>=tau)": 0.475,
+   "gti_individual_mean": 0.6828373015873016,
+   "traces_with_individually_inert_steps": 31,
+   "redundant (inert alone, group z>=tau)": 11,
+   "vacuous (inert alone and as group)": 20
+  },
+  "grouped_evidence": {
+   "z_group_mean_ci": {
+    "mean": 2.726391386792543,
+    "ci95": [
+     1.9811469694097195,
+     3.5735227620828187
+    ],
+    "n": 55
+   },
+   "frac_group_load_bearing (z>=tau)": 0.36363636363636365
+  }
+ },
+ "c_ssrs/kg_rag": {
+  "n_traces": 23,
+  "forward_passes": 306,
+  "type_matched_substitutions": 90,
+  "type_matched_fallbacks_to_placeholder": 153,
+  "grf_placeholder_null": {
+   "mean": 0.10986945416265806,
+   "ci95": [
+    0.06424209346836536,
+    0.1626146784770438
+   ],
+   "n": 23
+  },
+  "grf_type_matched_null": {
+   "mean": 0.08297066303567183,
+   "ci95": [
+    0.050261979607538095,
+    0.11992494203114935
+   ],
+   "n": 23
+  },
+  "paired_delta_grf (placeholder - type_matched)": {
+   "mean": 0.026898791126986187,
+   "ci95": [
+    -0.0006858306244304425,
+    0.06043141512642165
+   ],
+   "n": 23
+  },
+  "load_shares_placeholder": {
+   "grounded_knowledge": 0.10986945416265806,
+   "ungrounded_knowledge": 0.36287517668368435,
+   "non_knowledge": 0.5272553691536574
+  },
+  "load_shares_type_matched": {
+   "grounded_knowledge": 0.08297066303567183,
+   "ungrounded_knowledge": 0.3465134473395146,
+   "non_knowledge": 0.5705158896248136
+  },
+  "grouped_knowledge": {
+   "n_traces_with_grounded_knowledge": 17,
+   "z_group_mean_ci": {
+    "mean": 2.035508070528465,
+    "ci95": [
+     1.0339041428120754,
+     3.243669247458075
+    ],
+    "n": 17
+   },
+   "frac_group_load_bearing (z>=tau)": 0.23529411764705882,
+   "gti_individual_mean": 0.6078431372549019,
+   "traces_with_individually_inert_steps": 13,
+   "redundant (inert alone, group z>=tau)": 2,
+   "vacuous (inert alone and as group)": 11
+  },
+  "grouped_evidence": {
+   "z_group_mean_ci": {
+    "mean": 2.9164530990105577,
+    "ci95": [
+     1.7459969473660728,
+     4.183853645133359
+    ],
+    "n": 23
+   },
+   "frac_group_load_bearing (z>=tau)": 0.43478260869565216
+  }
+ }
+}

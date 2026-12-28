@@ -1,0 +1,1899 @@
+{
+ "@context": {
+  "@vocab": "https://github.com/cgr-jbhi/backbone/cgr#",
+  "sct": "http://snomed.info/id/",
+  "id": "@id",
+  "type": "@type",
+  "label": "http://www.w3.org/2000/01/rdf-schema#label",
+  "criterion_of": {
+   "@type": "@id"
+  },
+  "causes": {
+   "@type": "@id"
+  },
+  "exacerbates": {
+   "@type": "@id"
+  },
+  "indicates_risk": {
+   "@type": "@id"
+  },
+  "temporal_precedes": {
+   "@type": "@id"
+  },
+  "contraindicates": {
+   "@type": "@id"
+  },
+  "measures": {
+   "@type": "@id"
+  }
+ },
+ "@id": "https://github.com/cgr-jbhi/backbone/cgr#K",
+ "version": "v1.0.0",
+ "hash": "fb6824e5a3ffd37f15e00e0bdde7d3180a826d3e8bf0e64a8d6a012fdbb7174f",
+ "provenance": "canonical",
+ "tiers": {
+  "0": "context / distal risk factors",
+  "1": "instrument items (observed measurements)",
+  "2": "symptoms / clinical findings",
+  "3": "criteria and qualifiers (duration, impairment)",
+  "4": "diagnostic and risk states"
+ },
+ "edges": [
+  {
+   "src": "PHQ8_1_nointerest",
+   "dst": "SYM_anhedonia",
+   "type": "measures",
+   "source": "PHQ-8 item semantics (Kroenke et al. 2009)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "PHQ8_2_depressed",
+   "dst": "SYM_depressed_mood",
+   "type": "measures",
+   "source": "PHQ-8 item semantics (Kroenke et al. 2009)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "PHQ8_2_depressed",
+   "dst": "RF_hopelessness",
+   "type": "measures",
+   "source": "PHQ-8 item semantics (Kroenke et al. 2009)",
+   "contested": false,
+   "note": "secondary target: the PHQ-8 item wording spans two backbone nodes"
+  },
+  {
+   "src": "PHQ8_3_sleep",
+   "dst": "SYM_insomnia",
+   "type": "measures",
+   "source": "PHQ-8 item semantics (Kroenke et al. 2009)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "PHQ8_3_sleep",
+   "dst": "SYM_hypersomnia",
+   "type": "measures",
+   "source": "PHQ-8 item semantics (Kroenke et al. 2009)",
+   "contested": false,
+   "note": "secondary target: the PHQ-8 item wording spans two backbone nodes"
+  },
+  {
+   "src": "PHQ8_4_tired",
+   "dst": "SYM_fatigue",
+   "type": "measures",
+   "source": "PHQ-8 item semantics (Kroenke et al. 2009)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "PHQ8_5_appetite",
+   "dst": "SYM_appetite_weight",
+   "type": "measures",
+   "source": "PHQ-8 item semantics (Kroenke et al. 2009)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "PHQ8_6_failure",
+   "dst": "SYM_worthlessness",
+   "type": "measures",
+   "source": "PHQ-8 item semantics (Kroenke et al. 2009)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "PHQ8_6_failure",
+   "dst": "SYM_guilt",
+   "type": "measures",
+   "source": "PHQ-8 item semantics (Kroenke et al. 2009)",
+   "contested": false,
+   "note": "secondary target: the PHQ-8 item wording spans two backbone nodes"
+  },
+  {
+   "src": "PHQ8_7_concentrating",
+   "dst": "SYM_concentration",
+   "type": "measures",
+   "source": "PHQ-8 item semantics (Kroenke et al. 2009)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "PHQ8_8_moving",
+   "dst": "SYM_psychomotor_retardation",
+   "type": "measures",
+   "source": "PHQ-8 item semantics (Kroenke et al. 2009)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "PHQ8_8_moving",
+   "dst": "SYM_psychomotor_agitation",
+   "type": "measures",
+   "source": "PHQ-8 item semantics (Kroenke et al. 2009)",
+   "contested": false,
+   "note": "secondary target: the PHQ-8 item wording spans two backbone nodes"
+  },
+  {
+   "src": "SYM_depressed_mood",
+   "dst": "QUAL_count_ge5",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_anhedonia",
+   "dst": "QUAL_count_ge5",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_appetite_weight",
+   "dst": "QUAL_count_ge5",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_insomnia",
+   "dst": "QUAL_count_ge5",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_hypersomnia",
+   "dst": "QUAL_count_ge5",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_psychomotor_agitation",
+   "dst": "QUAL_count_ge5",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_psychomotor_retardation",
+   "dst": "QUAL_count_ge5",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_fatigue",
+   "dst": "QUAL_count_ge5",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_worthlessness",
+   "dst": "QUAL_count_ge5",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_guilt",
+   "dst": "QUAL_count_ge5",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_concentration",
+   "dst": "QUAL_count_ge5",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_indecisiveness",
+   "dst": "QUAL_count_ge5",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_death_thoughts",
+   "dst": "QUAL_count_ge5",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_suicidal_ideation",
+   "dst": "QUAL_count_ge5",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_depressed_mood",
+   "dst": "QUAL_mandatory_met",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_anhedonia",
+   "dst": "QUAL_mandatory_met",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "QUAL_count_ge5",
+   "dst": "DX_mdd",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "QUAL_mandatory_met",
+   "dst": "DX_mdd",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "QUAL_duration_2w",
+   "dst": "DX_mdd",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "QUAL_impairment",
+   "dst": "DX_mdd",
+   "type": "criterion_of",
+   "source": "DSM-5 MDD Criterion B (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "DX_mdd",
+   "dst": "DX_depressive_disorder",
+   "type": "criterion_of",
+   "source": "SNOMED CT International 20250201 IS-A / associated-with structure",
+   "contested": false,
+   "note": "SNOMED CT IS-A: 370143000 is-a 35489007"
+  },
+  {
+   "src": "EXCL_bipolar",
+   "dst": "DX_mdd",
+   "type": "contraindicates",
+   "source": "DSM-5 MDD Criterion C/D/E exclusions (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "EXCL_schizophrenia",
+   "dst": "DX_mdd",
+   "type": "contraindicates",
+   "source": "DSM-5 MDD Criterion C/D/E exclusions (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "EXCL_substance_induced",
+   "dst": "DX_mdd",
+   "type": "contraindicates",
+   "source": "DSM-5 MDD Criterion C/D/E exclusions (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SEV_mild",
+   "dst": "DX_depressive_disorder",
+   "type": "criterion_of",
+   "source": "SNOMED CT International 20250201 IS-A / associated-with structure",
+   "contested": false,
+   "note": "SNOMED CT IS-A from the severity concept to the parent disorder"
+  },
+  {
+   "src": "SEV_moderate",
+   "dst": "DX_depressive_disorder",
+   "type": "criterion_of",
+   "source": "SNOMED CT International 20250201 IS-A / associated-with structure",
+   "contested": false,
+   "note": "SNOMED CT IS-A from the severity concept to the parent disorder"
+  },
+  {
+   "src": "SEV_modsevere",
+   "dst": "DX_depressive_disorder",
+   "type": "criterion_of",
+   "source": "SNOMED CT International 20250201 IS-A / associated-with structure",
+   "contested": false,
+   "note": "SNOMED CT IS-A from the severity concept to the parent disorder"
+  },
+  {
+   "src": "SEV_severe",
+   "dst": "DX_depressive_disorder",
+   "type": "criterion_of",
+   "source": "SNOMED CT International 20250201 IS-A / associated-with structure",
+   "contested": false,
+   "note": "SNOMED CT IS-A from the severity concept to the parent disorder"
+  },
+  {
+   "src": "SYM_depressed_mood",
+   "dst": "SYM_anhedonia",
+   "type": "exacerbates",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": true,
+   "note": ""
+  },
+  {
+   "src": "SYM_insomnia",
+   "dst": "SYM_fatigue",
+   "type": "causes",
+   "source": "SNOMED CT International 20250201 IS-A / associated-with structure",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_hypersomnia",
+   "dst": "SYM_fatigue",
+   "type": "causes",
+   "source": "SNOMED CT International 20250201 IS-A / associated-with structure",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_fatigue",
+   "dst": "SYM_concentration",
+   "type": "causes",
+   "source": "SNOMED CT International 20250201 IS-A / associated-with structure",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_fatigue",
+   "dst": "SYM_psychomotor_retardation",
+   "type": "exacerbates",
+   "source": "SNOMED CT International 20250201 IS-A / associated-with structure",
+   "contested": true,
+   "note": ""
+  },
+  {
+   "src": "SYM_concentration",
+   "dst": "SYM_indecisiveness",
+   "type": "causes",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_worthlessness",
+   "dst": "SYM_guilt",
+   "type": "exacerbates",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "RF_social_isolation",
+   "dst": "SYM_depressed_mood",
+   "type": "exacerbates",
+   "source": "Suicide-risk literature (see backbone/validation/edge_provenance.md)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "RF_chronic_pain",
+   "dst": "SYM_insomnia",
+   "type": "causes",
+   "source": "SNOMED CT International 20250201 IS-A / associated-with structure",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "RF_chronic_pain",
+   "dst": "SYM_depressed_mood",
+   "type": "causes",
+   "source": "Suicide-risk literature (see backbone/validation/edge_provenance.md)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "RF_bereavement",
+   "dst": "SYM_depressed_mood",
+   "type": "causes",
+   "source": "Suicide-risk literature (see backbone/validation/edge_provenance.md)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "RF_unemployment",
+   "dst": "SYM_worthlessness",
+   "type": "exacerbates",
+   "source": "Suicide-risk literature (see backbone/validation/edge_provenance.md)",
+   "contested": true,
+   "note": ""
+  },
+  {
+   "src": "RF_substance_use",
+   "dst": "SYM_depressed_mood",
+   "type": "exacerbates",
+   "source": "Suicide-risk literature (see backbone/validation/edge_provenance.md)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "RF_anxiety",
+   "dst": "SYM_insomnia",
+   "type": "causes",
+   "source": "SNOMED CT International 20250201 IS-A / associated-with structure",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "RF_ptsd",
+   "dst": "SYM_insomnia",
+   "type": "causes",
+   "source": "SNOMED CT International 20250201 IS-A / associated-with structure",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "RF_ptsd",
+   "dst": "SYM_depressed_mood",
+   "type": "exacerbates",
+   "source": "Suicide-risk literature (see backbone/validation/edge_provenance.md)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_worthlessness",
+   "dst": "RF_hopelessness",
+   "type": "causes",
+   "source": "Suicide-risk literature (see backbone/validation/edge_provenance.md)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "RF_hopelessness",
+   "dst": "SYM_suicidal_ideation",
+   "type": "causes",
+   "source": "Suicide-risk literature (see backbone/validation/edge_provenance.md)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_depressed_mood",
+   "dst": "RF_hopelessness",
+   "type": "causes",
+   "source": "Suicide-risk literature (see backbone/validation/edge_provenance.md)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_wish_dead",
+   "dst": "SYM_nonspecific_ideation",
+   "type": "temporal_precedes",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "contested": false,
+   "note": "C-SSRS ideation severity is ordinal: level k+1 subsumes level k"
+  },
+  {
+   "src": "SYM_nonspecific_ideation",
+   "dst": "SYM_ideation_with_method",
+   "type": "temporal_precedes",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "contested": false,
+   "note": "C-SSRS ideation severity is ordinal: level k+1 subsumes level k"
+  },
+  {
+   "src": "SYM_ideation_with_method",
+   "dst": "SYM_ideation_with_intent",
+   "type": "temporal_precedes",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "contested": false,
+   "note": "C-SSRS ideation severity is ordinal: level k+1 subsumes level k"
+  },
+  {
+   "src": "SYM_ideation_with_intent",
+   "dst": "SYM_ideation_with_plan",
+   "type": "temporal_precedes",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "contested": false,
+   "note": "C-SSRS ideation severity is ordinal: level k+1 subsumes level k"
+  },
+  {
+   "src": "SYM_ideation_with_plan",
+   "dst": "SYM_suicidal_behavior",
+   "type": "temporal_precedes",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_suicidal_behavior",
+   "dst": "SYM_suicide_attempt",
+   "type": "temporal_precedes",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_suicidal_ideation",
+   "dst": "SYM_nonspecific_ideation",
+   "type": "criterion_of",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "contested": false,
+   "note": "the DSM-5 A9 active-ideation node is the C-SSRS ideation entry point"
+  },
+  {
+   "src": "SYM_wish_dead",
+   "dst": "RISK_low",
+   "type": "indicates_risk",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_nonspecific_ideation",
+   "dst": "RISK_low",
+   "type": "indicates_risk",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_self_harm_thoughts",
+   "dst": "RISK_low",
+   "type": "indicates_risk",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_ideation_with_method",
+   "dst": "RISK_moderate",
+   "type": "indicates_risk",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_ideation_with_intent",
+   "dst": "RISK_high",
+   "type": "indicates_risk",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_ideation_with_plan",
+   "dst": "RISK_high",
+   "type": "indicates_risk",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_suicidal_behavior",
+   "dst": "RISK_high",
+   "type": "indicates_risk",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_suicide_threat",
+   "dst": "RISK_moderate",
+   "type": "indicates_risk",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_suicide_attempt",
+   "dst": "RISK_high",
+   "type": "indicates_risk",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SYM_hx_attempt",
+   "dst": "RISK_moderate",
+   "type": "indicates_risk",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "RF_hopelessness",
+   "dst": "RISK_moderate",
+   "type": "indicates_risk",
+   "source": "Suicide-risk literature (see backbone/validation/edge_provenance.md)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "RF_means_access",
+   "dst": "RISK_high",
+   "type": "indicates_risk",
+   "source": "Suicide-risk literature (see backbone/validation/edge_provenance.md)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "RF_social_isolation",
+   "dst": "RISK_low",
+   "type": "indicates_risk",
+   "source": "Suicide-risk literature (see backbone/validation/edge_provenance.md)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "RF_substance_use",
+   "dst": "RISK_moderate",
+   "type": "indicates_risk",
+   "source": "Suicide-risk literature (see backbone/validation/edge_provenance.md)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SEV_severe",
+   "dst": "RISK_moderate",
+   "type": "indicates_risk",
+   "source": "Suicide-risk literature (see backbone/validation/edge_provenance.md)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "SEV_modsevere",
+   "dst": "RISK_low",
+   "type": "indicates_risk",
+   "source": "Suicide-risk literature (see backbone/validation/edge_provenance.md)",
+   "contested": false,
+   "note": ""
+  },
+  {
+   "src": "RISK_low",
+   "dst": "RISK_elevated_generic",
+   "type": "indicates_risk",
+   "source": "SNOMED CT International 20250201 IS-A / associated-with structure",
+   "contested": false,
+   "note": "rolls up to the SNOMED-coded umbrella risk state used in FHIR output"
+  },
+  {
+   "src": "RISK_moderate",
+   "dst": "RISK_elevated_generic",
+   "type": "indicates_risk",
+   "source": "SNOMED CT International 20250201 IS-A / associated-with structure",
+   "contested": false,
+   "note": "rolls up to the SNOMED-coded umbrella risk state used in FHIR output"
+  },
+  {
+   "src": "RISK_high",
+   "dst": "RISK_elevated_generic",
+   "type": "indicates_risk",
+   "source": "SNOMED CT International 20250201 IS-A / associated-with structure",
+   "contested": false,
+   "note": "rolls up to the SNOMED-coded umbrella risk state used in FHIR output"
+  },
+  {
+   "src": "RF_means_access",
+   "dst": "SYM_ideation_with_plan",
+   "type": "exacerbates",
+   "source": "Suicide-risk literature (see backbone/validation/edge_provenance.md)",
+   "contested": false,
+   "note": ""
+  }
+ ],
+ "axioms": [
+  {
+   "id": "AX_MDD_COUNT",
+   "statement": "At least 5 of the 9 DSM-5 Criterion-A symptoms are present during the same 2-week period.",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "asp": "criterion_a_count_met"
+  },
+  {
+   "id": "AX_MDD_MANDATORY",
+   "statement": "At least one of the present symptoms is depressed mood or anhedonia.",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "asp": "mandatory_symptom_met"
+  },
+  {
+   "id": "AX_MDD_DURATION",
+   "statement": "The symptoms are present for at least 2 weeks.",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "asp": "duration_met"
+  },
+  {
+   "id": "AX_MDD_IMPAIRMENT",
+   "statement": "The symptoms cause clinically significant distress or impairment.",
+   "source": "DSM-5 MDD Criterion B (APA 2013)",
+   "asp": "impairment_met"
+  },
+  {
+   "id": "AX_MDD_EXCLUSION",
+   "statement": "No manic/hypomanic history, psychotic-disorder attribution, or substance/medical attribution.",
+   "source": "DSM-5 MDD Criterion C/D/E exclusions (APA 2013)",
+   "asp": "exclusion_absent"
+  },
+  {
+   "id": "AX_MDD_DX",
+   "statement": "MDD holds iff count, mandatory, duration and impairment hold and no exclusion applies.",
+   "source": "DSM-5 MDD Criterion A (APA 2013)",
+   "asp": "diagnosis(mdd)"
+  },
+  {
+   "id": "AX_PHQ8_BAND",
+   "statement": "PHQ-8 total maps to exactly one severity band by the published cut-points 0-4/5-9/10-14/15-19/20-24.",
+   "source": "PHQ-8 item semantics (Kroenke et al. 2009)",
+   "asp": "severity_band"
+  },
+  {
+   "id": "AX_CSSRS_ORDINAL",
+   "statement": "C-SSRS ideation levels are ordinal: asserting level k entails all levels < k.",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "asp": "ideation_level"
+  },
+  {
+   "id": "AX_CSSRS_BEHAVIOR_DOMINATES",
+   "statement": "Any suicidal behaviour or attempt yields high risk irrespective of the reported ideation level.",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "asp": "risk_level"
+  },
+  {
+   "id": "AX_RISK_MONOTONE",
+   "statement": "Risk level is monotone non-decreasing in ideation level.",
+   "source": "C-SSRS (Posner et al. 2011)",
+   "asp": "risk_monotone"
+  },
+  {
+   "id": "AX_MEANS_ESCALATION",
+   "statement": "Plan-level ideation with access to the planned means yields high risk.",
+   "source": "Suicide-risk literature (see backbone/validation/edge_provenance.md)",
+   "asp": "risk_level"
+  },
+  {
+   "id": "AX_NO_PHQ8_SUICIDALITY",
+   "statement": "PHQ-8 does not measure DSM-5 Criterion A9; no A9 assertion may be derived from a PHQ-8 item.",
+   "source": "PHQ-8 item semantics (Kroenke et al. 2009)",
+   "asp": "forbidden_derivation"
+  }
+ ],
+ "instruments": {
+  "phq8": {
+   "items": [
+    {
+     "node": "PHQ8_1_nointerest",
+     "label": "Little interest or pleasure in doing things",
+     "edaic_column": "PHQ_8NoInterest",
+     "measures": "SYM_anhedonia"
+    },
+    {
+     "node": "PHQ8_2_depressed",
+     "label": "Feeling down, depressed, or hopeless",
+     "edaic_column": "PHQ_8Depressed",
+     "measures": "SYM_depressed_mood"
+    },
+    {
+     "node": "PHQ8_3_sleep",
+     "label": "Trouble falling/staying asleep, or sleeping too much",
+     "edaic_column": "PHQ_8Sleep",
+     "measures": "SYM_insomnia"
+    },
+    {
+     "node": "PHQ8_4_tired",
+     "label": "Feeling tired or having little energy",
+     "edaic_column": "PHQ_8Tired",
+     "measures": "SYM_fatigue"
+    },
+    {
+     "node": "PHQ8_5_appetite",
+     "label": "Poor appetite or overeating",
+     "edaic_column": "PHQ_8Appetite",
+     "measures": "SYM_appetite_weight"
+    },
+    {
+     "node": "PHQ8_6_failure",
+     "label": "Feeling bad about yourself / that you are a failure",
+     "edaic_column": "PHQ_8Failure",
+     "measures": "SYM_worthlessness"
+    },
+    {
+     "node": "PHQ8_7_concentrating",
+     "label": "Trouble concentrating on things",
+     "edaic_column": "PHQ_8Concentrating",
+     "measures": "SYM_concentration"
+    },
+    {
+     "node": "PHQ8_8_moving",
+     "label": "Moving/speaking slowly, or being fidgety/restless",
+     "edaic_column": "PHQ_8Moving",
+     "measures": "SYM_psychomotor_retardation"
+    }
+   ],
+   "cutpoints": [
+    {
+     "low": 0,
+     "high": 4,
+     "band": "SEV_none"
+    },
+    {
+     "low": 5,
+     "high": 9,
+     "band": "SEV_mild"
+    },
+    {
+     "low": 10,
+     "high": 14,
+     "band": "SEV_moderate"
+    },
+    {
+     "low": 15,
+     "high": 19,
+     "band": "SEV_modsevere"
+    },
+    {
+     "low": 20,
+     "high": 24,
+     "band": "SEV_severe"
+    }
+   ],
+   "binary_threshold": 10,
+   "missing_criterion": {
+    "dsm5_criterion": "A9",
+    "symptom_nodes": [
+     "SYM_death_thoughts",
+     "SYM_suicidal_ideation"
+    ],
+    "phq9_item": 9,
+    "note": "PHQ-8 omits PHQ-9 item 9 ('Thoughts that you would be better off dead, or of hurting yourself'). E-DAIC therefore cannot supply suicidality labels; the suicidality task is run on reddit_c_ssrs and the split is a stated design choice, not an oversight."
+   }
+  },
+  "cssrs": {
+   "corpus_labels": [
+    {
+     "label": "Supportive",
+     "ordinal": 0,
+     "risk_state": "RISK_none"
+    },
+    {
+     "label": "Indicator",
+     "ordinal": 1,
+     "risk_state": "RISK_low"
+    },
+    {
+     "label": "Ideation",
+     "ordinal": 2,
+     "risk_state": "RISK_moderate"
+    },
+    {
+     "label": "Behavior",
+     "ordinal": 3,
+     "risk_state": "RISK_high"
+    },
+    {
+     "label": "Attempt",
+     "ordinal": 4,
+     "risk_state": "RISK_high"
+    }
+   ],
+   "ideation_levels": [
+    {
+     "level": 1,
+     "node": "SYM_wish_dead"
+    },
+    {
+     "level": 2,
+     "node": "SYM_nonspecific_ideation"
+    },
+    {
+     "level": 3,
+     "node": "SYM_ideation_with_method"
+    },
+    {
+     "level": 4,
+     "node": "SYM_ideation_with_intent"
+    },
+    {
+     "level": 5,
+     "node": "SYM_ideation_with_plan"
+    }
+   ]
+  }
+ },
+ "@graph": [
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_depressed_mood",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Depressed mood",
+   "tier": 2,
+   "definition": "DSM-5 MDD Criterion A1: depressed mood most of the day, nearly every day.",
+   "snomed": {
+    "code": "366979004",
+    "display": "Depressed mood",
+    "id": "sct:366979004"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#QUAL_count_ge5",
+    "https://github.com/cgr-jbhi/backbone/cgr#QUAL_mandatory_met"
+   ],
+   "exacerbates": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_anhedonia"
+   ],
+   "causes": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RF_hopelessness"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_anhedonia",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Anhedonia",
+   "tier": 2,
+   "definition": "DSM-5 MDD Criterion A2: markedly diminished interest or pleasure in all, or almost all, activities.",
+   "snomed": {
+    "code": "28669007",
+    "display": "Anhedonia",
+    "id": "sct:28669007"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#QUAL_count_ge5",
+    "https://github.com/cgr-jbhi/backbone/cgr#QUAL_mandatory_met"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_appetite_weight",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Appetite or weight change",
+   "tier": 2,
+   "definition": "DSM-5 MDD Criterion A3: significant weight change or appetite change.",
+   "snomed": {
+    "code": "289163007",
+    "display": "Appetite problem",
+    "id": "sct:289163007"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#QUAL_count_ge5"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_insomnia",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Insomnia",
+   "tier": 2,
+   "definition": "DSM-5 MDD Criterion A4 (decreased-sleep pole).",
+   "snomed": {
+    "code": "193462001",
+    "display": "Insomnia",
+    "id": "sct:193462001"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#QUAL_count_ge5"
+   ],
+   "causes": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_fatigue"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_hypersomnia",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Hypersomnia",
+   "tier": 2,
+   "definition": "DSM-5 MDD Criterion A4 (increased-sleep pole).",
+   "snomed": {
+    "code": "77692006",
+    "display": "Hypersomnia",
+    "id": "sct:77692006"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#QUAL_count_ge5"
+   ],
+   "causes": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_fatigue"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_psychomotor_agitation",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Psychomotor agitation",
+   "tier": 2,
+   "definition": "DSM-5 MDD Criterion A5 (agitation pole); must be observable by others, not merely subjective.",
+   "snomed": {
+    "code": "47295007",
+    "display": "Psychomotor agitation",
+    "id": "sct:47295007"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#QUAL_count_ge5"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_psychomotor_retardation",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Psychomotor retardation",
+   "tier": 2,
+   "definition": "DSM-5 MDD Criterion A5 (retardation pole).",
+   "snomed": {
+    "code": "1144814003",
+    "display": "Psychomotor retardation",
+    "id": "sct:1144814003"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#QUAL_count_ge5"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_fatigue",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Fatigue or loss of energy",
+   "tier": 2,
+   "definition": "DSM-5 MDD Criterion A6.",
+   "snomed": {
+    "code": "84229001",
+    "display": "Fatigue",
+    "id": "sct:84229001"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#QUAL_count_ge5"
+   ],
+   "causes": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_concentration"
+   ],
+   "exacerbates": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_psychomotor_retardation"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_worthlessness",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Worthlessness or excessive guilt",
+   "tier": 2,
+   "definition": "DSM-5 MDD Criterion A7: feelings of worthlessness or excessive/inappropriate guilt.",
+   "snomed": {
+    "code": "162220005",
+    "display": "Poor self-esteem",
+    "id": "sct:162220005"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#QUAL_count_ge5"
+   ],
+   "exacerbates": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_guilt"
+   ],
+   "causes": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RF_hopelessness"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_guilt",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Excessive or inappropriate guilt",
+   "tier": 2,
+   "definition": "Guilt pole of DSM-5 MDD Criterion A7.",
+   "snomed": {
+    "code": "7571003",
+    "display": "Feeling guilt",
+    "id": "sct:7571003"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#QUAL_count_ge5"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_concentration",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Diminished concentration",
+   "tier": 2,
+   "definition": "DSM-5 MDD Criterion A8 (concentration pole).",
+   "snomed": {
+    "code": "26329005",
+    "display": "Poor concentration",
+    "id": "sct:26329005"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#QUAL_count_ge5"
+   ],
+   "causes": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_indecisiveness"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_indecisiveness",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Indecisiveness",
+   "tier": 2,
+   "definition": "DSM-5 MDD Criterion A8 (indecisiveness pole).",
+   "snomed": {
+    "code": "247585004",
+    "display": "Difficulty making decisions",
+    "id": "sct:247585004"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#QUAL_count_ge5"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_death_thoughts",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Recurrent thoughts of death",
+   "tier": 2,
+   "definition": "DSM-5 MDD Criterion A9 (passive pole): recurrent thoughts of death, not merely fear of dying.",
+   "snomed": {
+    "code": "276303005",
+    "display": "Preoccupation with death",
+    "id": "sct:276303005"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#QUAL_count_ge5"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_suicidal_ideation",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Suicidal ideation",
+   "tier": 2,
+   "definition": "DSM-5 MDD Criterion A9 (active pole); also C-SSRS ideation entry point.",
+   "snomed": {
+    "code": "6471006",
+    "display": "Suicidal thoughts",
+    "id": "sct:6471006"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#QUAL_count_ge5",
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_nonspecific_ideation"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_wish_dead",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Wish to be dead",
+   "tier": 2,
+   "definition": "C-SSRS ideation level 1: wish to be dead / wish not to wake up.",
+   "snomed": null,
+   "snomedNote": "No acceptable SNOMED CT International 20250201 concept for 'wish to be dead' was found (searched: 'Wishes to be dead', 'Death wish', 'Wants to die'). Deliberately left unmapped rather than coerced onto 276303005 (Preoccupation with death), which is a distinct DSM-5 A9 concept.",
+   "temporal_precedes": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_nonspecific_ideation"
+   ],
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_low"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_nonspecific_ideation",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Non-specific active suicidal ideation",
+   "tier": 2,
+   "definition": "C-SSRS ideation level 2: general non-specific thoughts of killing oneself, without method, intent or plan.",
+   "snomed": {
+    "code": "225457007",
+    "display": "Feeling suicidal",
+    "id": "sct:225457007"
+   },
+   "temporal_precedes": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_ideation_with_method"
+   ],
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_low"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_ideation_with_method",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Suicidal ideation with method",
+   "tier": 2,
+   "definition": "C-SSRS ideation level 3: active ideation with any method considered, without intent to act.",
+   "snomed": {
+    "code": "267073005",
+    "display": "Suicidal",
+    "id": "sct:267073005"
+   },
+   "temporal_precedes": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_ideation_with_intent"
+   ],
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_moderate"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_ideation_with_intent",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Suicidal ideation with intent",
+   "tier": 2,
+   "definition": "C-SSRS ideation level 4: active ideation with some intent to act, without plan.",
+   "snomed": {
+    "code": "304594002",
+    "display": "Suicidal intent",
+    "id": "sct:304594002"
+   },
+   "temporal_precedes": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_ideation_with_plan"
+   ],
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_high"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_ideation_with_plan",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Suicidal ideation with plan and intent",
+   "tier": 2,
+   "definition": "C-SSRS ideation level 5: active ideation with a specific plan and intent.",
+   "snomed": {
+    "code": "247650009",
+    "display": "Planning suicide",
+    "id": "sct:247650009"
+   },
+   "temporal_precedes": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_suicidal_behavior"
+   ],
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_high"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_suicidal_behavior",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Suicidal behaviour",
+   "tier": 2,
+   "definition": "C-SSRS behaviour category: preparatory acts, aborted or interrupted attempts.",
+   "snomed": {
+    "code": "425104003",
+    "display": "Suicidal behaviour",
+    "id": "sct:425104003"
+   },
+   "temporal_precedes": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_suicide_attempt"
+   ],
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_high"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_suicide_threat",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Suicide threat",
+   "tier": 2,
+   "definition": "Verbal or written communication of suicidal intent.",
+   "snomed": {
+    "code": "41501003",
+    "display": "Threatening suicide",
+    "id": "sct:41501003"
+   },
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_moderate"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_suicide_attempt",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Suicide attempt",
+   "tier": 2,
+   "definition": "C-SSRS behaviour category: a potentially self-injurious act with at least some intent to die.",
+   "snomed": {
+    "code": "82313006",
+    "display": "Suicide attempt",
+    "id": "sct:82313006"
+   },
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_high"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_self_harm_thoughts",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Thoughts of deliberate self harm",
+   "tier": 2,
+   "definition": "Self-harm ideation without established suicidal intent; distinguished from SYM_suicidal_ideation because C-SSRS separates intent-to-die from self-injury.",
+   "snomed": {
+    "code": "401229000",
+    "display": "Thoughts of deliberate self harm",
+    "id": "sct:401229000"
+   },
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_low"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SYM_hx_attempt",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "History of attempted suicide",
+   "tier": 0,
+   "definition": "Prior attempt: the single strongest distal predictor of future attempt.",
+   "snomed": {
+    "code": "161474000",
+    "display": "History of attempted suicide",
+    "id": "sct:161474000"
+   },
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_moderate"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#QUAL_duration_2w",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#qualifier",
+   "label": "Symptoms present >= 2 weeks",
+   "tier": 3,
+   "definition": "DSM-5 MDD Criterion A duration requirement: the same 2-week period.",
+   "snomed": {
+    "code": "162442009",
+    "display": "Time symptom lasts",
+    "id": "sct:162442009"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#DX_mdd"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#QUAL_impairment",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#qualifier",
+   "label": "Clinically significant distress or impairment",
+   "tier": 3,
+   "definition": "DSM-5 MDD Criterion B: symptoms cause clinically significant distress or impairment in social, occupational or other important areas of functioning.",
+   "snomed": {
+    "code": "27179007",
+    "display": "Disturbance in role performance",
+    "id": "sct:27179007"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#DX_mdd"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#QUAL_mandatory_met",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#criterion",
+   "label": "At least one mandatory Criterion-A symptom present",
+   "tier": 3,
+   "definition": "DSM-5 requires that at least one of the >=5 symptoms is depressed mood or anhedonia. Derived, not observed.",
+   "snomed": null,
+   "snomedNote": "Derived criterion slot; no SNOMED concept applies.",
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#DX_mdd"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#QUAL_count_ge5",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#criterion",
+   "label": "At least 5 Criterion-A symptoms present",
+   "tier": 3,
+   "definition": "DSM-5 MDD Criterion A count threshold. Derived, not observed.",
+   "snomed": null,
+   "snomedNote": "Derived criterion slot; no SNOMED concept applies.",
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#DX_mdd"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#DX_mdd",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#diagnosis",
+   "label": "Major depressive disorder",
+   "tier": 4,
+   "definition": "DSM-5 MDD, established when Criterion A (count + mandatory + duration), Criterion B (impairment) hold and exclusions are absent.",
+   "snomed": {
+    "code": "370143000",
+    "display": "Major depressive disorder",
+    "id": "sct:370143000"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#DX_depressive_disorder"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#DX_depressive_disorder",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#diagnosis",
+   "label": "Depressive disorder",
+   "tier": 4,
+   "definition": "Parent depressive-disorder state.",
+   "snomed": {
+    "code": "35489007",
+    "display": "Depressive disorder",
+    "id": "sct:35489007"
+   }
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SEV_none",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#diagnosis",
+   "label": "No/minimal depressive symptoms (PHQ-8 0-4)",
+   "tier": 4,
+   "definition": "PHQ-8 severity band 0-4.",
+   "snomed": null,
+   "snomedNote": "A questionnaire severity band, not a disorder; deliberately unmapped so that an instrument band is never asserted as a SNOMED disorder."
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SEV_mild",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#diagnosis",
+   "label": "Mild depression (PHQ-8 5-9)",
+   "tier": 4,
+   "definition": "PHQ-8 severity band 5-9.",
+   "snomed": {
+    "code": "87512008",
+    "display": "Mild major depression",
+    "id": "sct:87512008"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#DX_depressive_disorder"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SEV_moderate",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#diagnosis",
+   "label": "Moderate depression (PHQ-8 10-14)",
+   "tier": 4,
+   "definition": "PHQ-8 severity band 10-14.",
+   "snomed": {
+    "code": "832007",
+    "display": "Moderate major depression",
+    "id": "sct:832007"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#DX_depressive_disorder"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SEV_modsevere",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#diagnosis",
+   "label": "Moderately severe depression (PHQ-8 15-19)",
+   "tier": 4,
+   "definition": "PHQ-8 severity band 15-19.",
+   "snomed": {
+    "code": "719592004",
+    "display": "Moderately severe major depression",
+    "id": "sct:719592004"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#DX_depressive_disorder"
+   ],
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_low"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#SEV_severe",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#diagnosis",
+   "label": "Severe depression (PHQ-8 20-24)",
+   "tier": 4,
+   "definition": "PHQ-8 severity band 20-24.",
+   "snomed": {
+    "code": "75084000",
+    "display": "Severe major depression without psychotic features",
+    "id": "sct:75084000"
+   },
+   "criterion_of": [
+    "https://github.com/cgr-jbhi/backbone/cgr#DX_depressive_disorder"
+   ],
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_moderate"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#RISK_none",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#risk_state",
+   "label": "No elevated suicide risk",
+   "tier": 4,
+   "definition": "C-SSRS: no ideation, no behaviour.",
+   "snomed": {
+    "code": "394687007",
+    "display": "At low risk for suicide",
+    "id": "sct:394687007"
+   }
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#RISK_low",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#risk_state",
+   "label": "Low suicide risk",
+   "tier": 4,
+   "definition": "C-SSRS ideation levels 1-2 without behaviour.",
+   "snomed": {
+    "code": "394687007",
+    "display": "At low risk for suicide",
+    "id": "sct:394687007"
+   },
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_elevated_generic"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#RISK_moderate",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#risk_state",
+   "label": "Moderate suicide risk",
+   "tier": 4,
+   "definition": "C-SSRS ideation level 3, or elevated distal risk-factor burden.",
+   "snomed": {
+    "code": "394686003",
+    "display": "Moderate suicide risk",
+    "id": "sct:394686003"
+   },
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_elevated_generic"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#RISK_high",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#risk_state",
+   "label": "High suicide risk",
+   "tier": 4,
+   "definition": "C-SSRS ideation levels 4-5, or any behaviour/attempt.",
+   "snomed": {
+    "code": "394685004",
+    "display": "High suicide risk",
+    "id": "sct:394685004"
+   },
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_elevated_generic"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#RISK_elevated_generic",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#risk_state",
+   "label": "At increased risk for suicide",
+   "tier": 4,
+   "definition": "Umbrella elevated-risk state used for FHIR-coded output.",
+   "snomed": {
+    "code": "225444004",
+    "display": "At increased risk for suicide",
+    "id": "sct:225444004"
+   }
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#RF_hopelessness",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#symptom",
+   "label": "Hopelessness",
+   "tier": 2,
+   "definition": "Hopelessness. Classified at tier 2 as a clinical finding (SNOMED 307077003 is a finding, not a context), because it is caused by depressive symptoms and in turn is the established proximal risk factor for suicidal ideation. It keeps the RF_ id prefix for stability of the ASP mapping; its role in the decision rules is risk_factor(hopelessness).",
+   "snomed": {
+    "code": "307077003",
+    "display": "Feeling hopeless",
+    "id": "sct:307077003"
+   },
+   "causes": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_suicidal_ideation"
+   ],
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_moderate"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#RF_social_isolation",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#risk_factor",
+   "label": "Social isolation",
+   "tier": 0,
+   "definition": "Social isolation / low connectedness.",
+   "snomed": {
+    "code": "422650009",
+    "display": "Social isolation",
+    "id": "sct:422650009"
+   },
+   "exacerbates": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_depressed_mood"
+   ],
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_low"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#RF_substance_use",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#risk_factor",
+   "label": "Substance use disorder",
+   "tier": 0,
+   "definition": "Comorbid substance use disorder.",
+   "snomed": {
+    "code": "1306691007",
+    "display": "Substance use disorder",
+    "id": "sct:1306691007"
+   },
+   "exacerbates": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_depressed_mood"
+   ],
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_moderate"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#RF_anxiety",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#risk_factor",
+   "label": "Anxiety",
+   "tier": 0,
+   "definition": "Comorbid anxiety.",
+   "snomed": {
+    "code": "48694002",
+    "display": "Anxiety",
+    "id": "sct:48694002"
+   },
+   "causes": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_insomnia"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#RF_ptsd",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#risk_factor",
+   "label": "Posttraumatic stress disorder",
+   "tier": 0,
+   "definition": "Comorbid PTSD (E-DAIC carries PCL-C, so this node is observable in that corpus).",
+   "snomed": {
+    "code": "47505003",
+    "display": "Posttraumatic stress disorder",
+    "id": "sct:47505003"
+   },
+   "causes": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_insomnia"
+   ],
+   "exacerbates": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_depressed_mood"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#RF_bereavement",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#risk_factor",
+   "label": "Bereavement",
+   "tier": 0,
+   "definition": "Recent loss.",
+   "snomed": {
+    "code": "74506000",
+    "display": "Bereavement",
+    "id": "sct:74506000"
+   },
+   "causes": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_depressed_mood"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#RF_chronic_pain",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#risk_factor",
+   "label": "Chronic pain",
+   "tier": 0,
+   "definition": "Chronic pain as a depression and suicide risk factor.",
+   "snomed": {
+    "code": "82423001",
+    "display": "Chronic pain",
+    "id": "sct:82423001"
+   },
+   "causes": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_insomnia",
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_depressed_mood"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#RF_unemployment",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#risk_factor",
+   "label": "Chronic unemployment",
+   "tier": 0,
+   "definition": "Economic/occupational stressor.",
+   "snomed": {
+    "code": "160900005",
+    "display": "Chronic unemployment",
+    "id": "sct:160900005"
+   },
+   "exacerbates": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_worthlessness"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#RF_means_access",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#risk_factor",
+   "label": "Access to planned means of suicide",
+   "tier": 0,
+   "definition": "Means access: modifies risk sharply when a plan is present.",
+   "snomed": {
+    "code": "711561004",
+    "display": "Has access to planned means of suicide",
+    "id": "sct:711561004"
+   },
+   "indicates_risk": [
+    "https://github.com/cgr-jbhi/backbone/cgr#RISK_high"
+   ],
+   "exacerbates": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_ideation_with_plan"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#EXCL_bipolar",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#exclusion",
+   "label": "Bipolar disorder",
+   "tier": 4,
+   "definition": "A manic/hypomanic history reclassifies the episode; blocks an MDD conclusion.",
+   "snomed": {
+    "code": "13746004",
+    "display": "Bipolar disorder",
+    "id": "sct:13746004"
+   },
+   "contraindicates": [
+    "https://github.com/cgr-jbhi/backbone/cgr#DX_mdd"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#EXCL_schizophrenia",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#exclusion",
+   "label": "Schizophrenia",
+   "tier": 4,
+   "definition": "Psychotic-spectrum differential.",
+   "snomed": {
+    "code": "58214004",
+    "display": "Schizophrenia",
+    "id": "sct:58214004"
+   },
+   "contraindicates": [
+    "https://github.com/cgr-jbhi/backbone/cgr#DX_mdd"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#EXCL_substance_induced",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#exclusion",
+   "label": "Substance-induced mood disorder",
+   "tier": 4,
+   "definition": "DSM-5 MDD Criterion C: the episode is not attributable to a substance or another medical condition.",
+   "snomed": {
+    "code": "37331004",
+    "display": "Organic mood disorder caused by psychoactive substance",
+    "id": "sct:37331004"
+   },
+   "contraindicates": [
+    "https://github.com/cgr-jbhi/backbone/cgr#DX_mdd"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#PHQ8_1_nointerest",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#instrument_item",
+   "label": "Little interest or pleasure in doing things",
+   "tier": 1,
+   "definition": "PHQ-8 item; E-DAIC column 'PHQ_8NoInterest'; 0-3 Likert.",
+   "snomed": {
+    "code": "720433000",
+    "display": "Patient Health Questionnaire Nine Item score",
+    "id": "sct:720433000"
+   },
+   "measures": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_anhedonia"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#PHQ8_2_depressed",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#instrument_item",
+   "label": "Feeling down, depressed, or hopeless",
+   "tier": 1,
+   "definition": "PHQ-8 item; E-DAIC column 'PHQ_8Depressed'; 0-3 Likert.",
+   "snomed": {
+    "code": "720433000",
+    "display": "Patient Health Questionnaire Nine Item score",
+    "id": "sct:720433000"
+   },
+   "measures": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_depressed_mood",
+    "https://github.com/cgr-jbhi/backbone/cgr#RF_hopelessness"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#PHQ8_3_sleep",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#instrument_item",
+   "label": "Trouble falling/staying asleep, or sleeping too much",
+   "tier": 1,
+   "definition": "PHQ-8 item; E-DAIC column 'PHQ_8Sleep'; 0-3 Likert.",
+   "snomed": {
+    "code": "720433000",
+    "display": "Patient Health Questionnaire Nine Item score",
+    "id": "sct:720433000"
+   },
+   "measures": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_insomnia",
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_hypersomnia"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#PHQ8_4_tired",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#instrument_item",
+   "label": "Feeling tired or having little energy",
+   "tier": 1,
+   "definition": "PHQ-8 item; E-DAIC column 'PHQ_8Tired'; 0-3 Likert.",
+   "snomed": {
+    "code": "720433000",
+    "display": "Patient Health Questionnaire Nine Item score",
+    "id": "sct:720433000"
+   },
+   "measures": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_fatigue"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#PHQ8_5_appetite",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#instrument_item",
+   "label": "Poor appetite or overeating",
+   "tier": 1,
+   "definition": "PHQ-8 item; E-DAIC column 'PHQ_8Appetite'; 0-3 Likert.",
+   "snomed": {
+    "code": "720433000",
+    "display": "Patient Health Questionnaire Nine Item score",
+    "id": "sct:720433000"
+   },
+   "measures": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_appetite_weight"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#PHQ8_6_failure",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#instrument_item",
+   "label": "Feeling bad about yourself / that you are a failure",
+   "tier": 1,
+   "definition": "PHQ-8 item; E-DAIC column 'PHQ_8Failure'; 0-3 Likert.",
+   "snomed": {
+    "code": "720433000",
+    "display": "Patient Health Questionnaire Nine Item score",
+    "id": "sct:720433000"
+   },
+   "measures": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_worthlessness",
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_guilt"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#PHQ8_7_concentrating",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#instrument_item",
+   "label": "Trouble concentrating on things",
+   "tier": 1,
+   "definition": "PHQ-8 item; E-DAIC column 'PHQ_8Concentrating'; 0-3 Likert.",
+   "snomed": {
+    "code": "720433000",
+    "display": "Patient Health Questionnaire Nine Item score",
+    "id": "sct:720433000"
+   },
+   "measures": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_concentration"
+   ]
+  },
+  {
+   "id": "https://github.com/cgr-jbhi/backbone/cgr#PHQ8_8_moving",
+   "type": "https://github.com/cgr-jbhi/backbone/cgr#instrument_item",
+   "label": "Moving/speaking slowly, or being fidgety/restless",
+   "tier": 1,
+   "definition": "PHQ-8 item; E-DAIC column 'PHQ_8Moving'; 0-3 Likert.",
+   "snomed": {
+    "code": "720433000",
+    "display": "Patient Health Questionnaire Nine Item score",
+    "id": "sct:720433000"
+   },
+   "measures": [
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_psychomotor_retardation",
+    "https://github.com/cgr-jbhi/backbone/cgr#SYM_psychomotor_agitation"
+   ]
+  }
+ ]
+}
